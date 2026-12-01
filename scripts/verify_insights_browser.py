@@ -4,7 +4,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
 from urllib.parse import urlsplit
-import hashlib,json,sys
+import hashlib,json,sys,os
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"qa"; OUT.mkdir(exist_ok=True); (OUT/"screenshots").mkdir(exist_ok=True)
@@ -20,7 +20,7 @@ class Handler(SimpleHTTPRequestHandler):
         super().do_GET()
 server=ThreadingHTTPServer(("127.0.0.1",0),partial(Handler,directory=str(ROOT)))
 Thread(target=server.serve_forever,daemon=True).start()
-origin=f"http://127.0.0.1:{server.server_port}"
+origin=os.environ.get("INSIGHTS_ORIGIN",f"http://127.0.0.1:{server.server_port}").rstrip("/")
 results=[]; failures=[]; observations=[]
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True)
@@ -42,6 +42,9 @@ with sync_playwright() as p:
                 if response.status!=200 or metrics["scrollWidth"]>w+2 or result["pdf_auto_requested"]: failures.append(result)
                 if metrics["images"] or errors: observations.append(result)
                 if metrics["images"]: failures.append({"page":name,"device":device,"image_load":metrics["images"]})
+                if name=="research":
+                    result["featured_top"]=page.locator(".publication-feature").bounding_box()["y"]
+                    if result["featured_top"]>=h: failures.append({"catalogue_feature_below_viewport":device,"y":result["featured_top"]})
                 if path.startswith("/insights/"):
                     page.keyboard.press("Tab")
                     result["first_tab"]=page.evaluate("document.activeElement.textContent.trim()")
@@ -87,10 +90,10 @@ with sync_playwright() as p:
     for source,dest in redirects.items():
         if not source.startswith("/blog"): continue
         r=ctx.request.get(origin+source,max_redirects=0)
-        if r.status!=308 or r.headers.get("location")!=dest: failures.append({"redirect":source,"status":r.status})
+        if r.status not in (301,308) or urlsplit(r.headers.get("location","")).path!=dest: failures.append({"redirect":source,"status":r.status})
     browser.close()
 server.shutdown()
-summary={"renders":len(results),"results":results,"failures":failures,"observations":observations,"read_pdf_sha256":digest,"download_pdf_sha256":downloaded,"limitation":"Local Chromium and emulated redirects; external Zenodo and Vercel deployment are not verified by this test."}
+summary={"renders":len(results),"results":results,"failures":failures,"observations":observations,"read_pdf_sha256":digest,"download_pdf_sha256":downloaded,"origin":origin,"limitation":"Hosted Chromium when INSIGHTS_ORIGIN is provided; otherwise local Chromium with emulated redirects. External DOI endpoints checked separately."}
 (OUT/"browser-results.json").write_text(json.dumps(summary,indent=2))
 print(json.dumps(summary,indent=2))
 sys.exit(bool(failures))

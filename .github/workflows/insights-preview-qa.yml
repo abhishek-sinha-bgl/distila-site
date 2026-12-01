@@ -1,17 +1,20 @@
-name: Insights preview QA
+name: Insights release QA
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [main]
+    paths: ['insights/**', 'vercel.json', 'sitemap.xml', 'scripts/verify_insights*.py', '.github/workflows/insights-preview-qa.yml']
 permissions:
   contents: read
 jobs:
   preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -19,9 +22,18 @@ jobs:
       - run: python scripts/verify_insights.py
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/verify_insights_browser.py
-      - name: Check actual hosted preview and external publication records
-        if: always()
-        run: python scripts/verify_insights_hosted.py https://distila-site-git-feature-in-e99bfd-abhishek-sinha-bgls-projects.vercel.app
+        if: github.event_name == 'pull_request'
+      - name: Verify original external publication destinations
+        if: github.event_name == 'pull_request'
+        run: python scripts/verify_insights_hosted.py https://epistamate.com --external-only
+      - name: Verify public production pages, metadata, PDF, redirects and DOI destinations
+        if: github.event_name == 'push'
+        run: python scripts/verify_insights_hosted.py https://epistamate.com
+      - name: Exercise actual public publication navigation and PDF actions
+        if: github.event_name == 'push'
+        env:
+          INSIGHTS_ORIGIN: https://epistamate.com
+        run: python scripts/verify_insights_browser.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -30,4 +42,3 @@ jobs:
             qa/
             insights/research/reimagining-job-roles-and-families/cover.jpg
             insights/research/reimagining-job-roles-and-families/social.jpg
-      - run: python scripts/verify_insights.py

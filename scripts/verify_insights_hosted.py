@@ -1,12 +1,15 @@
 """Check actual hosted preview and external DOI endpoints. No authentication bypass."""
-import hashlib,json,sys,urllib.request,urllib.error
+import hashlib,json,sys,urllib.request,urllib.error, re, time, xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlsplit
+from html.parser import HTMLParser
 ROOT=Path(__file__).resolve().parents[1]
 origin=sys.argv[1].rstrip("/")
+external_only="--external-only" in sys.argv
 expected="d58d9fd6ac561f9d9dcc77415f62c22b17e11105527abd74a73fa1448fe6490c"
 base="/insights/research/"
 paths=["/","/insights/","/insights/articles/",base]+[base+s+"/" for s in ("reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")]
+paths.append("/insights/articles/industry-insights/telecommunications/")
 results=[];failures=[]
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
@@ -25,13 +28,52 @@ def run(name,url,check,redirect=True):
     results.append(row)
     if not row["ok"]:failures.append(row)
     return row
-for path in paths:
-    run("hosted page",origin+path,lambda s,f,h,b,p=path:s==200 and ("https://epistamate.com"+p).encode() in b and (b"publication-abstract" in b if p.startswith(base) and p!=base else True))
-run("hosted sitemap",origin+"/sitemap.xml",lambda s,f,h,b:s==200 and b"/insights/research/governed-research-state/" in b)
-pdf=base+"reimagining-job-roles-and-families/report.pdf"
-run("hosted PDF exact bytes",origin+pdf,lambda s,f,h,b:s==200 and hashlib.sha256(b).hexdigest()==expected)
-# Test all deployed mappings only if the hosted site is reachable; protected previews are a blocker.
-if results[0]["ok"]:
+class Page(HTMLParser):
+    def __init__(self,body):
+        super().__init__();self.meta={};self.links=[];self.canonical=[];self.feed(body.decode("utf-8"))
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=="meta": self.meta[a.get("name",a.get("property",""))]=a.get("content","")
+        if tag=="link" and a.get("rel")=="canonical": self.canonical.append(a.get("href"))
+        if tag=="a": self.links.append(a)
+def hosted_page(status,final,headers,body,path):
+    if status!=200 or urlsplit(final).hostname!=urlsplit(origin).hostname: return False
+    doc=Page(body)
+    local=ROOT/path.lstrip("/")/"index.html"
+    expected_doc=Page(local.read_bytes())
+    if doc.canonical!=expected_doc.canonical or doc.meta.get("robots")!=expected_doc.meta.get("robots"):return False
+    if path.startswith("/insights/"):
+        if doc.meta.get("og:url")!=expected_doc.meta.get("og:url"):return False
+    if path.startswith(base) and path!=base:
+        for k in ("citation_title","citation_author","citation_publication_date","citation_doi"):
+            if doc.meta.get(k)!=expected_doc.meta.get(k):return False
+        if b"publication-abstract" not in body:return False
+        pattern=rb'<script type="application/ld\+json">(.*?)</script>'
+        if [json.loads(x) for x in re.findall(pattern,body,re.S)]!=[json.loads(x) for x in re.findall(pattern,local.read_bytes(),re.S)]:return False
+    if path==base:
+        if b"Epistamate Research</h1>" not in body or body.count(b"research-editorial-card")!=3:return False
+    if path.endswith("/telecommunications/"):
+        if b"telecommunications" not in body.lower():return False
+    return True
+def sitemap_ok(s,f,h,b):
+    if s!=200:return False
+    try:
+        loc=lambda root:[x.text for x in root.iter() if x.tag.endswith("}loc")]
+        return loc(ET.fromstring(b))==loc(ET.parse(ROOT/"sitemap.xml").getroot())
+    except Exception:return False
+if not external_only:
+    # Wait for the new production release, not an older deployment.
+    for attempt in range(12):
+        try:
+            s,f,h,b=get(origin+base)
+            if hosted_page(s,f,h,b,base):break
+        except Exception:pass
+        if attempt<11:time.sleep(10)
+    for path in paths:
+        run("hosted page",origin+path,lambda s,f,h,b,p=path:hosted_page(s,f,h,b,p))
+    run("hosted sitemap",origin+"/sitemap.xml",sitemap_ok)
+    pdf=base+"reimagining-job-roles-and-families/report.pdf"
+    run("hosted PDF exact bytes",origin+pdf,lambda s,f,h,b:s==200 and "application/pdf" in h.get("Content-Type",h.get("content-type","")).lower() and hashlib.sha256(b).hexdigest()==expected)
     for red in json.loads((ROOT/"vercel.json").read_text())["redirects"]:
         if red["source"].startswith("/blog"):
             run("hosted permanent redirect",origin+red["source"],lambda s,f,h,b,d=red["destination"]:s in (301,308) and urlsplit(h.get("Location",h.get("location",""))).path==d,False)

@@ -123,5 +123,9 @@ with fitz.open(pdf) as d:
     check(d.metadata.get("title")=="Reimagining job roles and families in the AI age","PDF title mismatch")
     check(not re.search(r'(?i)\b(?:candidate|draft|version 3|edition 3|v3)\b',d[0].get_text()),"Internal edition label on PDF cover")
 
+catalog_text=file_for(BASE).read_text()
+check("<h1>Epistamate Research</h1>" in catalog_text,"Research catalogue heading mismatch")
+check(catalog_text.count("research-editorial-card")==3,"Expected three technical editorial introductions")
+check(not re.search(r'<p class="publication-meta doi">',catalog_text),"Bibliography metadata leaked into catalogue cards")
 print(json.dumps({"legacy_redirects":len(old),"sitemap_urls":len(urls),"detail_pages":len(SLUGS),"anchor_checks":anchor_count,"errors":sorted(set(errors)),"release_blockers":sorted(set(blockers)),"release_ready":not errors and not blockers},indent=2))
 sys.exit(1 if errors or (blockers and "--preview" not in sys.argv) else 0)
