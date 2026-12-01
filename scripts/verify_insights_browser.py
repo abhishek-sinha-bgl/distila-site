@@ -34,11 +34,14 @@ with sync_playwright() as p:
                 response=page.goto(origin+path,wait_until="domcontentloaded",timeout=30000)
                 try: page.evaluate("Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,3500))])")
                 except Exception: pass
+                # Full-page capture must not race remote or lazy image decoding.
+                page.evaluate("""async()=>{for(const i of document.images)i.loading='eager';await Promise.race([Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,8000))])}""")
                 page.screenshot(path=str(OUT/"screenshots"/f"{name}-{device}.png"),full_page=True,animations="disabled",timeout=30000)
-                metrics=page.evaluate("""()=>({scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth,h1:document.querySelector('h1')?.textContent?.trim(),images:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src),canonical:document.querySelector('link[rel=canonical]')?.href})""")
+                metrics=page.evaluate("""()=>({scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth,h1:document.querySelector('h1')?.textContent?.trim(),images:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src),canonical:document.querySelector('link[rel=canonical]')?.href})""")
                 result={"page":name,"device":device,"status":response.status,"metrics":metrics,"page_errors":errors,"pdf_auto_requested":any(urlsplit(u).path.endswith("/report.pdf") for u in requests)}
                 if response.status!=200 or metrics["scrollWidth"]>w+2 or result["pdf_auto_requested"]: failures.append(result)
                 if metrics["images"] or errors: observations.append(result)
+                if metrics["images"]: failures.append({"page":name,"device":device,"image_load":metrics["images"]})
                 if path.startswith("/insights/"):
                     page.keyboard.press("Tab")
                     result["first_tab"]=page.evaluate("document.activeElement.textContent.trim()")
