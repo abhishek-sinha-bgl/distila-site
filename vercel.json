@@ -4,6 +4,201 @@
       "source": "/distila_demo.html",
       "destination": "/epistamate_demo.html",
       "permanent": true
+    },
+    {
+      "source": "/blog/agentic-ai-limits-of-what-we-know-today.html",
+      "destination": "/insights/articles/agentic-ai-limits-of-what-we-know-today.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-amplification-vs-corroboration.html",
+      "destination": "/insights/articles/ai-amplification-vs-corroboration.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-consulting-output-confidence-checking.html",
+      "destination": "/insights/articles/ai-consulting-output-confidence-checking.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-fabricated-citations-reference-integrity.html",
+      "destination": "/insights/articles/ai-fabricated-citations-reference-integrity.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-judging-ai-reliability-problem.html",
+      "destination": "/insights/articles/ai-judging-ai-reliability-problem.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ai-research-verification-mainframe-case-study.html",
+      "destination": "/insights/articles/ai-research-verification-mainframe-case-study.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/archive.html",
+      "destination": "/insights/articles/archive.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/binding-law-vs-non-binding-guidance.html",
+      "destination": "/insights/articles/binding-law-vs-non-binding-guidance.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cited-source-vs-supporting-source.html",
+      "destination": "/insights/articles/cited-source-vs-supporting-source.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/claim-correct-not-current.html",
+      "destination": "/insights/articles/claim-correct-not-current.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/compounding-evidence-problem-agentic-pipelines.html",
+      "destination": "/insights/articles/compounding-evidence-problem-agentic-pipelines.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/confident-and-wrong.html",
+      "destination": "/insights/articles/confident-and-wrong.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/enterprise-ai-strategy-evidence-decisions.html",
+      "destination": "/insights/articles/enterprise-ai-strategy-evidence-decisions.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/fragility-is-not-falsehood.html",
+      "destination": "/insights/articles/fragility-is-not-falsehood.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/human-ai-collaboration-evidence.html",
+      "destination": "/insights/articles/human-ai-collaboration-evidence.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/human-reviewer-not-one-variable.html",
+      "destination": "/insights/articles/human-reviewer-not-one-variable.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/index.html",
+      "destination": "/insights/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/industry-insights/automotive/ai-automotive-manufacturing.html",
+      "destination": "/insights/articles/industry-insights/automotive/ai-automotive-manufacturing.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/industry-insights/automotive/ai-automotive-rd-engineering.html",
+      "destination": "/insights/articles/industry-insights/automotive/ai-automotive-rd-engineering.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/industry-insights/automotive/index.html",
+      "destination": "/insights/articles/industry-insights/automotive/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/industry-insights/index.html",
+      "destination": "/insights/articles/industry-insights/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/industry-insights/telecommunications/ai-telecom-networks.html",
+      "destination": "/insights/articles/industry-insights/telecommunications/ai-telecom-networks.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/industry-insights/telecommunications/ai-telecommunications-business.html",
+      "destination": "/insights/articles/industry-insights/telecommunications/ai-telecommunications-business.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/industry-insights/telecommunications/index.html",
+      "destination": "/insights/articles/industry-insights/telecommunications/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/model-agreement-is-not-verification.html",
+      "destination": "/insights/articles/model-agreement-is-not-verification.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/model-collapse-evidence-base.html",
+      "destination": "/insights/articles/model-collapse-evidence-base.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/peer-review-loop-breaking.html",
+      "destination": "/insights/articles/peer-review-loop-breaking.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/scarce-resource-is-attention.html",
+      "destination": "/insights/articles/scarce-resource-is-attention.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/verification-trap-expertise-atrophy.html",
+      "destination": "/insights/articles/verification-trap-expertise-atrophy.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/when-ai-changes-world-around-enterprise.html",
+      "destination": "/insights/articles/when-ai-changes-world-around-enterprise.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/when-evidence-does-not-converge.html",
+      "destination": "/insights/articles/when-evidence-does-not-converge.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "destination": "/insights/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/insights/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/industry-insights/automotive/",
+      "destination": "/insights/articles/industry-insights/automotive/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/industry-insights/automotive",
+      "destination": "/insights/articles/industry-insights/automotive/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/industry-insights/",
+      "destination": "/insights/articles/industry-insights/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/industry-insights",
+      "destination": "/insights/articles/industry-insights/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/industry-insights/telecommunications/",
+      "destination": "/insights/articles/industry-insights/telecommunications/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/industry-insights/telecommunications",
+      "destination": "/insights/articles/industry-insights/telecommunications/",
+      "permanent": true
     }
   ]
 }

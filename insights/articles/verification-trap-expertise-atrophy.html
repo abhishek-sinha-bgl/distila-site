@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI research tools erode the one expertise that can catch what they get wrong — Epistamate</title>
+  <meta name="description" content="AI tools substitute for the research tasks that build the expertise needed to evaluate AI outputs. The more an organisation delegates to AI, the less capacity it retains to catch what AI gets wrong.">
+  <meta name="keywords" content="AI knowledge decay, human expertise atrophy, AI research reliability, evidence quality, AI verification, research integrity 2026">
+  <link rel="canonical" href="https://epistamate.com/insights/articles/verification-trap-expertise-atrophy.html">
+  <meta property="og:title" content="AI research tools erode the one expertise that can catch what they get wrong">
+  <meta property="og:description" content="The more an organisation delegates to AI, the less capacity it retains to catch what AI gets wrong. How AI use erodes the expertise needed to verify AI outputs.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://epistamate.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+
+  <meta property="article:published_time" content="2026-06-23">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/distilapp.css">
+  <style>
+    .article-wrap { max-width: 720px; margin: 0 auto; padding: var(--space-2xl) var(--space-l); }
+    .article-eyebrow { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-4); margin-bottom: var(--space-m); display: flex; gap: var(--space-s); flex-wrap: wrap; align-items: center; }
+    .article-eyebrow a { color: var(--ink-4); text-decoration: none; transition: color 0.2s; }
+    .article-eyebrow a:hover { color: var(--ink); }
+    .article-eyebrow .sep { color: var(--border-2); }
+    .article-tag { background: var(--paper-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 2px 8px; font-size: 0.67rem; }
+    .article-byline { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-3); margin-bottom: var(--space-l); letter-spacing: 0.02em; }
+    .article-h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.1; margin-bottom: var(--space-m); }
+    .article-h1 em { color: var(--accent); font-style: italic; }
+    .article-lede { font-size: 1.15rem; color: var(--ink-2); line-height: 1.7; margin-bottom: var(--space-l); padding-bottom: var(--space-l); border-bottom: 1px solid var(--border); font-weight: 500; }
+    .article-body { font-size: 1.02rem; line-height: 1.78; color: var(--ink-2); }
+    .article-body p { margin-bottom: var(--space-m); }
+    .article-body h2 { font-family: var(--font-display); font-size: clamp(1.3rem, 2.5vw, 1.75rem); color: var(--ink); margin: var(--space-xl) 0 var(--space-s); line-height: 1.2; }
+    .article-body h2 em { color: var(--accent); font-style: italic; }
+    .article-body h3 { font-size: 1rem; font-weight: 600; color: var(--ink); margin: var(--space-l) 0 var(--space-xs); }
+    .article-body strong { color: var(--ink); }
+    .callout { background: var(--paper-2); border-left: 3px solid var(--accent); border-radius: 0 var(--radius-m) var(--radius-m) 0; padding: var(--space-m) var(--space-l); margin: var(--space-l) 0; font-size: 0.97rem; color: var(--ink-2); line-height: 1.65; }
+    .callout strong { color: var(--ink); display: block; margin-bottom: 6px; }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-m); margin: var(--space-l) 0; }
+    @media (max-width: 560px) { .stat-row { grid-template-columns: 1fr; } }
+    .stat-box { background: var(--paper-2); border: 1px solid var(--border); border-radius: var(--radius-m); padding: var(--space-m); text-align: center; }
+    .stat-num { font-family: var(--font-display); font-size: 2.2rem; line-height: 1; color: var(--accent); margin-bottom: 6px; }
+    .stat-label { font-size: 0.82rem; color: var(--ink-3); line-height: 1.5; }
+    .example-box { background: var(--paper-3); border: 1px solid var(--border-2); border-radius: var(--radius-m); padding: var(--space-m) var(--space-l); margin: var(--space-l) 0; font-size: 0.92rem; line-height: 1.7; }
+    .example-box .ex-label { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-4); margin-bottom: var(--space-s); }
+    .example-box p { margin-bottom: var(--space-s); }
+    .example-box p:last-child { margin-bottom: 0; }
+    .article-about { margin-top: var(--space-l); padding: var(--space-m) var(--space-l); background: var(--paper-2); border: 1px solid var(--border); border-radius: var(--radius-m); font-size: 0.88rem; color: var(--ink-3); line-height: 1.6; }
+    .article-about strong { color: var(--ink); }
+    .article-about a { color: var(--accent); }
+    .prev-next { margin-top: var(--space-l); padding: var(--space-m) var(--space-l); background: var(--paper-2); border: 1px solid var(--border); border-radius: var(--radius-m); font-size: 0.88rem; line-height: 1.5; }
+    .prev-next-label { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-4); margin-bottom: 6px; }
+    .prev-next a { color: var(--ink-2); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+    .prev-next a:hover { color: var(--accent); }
+    .article-footer-nav { margin-top: var(--space-xl); padding-top: var(--space-l); border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-s); }
+    .article-footer-nav a { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-3); text-decoration: none; transition: color 0.2s; }
+    .article-footer-nav a:hover { color: var(--ink); }
+  </style>
+  <!-- build:2026-06-20T05:38:13Z -->
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI research tools erode the one expertise that can catch what they get wrong","description":"AI tools substitute for the research tasks that build the expertise needed to evaluate AI outputs. The more an organisation delegates to AI, the less capacity it retains to catch what AI gets wrong.","author":{"@type":"Person","name":"Abhishek Sinha","@id":"https://abhishek-sinha-bgl.github.io/about.html#person","url":"https://abhishek-sinha-bgl.github.io/about.html","sameAs":["https://orcid.org/0009-0006-1638-9614"],"identifier":"https://orcid.org/0009-0006-1638-9614"},"publisher":{"@type":"Organization","name":"Epistamate","url":"https://epistamate.com/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://epistamate.com/insights/articles/verification-trap-expertise-atrophy.html"},"inLanguage":"en","datePublished":"2026-06-23"}</script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/index.html" class="nav-logo" aria-label="Epistamate"><span class="logo-badge" aria-hidden="true">E</span><span>Epistamate</span></a>
+    <div class="nav-links"><a href="/index.html#applications">Applications</a><a href="/engine.html">How it works</a><a href="/assurance.html">Assurance</a><a href="/policy-research-walkthrough.html">See it in action</a><a href="/insights/">Insights</a></div>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="const m=document.querySelector('.nav-links');m.classList.toggle('open');this.setAttribute('aria-expanded',m.classList.contains('open'))">&#9776;</button>
+    <a href="/index.html#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<article class="article-wrap">
+
+  <div class="article-eyebrow">
+    <a href="/insights/">&larr; Blog</a>
+    <span class="sep">&middot;</span>
+    <span>June 2026</span>
+    <span class="sep">&middot;</span>
+    <span class="article-tag">Evidence quality</span>
+    <span class="article-tag">Research methodology</span>
+    <span class="article-tag">AI governance</span>
+  </div>
+
+  <h1 class="article-h1">AI research tools erode <em>the one expertise that can catch what they get wrong</em></h1>
+
+  <div class="article-byline">By Abhishek Sinha · <a href="https://orcid.org/0009-0006-1638-9614" rel="author noopener" target="_blank" aria-label="Abhishek Sinha ORCID researcher profile">ORCID</a></div>
+
+  <p class="article-lede">The previous article described model collapse: the degradation of AI training data as synthetic content contaminates web-scale corpora across successive model generations. This article describes a parallel process that operates not in the training pipeline but inside the organisations using AI tools. The two processes are linked, and together they close a trap.</p>
+
+  <div class="article-body">
+
+    <p>Expertise is not a static possession. It is maintained by exercise. A radiologist who reads films every day retains the pattern recognition that makes their judgment valuable. A radiologist who delegates film reading to an AI system and reviews only its outputs is exercising a different skill: evaluating AI conclusions rather than forming independent ones. These are related tasks but not identical ones, and the gap between them grows over time.</p>
+
+    <p>This observation is not new, and it is not specific to AI. Skill atrophy from automation is a well-documented phenomenon. What makes the current situation distinctive is that the atrophy is occurring specifically in the domain of evidence evaluation, at precisely the moment when the AI tools being used to do that evaluation are producing outputs that most need expert scrutiny.</p>
+
+    <h2>The economics of the substitution</h2>
+
+    <p>The individual decision to use an AI tool for a research task is rational. The tool is faster, it never gets tired, and it processes more material than a human researcher can cover in the same time. If it gets something wrong, the human reviewer is supposed to catch it. This is the standard human-in-the-loop model and it is a reasonable design for many applications.</p>
+
+    <p>The problem is what happens to the human reviewer over time. Catching AI errors requires knowing what correct looks like independently of what the AI produced. A fact-checker who verifies AI-generated claims against primary sources maintains that knowledge. A researcher who reads AI summaries of papers without reading the papers themselves does not. Gradually, the basis for independent evaluation shifts from primary knowledge to familiarity with AI outputs. The reviewer becomes better at spotting AI-style errors and less equipped to spot errors that don't match the AI's characteristic failure modes.</p>
+
+    <p>A study by researchers at the University of Passau and Arizona State University, published in February 2026, documents this dynamic empirically. It found that organisations relying heavily on AI tools progressively lose the in-house expertise needed to evaluate the accuracy of those tools' outputs. The mechanism is straightforward: the tasks that exercised that expertise are the tasks that have been delegated to the AI. When the AI makes systematic errors that reflect a degraded training distribution — the model collapse problem described in the previous article — the organisation no longer has the internal capacity to recognise them as errors rather than facts.</p>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="stat-num">47%</div>
+        <div class="stat-label">Executives who report making at least one major business decision based on hallucinated AI content (Deloitte, 2025)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">4.3h</div>
+        <div class="stat-label">Weekly hours spent by employees verifying AI outputs, per Forrester 2025 enterprise analysis</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">$14.2K</div>
+        <div class="stat-label">Estimated annual per-employee cost of AI output verification across enterprise deployments (Forrester, 2025)</div>
+      </div>
+    </div>
+
+    <p>The Deloitte figure is the most troubling of the three. Nearly half of executives report having made at least one major business decision based on hallucinated AI content. This is not recklessness — it is a rational response to volume. When AI tools produce more content than the organisation has capacity to verify independently, verification becomes selective, then nominal, then a formal box-ticking exercise conducted by reviewers who lack the primary knowledge to catch the errors that matter most.</p>
+
+    <h2>A knowledge trap, formalised</h2>
+
+    <p>Researchers studying the economics of AI training data have modelled the individual decision-making process underlying this dynamic. The argument runs as follows. An individual researcher faces a choice between drawing on the true knowledge distribution — reading primary sources, consulting domain experts, conducting original analysis — and drawing on AI-generated information, which is cheaper and faster. Over time, as more individuals choose the cheaper path, the public knowledge distribution reflects progressively less primary engagement with evidence and progressively more AI-mediated reprocessing of it.</p>
+
+    <p>Individual rationality produces collective degradation. Each person's decision to use the AI tool is sensible given their constraints. The aggregate effect of many such decisions is a research community that maintains progressively less direct contact with primary evidence and progressively more dependence on AI systems whose reliability depends on the quality of a training distribution that is itself being shaped by AI outputs.</p>
+
+    <p>This is what makes it a trap rather than simply a risk. The same properties that make AI tools attractive — speed, scale, consistent output — are the properties that accelerate the atrophy of the expertise needed to evaluate them critically. The more successful the adoption, the faster the atrophy. And the faster the atrophy, the less equipped organisations are to notice when the tools' reliability declines.</p>
+
+    <h2>Where the atrophy appears first</h2>
+
+    <p>Not all expertise atrophies at the same rate. The tasks most likely to be delegated to AI first are the tasks with the highest friction and lowest immediate feedback: literature searches, background research, initial summarisation, drafting. These are also the tasks that most develop the capacity to recognise when a summary misrepresents a source, when a background claim doesn't match the literature, when a draft argument rests on a weak evidential foundation. The early-delegated tasks are the ones that build the judgment the later verification requires.</p>
+
+    <p>The pattern is visible in three professional contexts where the evidence is most developed.</p>
+
+    <p>In healthcare, only 5% of clinical AI studies use actual clinical data, according to the Stanford 2026 AI Index. The majority evaluate AI tools against curated benchmarks that do not reflect the full range of presentations a clinician encounters. Clinicians using AI-assisted diagnosis tools trained on benchmark data lack a reliable basis for knowing when their patient falls outside the distribution the tool was trained on — and the clinical experience that would develop that intuition is precisely what AI assistance reduces the need for.</p>
+
+    <p>In legal research, AI tools have measurable hallucination rates of 17% to 34% on legal information even in the best-performing models. Catching those errors requires knowing what the correct answer is, which requires either having looked it up independently or having the domain knowledge to recognise the error without looking. Junior lawyers using AI research tools for the tasks that would previously have built that domain knowledge are developing a different skill set than their predecessors. The difference may not be apparent until a high-stakes matter surfaces an error that a more traditionally trained practitioner would have caught.</p>
+
+    <p>In policy research, the issue is less about individual error rates and more about the provenance of the framing itself. AI tools trained on web-scale data reflect the distribution of emphasis and argument in that data. A researcher who uses AI tools to survey a policy area will receive a summary shaped by the distribution of published commentary — which reflects prior debates, dominant framings, and the amplification cascades documented earlier in this series. The AI is not lying about the literature. It is reflecting the literature's existing distortions back at a scale and speed that makes independent triangulation difficult.</p>
+
+    <h2>The feedback loop closes</h2>
+
+    <p>The previous article described model collapse as a degradation in the training distribution that shapes AI outputs. This article has described expertise atrophy as a degradation in the human capacity to evaluate those outputs. The two processes are connected in a way that makes the combined problem harder to address than either alone.</p>
+
+    <div class="callout">
+      <strong>How the loop closes</strong>
+      AI tools substitute for research tasks. Those tasks are where domain expertise is built and maintained. As expertise atrophies, the capacity to catch AI errors declines. Meanwhile, AI training data incorporates more synthetic content, degrading the tools' reliability. Each generation of AI outputs is less reliable and less scrutinised. The degradation compounds invisibly because both the source of error and the mechanism for detecting it are moving in the same direction.
+    </div>
+
+
+  <figure class="article-diagram" style="margin: 3rem 0; text-align: center;">
+    <figcaption style="font-family: 'DM Mono', 'Courier New', monospace; font-size: 0.78rem; color: #888; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 1.25rem;">How the loop closes</figcaption>
+    <svg viewBox="0 0 560 280" xmlns="http://www.w3.org/2000/svg" style="max-width: 560px; width: 100%; height: auto; display: inline-block;" role="img" aria-label="Chart showing two declining trends: AI model reliability falling due to model collapse, and human verification capacity falling due to expertise atrophy, with both declining together">
+      <rect width="560" height="280" fill="#f3f1ee" rx="8"/>
+      <line x1="60" y1="30" x2="60" y2="220" stroke="#dedad4" stroke-width="1.5"/>
+      <line x1="60" y1="220" x2="500" y2="220" stroke="#dedad4" stroke-width="1.5"/>
+      <text x="280" y="250" font-family="'DM Mono', 'Courier New', monospace" font-size="10" fill="#888" text-anchor="middle">AI adoption over time &#x2192;</text>
+      <text x="22" y="130" font-family="'DM Mono', 'Courier New', monospace" font-size="10" fill="#888" text-anchor="middle" transform="rotate(-90 22 130)">reliability / capacity</text>
+      <line x1="60" y1="100" x2="500" y2="100" stroke="#dedad4" stroke-width="0.5" stroke-dasharray="3,4"/>
+      <line x1="60" y1="160" x2="500" y2="160" stroke="#dedad4" stroke-width="0.5" stroke-dasharray="3,4"/>
+      <path d="M 80 55 C 180 70 300 130 480 195" stroke="#c8432f" stroke-width="2.5" fill="none"/>
+      <path d="M 80 80 C 200 100 320 155 480 210" stroke="#555" stroke-width="2" fill="none" stroke-dasharray="6,3"/>
+      <rect x="292" y="44" width="148" height="18" rx="3" fill="#f3f1ee"/>
+      <text x="296" y="57" font-family="'Figtree', system-ui, sans-serif" font-size="11" fill="#c8432f" font-weight="600">Model reliability</text>
+      <rect x="292" y="66" width="164" height="16" rx="3" fill="#f3f1ee"/>
+      <text x="296" y="78" font-family="'DM Mono', 'Courier New', monospace" font-size="9" fill="#c8432f">(model collapse)</text>
+      <rect x="292" y="88" width="168" height="18" rx="3" fill="#f3f1ee"/>
+      <text x="296" y="101" font-family="'Figtree', system-ui, sans-serif" font-size="11" fill="#555" font-weight="600">Verification capacity</text>
+      <rect x="292" y="106" width="152" height="16" rx="3" fill="#f3f1ee"/>
+      <text x="296" y="118" font-family="'DM Mono', 'Courier New', monospace" font-size="9" fill="#555">(expertise atrophy)</text>
+      <line x1="284" y1="52" x2="294" y2="52" stroke="#c8432f" stroke-width="2.5"/>
+      <line x1="284" y1="96" x2="294" y2="96" stroke="#555" stroke-width="2" stroke-dasharray="6,3"/>
+      <path d="M 340 120 L 340 170" stroke="#888" stroke-width="1" stroke-dasharray="2,2"/>
+      <text x="348" y="140" font-family="'DM Mono', 'Courier New', monospace" font-size="9" fill="#888">gap narrows</text>
+      <text x="348" y="154" font-family="'DM Mono', 'Courier New', monospace" font-size="9" fill="#888">both declining</text>
+    </svg>
+    <p style="font-family: 'Figtree', system-ui, sans-serif; font-size: 0.85rem; color: #888; margin-top: 0.75rem; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.6;">As model reliability falls with each training generation, the human capacity to detect that decline also falls. The two processes reinforce each other.</p>
+  </figure>
+
+    <p>The consequence is that the standard assurance model — humans verify AI outputs — becomes progressively less robust precisely as AI adoption scales. At low adoption rates, experienced practitioners who have spent years engaging with primary sources review AI outputs from a strong independent base. At high adoption rates, that base has eroded because the tasks that built it have been delegated. The review is conducted by practitioners whose primary knowledge of the domain derives increasingly from AI-mediated sources rather than original engagement.</p>
+
+    <p>This is not an argument against AI tools in research. It is an argument about a structural property of how those tools interact with the expertise needed to use them responsibly. Recognising the structure matters because the interventions it implies are different from the ones usually discussed.</p>
+
+    <h2>What this implies for practice</h2>
+
+    <p>Most guidance on responsible AI use focuses on output verification: check the citations, confirm the claims, maintain human oversight. This advice is correct and necessary. It addresses the artifact-level failures — the fabricated reference, the misrepresented source, the overconfident claim — that earlier articles in this series described.</p>
+
+    <p>The expertise atrophy problem is a level below that. It concerns the capacity to verify, not the act of verification. Maintaining that capacity requires sustained engagement with primary sources and primary analysis tasks, even when AI tools make it unnecessary in the short term. A research team that never reads papers without an AI summary is a research team that is progressively less able to evaluate whether the summary is accurate. A policy analyst who never writes a literature review without AI assistance is developing a different relationship to the evidence base than one who does.</p>
+
+    <p>The disciplines that have thought most carefully about this are the ones where the consequences of getting it wrong are most visible and most rapidly attributed. Aviation uses mandatory manual flying hours alongside automated flight to preserve the judgment needed when automation fails. Surgery requires open procedure training alongside minimally invasive techniques for the same reason. The principle is not that automation is bad. It is that the human capacity to override or correct automation requires regular exercise against the actual task, not against the automation's outputs.</p>
+
+    <p>Research practice has not yet developed an equivalent norm. The pressures run the other way: faster output, broader coverage, lower cost. These are real pressures with real value. The question this series has been building toward is whether the evidence quality those pressures are trading against is visible enough to be weighed consciously — or whether it is being eroded quietly, in a way that will become apparent only when a specific decision, built on a specific AI-processed evidence base, fails in a specific and traceable way.</p>
+
+    <p>By that point, the expertise to have caught it earlier may no longer be there to reconstruct what went wrong.</p>
+
+  </div>
+
+  <div class="prev-next">
+    <div class="prev-next-label" style="margin-bottom: 10px;">Next in this series</div>
+    <a href="/insights/articles/binding-law-vs-non-binding-guidance.html">Binding law vs non-binding guidance: a distinction AI research tools routinely collapse &rarr;</a>
+    <div class="prev-next-label" style="margin-top: var(--space-m); margin-bottom: 6px;">Previously</div>
+    <a href="/insights/articles/model-collapse-evidence-base.html">The internet is eating itself: model collapse and the evidence base &rarr;</a>
+  </div>
+
+
+  <div class="faq-list" style="margin: var(--space-2xl) 0;">
+    <details class="faq-item">
+      <summary>Does using AI for research make you worse at research?</summary>
+      <p>Over time, yes -- if AI substitutes for rather than supports the tasks that build research judgment. A researcher who consistently delegates literature search, summarisation, and initial analysis to AI tools is not exercising the skills that make those tasks valuable: identifying what to look for, recognising when a summary misrepresents its source, and forming independent judgment before seeing a conclusion. Those skills atrophy when they are not exercised.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What is expertise atrophy in the context of AI?</summary>
+      <p>Expertise atrophy refers to the gradual erosion of domain knowledge that results from delegating expert tasks to AI tools. The mechanism is straightforward: the tasks that exercised a particular expertise are the tasks that have been handed off. A researcher who no longer reads primary papers because AI summaries suffice is not maintaining the knowledge base needed to evaluate whether those summaries are accurate.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Why do people make decisions based on AI hallucinations?</summary>
+      <p>Usually not through carelessness, but through volume. When AI tools produce more content than an organisation has capacity to verify independently, verification becomes selective. The Deloitte 2025 survey found that 47% of executives report having made at least one major business decision based on hallucinated AI content. The common factor is not negligence -- it is a volume of AI-generated material that exceeds the available time and expertise to check it properly.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Should I verify everything an AI tells me?</summary>
+      <p>For anything consequential, yes -- and the verification should go back to the primary source, not to another AI tool or AI-generated summary. The verification trap this article describes is that the capacity to verify erodes over time if verification is rarely practised against primary sources. The practical implication is not just that specific outputs need checking, but that the habit and skill of checking needs to be maintained through regular exercise.</p>
+    </details>
+  </div>
+  <div class="article-about">
+    <strong>Sources</strong> University of Passau / Arizona State University — "Fading Memories: The Role of Machine Learning in Organizational Knowledge Depreciation," Academy of Management Review (February 2026). Deloitte Global AI Survey 2025: 47% of enterprise AI users made at least one major business decision based on hallucinated content. Forrester Enterprise AI Cost Analysis 2025: per-employee verification time and cost estimates — widely cited industry figures; original report behind paywall. Stanford HAI 2026 AI Index: clinical AI study methodology (April 2026). HalluHard benchmark — hallucination rates across legal, research, medical, and coding domains: arXiv:2602.01031. The Landscape of Generative AI in Information Systems: arXiv:2603.11842. Generative AI and Organisational Structure in the Knowledge Economy: arXiv:2506.00532. Knowledge collapse research: AI-Scholar synthesis (April 2026).
+  </div>
+
+  <div class="article-footer-nav">
+    <a href="/insights/">&larr; All articles</a>
+    <a href="/index.html#contact">Get in touch with Epistamate &rarr;</a>
+  </div>
+
+</article>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>Epistamate</strong>
+      <p>Knowledge accumulates &middot; Claims persist &middot; Contradictions surface &middot; Decisions are recorded</p>
+    </div>
+    <div class="footer-links"><a href="/index.html#applications">Applications</a><a href="/engine.html">How it works</a><a href="/assurance.html">Assurance</a><a href="/insights/">Insights</a><a href="/index.html#contact">Get in touch</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
