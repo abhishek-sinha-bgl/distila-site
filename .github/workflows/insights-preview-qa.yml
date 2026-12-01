@@ -16,10 +16,12 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pymupdf pillow playwright
-      - run: python scripts/verify_insights.py --preview
-        continue-on-error: true
+      - run: python scripts/verify_insights.py
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/verify_insights_browser.py
+      - name: Check actual hosted preview and external publication records
+        if: always()
+        run: python scripts/verify_insights_hosted.py https://distila-site-git-feature-in-e99bfd-abhishek-sinha-bgls-projects.vercel.app
       - uses: actions/upload-artifact@v4
         if: always()
         with:

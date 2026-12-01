@@ -2,7 +2,8 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
-import hashlib, json, sys, xml.etree.ElementTree as ET
+import hashlib, json, sys, re, xml.etree.ElementTree as ET
+from html import unescape
 ROOT=Path(__file__).resolve().parents[1]
 BASE="/insights/research/"
 SLUGS={"reimagining-job-roles-and-families":None,"dcbr-engine":"10.5281/zenodo.19204972","regwatch":"10.5281/zenodo.19301680","governed-research-state":"10.5281/zenodo.23188285"}
@@ -95,5 +96,32 @@ for p in review_pages:
 for r in ("/insights/","/insights/articles/",BASE):
     pg=Page(file_for(r))
     check(any(a.get("aria-label")=="Insights sections" for a in pg.elements("nav")),"Secondary navigation missing: "+r)
+# Public edition identity and author-supplied verbatim abstract (standard v1.2).
+fixture=json.loads((ROOT/"docs/governed-research-state-v2-publication-source.json").read_text())
+grs=file_for(BASE+"governed-research-state/").read_text()
+def graph(html):
+    return json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S).group(1))["@graph"]
+def text_content(html):
+    return unescape(re.sub(r"<[^>]+>","",html)).strip()
+sec=re.search(r'<section class="publication-abstract"[^>]*>(.*?)</section>',grs,re.S).group(1)
+paragraphs=[text_content(x) for x in re.findall(r"<p>(.*?)</p>",sec,re.S)]
+check("\n\n".join(paragraphs)==fixture["abstract"],"V2 abstract differs from author-original supplied text")
+check(text_content(re.search(r"<h1>(.*?)</h1>",grs,re.S).group(1))==fixture["title"],"V2 main title not separate")
+check(f'<p class="publication-subtitle">{fixture["subtitle"]}</p>' in grs,"V2 subtitle missing")
+for file in (file_for(BASE+"governed-research-state/"),file_for(BASE)):
+    nodes=[n for n in graph(file.read_text()) if n.get("identifier")==fixture["doi"]]
+    check(len(nodes)==1 and nodes[0].get("abstract")==fixture["abstract"] and nodes[0].get("version")=="2.0" and nodes[0].get("datePublished")==fixture["date"],"V2 structured metadata mismatch: "+str(file))
+check("https://doi.org/"+fixture["prior_doi"] in grs,"Earlier V2 version DOI missing")
+job=file_for(BASE+"reimagining-job-roles-and-families/")
+report=next(n for n in graph(job.read_text()) if n.get("@type")=="Report")
+check(report.get("version")=="1.0" and report.get("datePublished")=="2026-12-01","First public edition metadata mismatch")
+for p in (file_for("/insights/"),file_for(BASE),job):
+    check(not re.search(r'(?i)\b(?:assured candidate|final candidate|public v[23]|version 3|edition 3|draft v[0-9])\b',p.read_text()),"Internal manuscript identity leaked: "+str(p))
+# The unchanged PDF is checked byte-for-byte above. Also check its title and cover text.
+import fitz
+with fitz.open(pdf) as d:
+    check(d.metadata.get("title")=="Reimagining job roles and families in the AI age","PDF title mismatch")
+    check(not re.search(r'(?i)\b(?:candidate|draft|version 3|edition 3|v3)\b',d[0].get_text()),"Internal edition label on PDF cover")
+
 print(json.dumps({"legacy_redirects":len(old),"sitemap_urls":len(urls),"detail_pages":len(SLUGS),"anchor_checks":anchor_count,"errors":sorted(set(errors)),"release_blockers":sorted(set(blockers)),"release_ready":not errors and not blockers},indent=2))
 sys.exit(1 if errors or (blockers and "--preview" not in sys.argv) else 0)
