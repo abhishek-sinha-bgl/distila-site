@@ -43,6 +43,17 @@ with sync_playwright() as p:
                     page.keyboard.press("Tab")
                     result["first_tab"]=page.evaluate("document.activeElement.textContent.trim()")
                     if result["first_tab"]!="Skip to main content": failures.append({"page":name,"device":device,"keyboard":result["first_tab"]})
+                    else:
+                        page.keyboard.press("Enter")
+                        result["skip_target"]=urlsplit(page.url).fragment
+                        if result["skip_target"]!="main-content": failures.append({"page":name,"device":device,"skip_target":result["skip_target"]})
+                    toggle=page.locator(".nav-toggle")
+                    if toggle.count() and toggle.is_visible():
+                        toggle.focus();page.keyboard.press("Enter")
+                        result["keyboard_menu_open"]=toggle.get_attribute("aria-expanded")=="true"
+                        page.keyboard.press("Enter")
+                        result["keyboard_menu_closed"]=toggle.get_attribute("aria-expanded")=="false"
+                        if not (result["keyboard_menu_open"] and result["keyboard_menu_closed"]): failures.append({"page":name,"device":device,"keyboard_menu":"failed"})
                 results.append(result)
             except Exception as e: failures.append({"page":name,"device":device,"error":str(e)})
             finally: page.close()
@@ -61,6 +72,12 @@ with sync_playwright() as p:
     r=ctx.request.get(origin+href)
     digest=hashlib.sha256(r.body()).hexdigest()
     if r.status!=200 or "application/pdf" not in r.headers.get("content-type","") or digest!="d58d9fd6ac561f9d9dcc77415f62c22b17e11105527abd74a73fa1448fe6490c": failures.append({"read_pdf":r.status,"sha256":digest})
+    # Exercise the read link itself; Chromium can open its PDF viewer or hand off
+    # to the browser download handler depending on its headless viewer build.
+    with page.expect_request(lambda request: urlsplit(request.url).path==href,timeout=15000) as read_event:
+        read.focus();page.keyboard.press("Enter")
+    if read_event.value.method!="GET": failures.append({"read_link_method":read_event.value.method})
+    page.goto(origin+job)
     with page.expect_download() as event: page.locator("#download-pdf").click()
     downloaded=hashlib.sha256(Path(event.value.path()).read_bytes()).hexdigest()
     if downloaded!=digest: failures.append({"download_pdf":downloaded})

@@ -66,7 +66,10 @@ for slug,doi in SLUGS.items():
         check(read.get("href")==route+"report.pdf" and "download" not in read,"Read PDF action invalid")
         check(down.get("href")==route+"report.pdf" and "download" in down,"Download PDF action invalid")
         check(not any(tag in ("iframe","embed","object") and "report.pdf" in str(a) or tag=="link" and "report.pdf" in str(a) and a.get("rel") in ("prefetch","preload") for tag,a in page.tags),"PDF autoload present")
-        check((p.parent/"cover.jpg").is_file(),"Exact raster cover not committed",blockers)
+        for filename,digest in {"cover.jpg":"3ec135b63b31f142666c907e76eff99d0f0822d3ef410ad76731529df6a0c813","social.jpg":"2044f6d38acaadbc17d83774e94e7b3140ecc7d1b4cbb8ecbc3e68378e24d6cd"}.items():
+            artwork=p.parent/filename
+            check(artwork.is_file() and hashlib.sha256(artwork.read_bytes()).hexdigest()==digest,"Approved web artwork missing or changed: "+filename,blockers)
+        check(any(a.get("src")==route+"cover.jpg" for a in page.elements("img")),"Exact raster cover not used")
 for p in (ROOT/"insights").rglob("*.html"):
     page=Page(p)
     for tag,a in page.tags:
@@ -77,8 +80,20 @@ for p in (ROOT/"insights").rglob("*.html"):
             if target is None: continue
             check(not u.path.startswith("/blog"),f"{p.relative_to(ROOT)}: obsolete URL {v}")
             check(target.is_file() or u.path.startswith("/api/"),f"{p.relative_to(ROOT)}: missing local target {v}")
+# Validate local fragment links on the eight presentation-review pages.
+review_pages=[file_for(r) for r in ("/","/insights/","/insights/articles/",BASE)]+[file_for(BASE+s+"/") for s in SLUGS]
+anchor_count=0
+for p in review_pages:
+    page=Page(p)
+    for a in page.elements("a"):
+        v=a.get("href","");u=urlsplit(v)
+        if not u.fragment: continue
+        target=page.local(v)
+        if target is None or target not in review_pages: continue
+        anchor_count+=1
+        check(unquote(u.fragment) in Page(target).ids,f"{p.relative_to(ROOT)}: missing fragment {v}")
 for r in ("/insights/","/insights/articles/",BASE):
     pg=Page(file_for(r))
     check(any(a.get("aria-label")=="Insights sections" for a in pg.elements("nav")),"Secondary navigation missing: "+r)
-print(json.dumps({"legacy_redirects":len(old),"sitemap_urls":len(urls),"detail_pages":len(SLUGS),"errors":sorted(set(errors)),"release_blockers":sorted(set(blockers)),"release_ready":not errors and not blockers},indent=2))
+print(json.dumps({"legacy_redirects":len(old),"sitemap_urls":len(urls),"detail_pages":len(SLUGS),"anchor_checks":anchor_count,"errors":sorted(set(errors)),"release_blockers":sorted(set(blockers)),"release_ready":not errors and not blockers},indent=2))
 sys.exit(1 if errors or (blockers and "--preview" not in sys.argv) else 0)

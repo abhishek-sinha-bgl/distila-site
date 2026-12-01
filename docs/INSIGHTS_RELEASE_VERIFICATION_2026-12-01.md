@@ -9,3 +9,10 @@ The original approved PDF is attached to this commit at `/insights/research/reim
 - Job Family: exact opening and closing executive-summary paragraphs; the report has an executive summary rather than a separately titled abstract.
 
 The V2 detail page is noindex and excluded from the sitemap until the original abstract is recovered. Do not merge until that source and the full release checks are verified. Preserve V1 and V2 identifiers separately. The cover SVG uses the approved PDF panel layout and canonical botanical source artwork; the exact raster cover and 1200×630 JPEG artwork should be generated from the PDF with the attached artwork script and committed. The script must verify the input digest.
+
+
+## First executed browser review (0388b87)
+- GitHub Actions run 46572084706: 24 real Chromium renders, 0 failures, no reported page errors or broken images, no horizontal overflow, no automatic PDF requests. Local redirect emulation returned 308 for all 39 routes. Both served and downloaded PDF SHA-256 matched the assured report.
+- 56 sitemap entries; four detail pages; preview validation passed. Strict release gate failed solely on missing verified V2 abstract. Screenshots and results: https://github.com/abhishek-sinha-bgl/distila-site/actions/runs/46572084706/artifacts/15449989315
+- First run generated actual cover and social artwork. These exact raster files are committed in this revision and referenced in the HTML. Cover SHA-256 3ec135b63b31f142666c907e76eff99d0f0822d3ef410ad76731529df6a0c813; social SHA-256 2044f6d38acaadbc17d83774e94e7b3140ecc7d1b4cbb8ecbc3e68378e24d6cd. Review captures from first run show provisional cover SVG; subsequent run uses committed raster.
+- Final verification now checks anchor targets on the eight pages, both artwork hashes, keyboard menu and skip navigation, and actual Read PDF link request. Local emulation does not prove production Vercel redirects or third-party Zenodo availability. Keep draft until V2 abstract, final render review and external link/deployment checks are complete.
