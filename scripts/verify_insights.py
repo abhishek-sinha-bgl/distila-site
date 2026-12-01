@@ -1,67 +1,84 @@
-"""Validate the Insights migration before merging to production. Run from the repo root."""
+"""Fail-closed release checks. --preview records blockers without allowing release."""
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import hashlib, json, sys, xml.etree.ElementTree as ET
-ROOT = Path(__file__).resolve().parents[1]
-PDF = ROOT / "insights/research/reimagining-job-roles-and-families/report.pdf"
-EXPECTED = "d58d9fd6ac561f9d9dcc77415f62c22b17e11105527abd74a73fa1448fe6490c"
-errors = []
-if not PDF.is_file():
-    errors.append("Approved report PDF is missing")
-elif hashlib.sha256(PDF.read_bytes()).hexdigest() != EXPECTED:
-    errors.append("Report PDF SHA-256 differs from the approved publication candidate")
+ROOT=Path(__file__).resolve().parents[1]
+BASE="/insights/research/"
+SLUGS={"reimagining-job-roles-and-families":None,"dcbr-engine":"10.5281/zenodo.19204972","regwatch":"10.5281/zenodo.19301680","governed-research-state":"10.5281/zenodo.23188285"}
+SITE="https://epistamate.com"
+EXPECTED="d58d9fd6ac561f9d9dcc77415f62c22b17e11105527abd74a73fa1448fe6490c"
+errors=[]; blockers=[]
+def check(ok,message,target=errors):
+    if not ok: target.append(message)
 def file_for(route):
-    p = ROOT / unquote(route).lstrip("/")
-    return p / "index.html" if p.is_dir() or route.endswith("/") else p
-redirects = json.loads((ROOT / "vercel.json").read_text())["redirects"]
-old = [r for r in redirects if r["source"].startswith("/blog")]
-if len(old) != 39:
-    errors.append("Unexpected legacy Insights redirect count")
-for r in old:
-    if not r.get("permanent") or not file_for(r["destination"]).is_file():
-        errors.append("Invalid redirect: " + str(r))
-if (ROOT / "blog").exists():
-    errors.append("Old blog directory still present")
-urls = [x.text for x in ET.parse(ROOT / "sitemap.xml").iter() if x.tag.endswith("}loc")]
-if len(urls) != len(set(urls)):
-    errors.append("Duplicate sitemap URL")
-for url in urls:
-    path = urlsplit(url).path
-    if path.startswith("/blog") or not file_for(path).is_file():
-        errors.append("Invalid sitemap URL: " + url)
-class Links(HTMLParser):
-    def __init__(self, path):
-        super().__init__()
-        self.path = path
-    def handle_starttag(self, tag, attrs):
-        a = dict(attrs)
-        for k in ("href", "src", "poster"):
-            v = a.get(k)
-            if not v or v.startswith(("#", "mailto:", "data:", "javascript:", "//")):
-                continue
-            url = urlsplit(v)
-            if url.netloc and url.netloc != "epistamate.com":
-                continue
-            if url.scheme and url.scheme not in ("http", "https"):
-                continue
-            path = url.path
-            if not path:
-                continue
-            if not path.startswith("/"):
-                target = (self.path.parent / unquote(path)).resolve()
-                if target.is_dir():
-                    target /= "index.html"
-            else:
-                target = file_for(path)
-            if path.startswith("/blog"):
-                errors.append(f"{self.path.relative_to(ROOT)}: obsolete URL {v}")
-            elif not target.is_file() and not path.startswith("/api/"):
-                errors.append(f"{self.path.relative_to(ROOT)}: missing link target {v}")
-for p in (ROOT / "insights").rglob("*.html"):
-    parser = Links(p)
-    parser.feed(p.read_text(encoding="utf-8"))
-if errors:
-    print("\n".join(sorted(set(errors))))
-    sys.exit(1)
-print("Insights migration and report integrity checks passed.")
+    p=ROOT/unquote(route).lstrip("/")
+    return p/"index.html" if p.is_dir() or route.endswith("/") else p
+class Page(HTMLParser):
+    def __init__(self,p):
+        super().__init__(); self.p=p; self.tags=[]; self.ids=set(); self.meta={}; self.canonical=[]; self.feed(p.read_text())
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs);self.tags.append((tag,a))
+        if a.get("id"): self.ids.add(a["id"])
+        if tag=="meta": self.meta[a.get("name",a.get("property",""))]=a.get("content","")
+        if tag=="link" and a.get("rel")=="canonical": self.canonical.append(a.get("href"))
+    def elements(self,tag): return [a for t,a in self.tags if t==tag]
+    def local(self,href):
+        u=urlsplit(href)
+        if u.netloc and u.netloc!="epistamate.com" or u.scheme and u.scheme not in ("http","https"): return None
+        if not u.path: return self.p
+        if u.path.startswith("/"): return file_for(u.path)
+        p=(self.p.parent/unquote(u.path)).resolve()
+        return p/"index.html" if p.is_dir() else p
+pdf=file_for(BASE+"reimagining-job-roles-and-families/report.pdf")
+check(pdf.is_file() and pdf.stat().st_size==1304183 and hashlib.sha256(pdf.read_bytes()).hexdigest()==EXPECTED,"Approved PDF missing or identity mismatch")
+redirects=json.loads((ROOT/"vercel.json").read_text())["redirects"]
+old=[r for r in redirects if r["source"].startswith("/blog")]
+check(len(old)==39,"Expected 39 legacy redirects")
+for r in old: check(r.get("permanent") and file_for(urlsplit(r["destination"]).path).is_file(),"Invalid redirect: "+str(r))
+check(not (ROOT/"blog").exists(),"Legacy blog directory still present")
+urls=[x.text for x in ET.parse(ROOT/"sitemap.xml").iter() if x.tag.endswith("}loc")]
+check(len(urls)==len(set(urls)),"Duplicate sitemap URLs")
+for u in urls: check(not urlsplit(u).path.startswith("/blog") and file_for(urlsplit(u).path).is_file(),"Invalid sitemap URL: "+u)
+catalog=Page(file_for(BASE))
+catalog_links={a.get("href") for a in catalog.elements("a")}
+for slug,doi in SLUGS.items():
+    route=BASE+slug+"/"; p=file_for(route)
+    check(p.is_file(),"Missing detail "+route)
+    if not p.is_file(): continue
+    page=Page(p); meta=page.meta; canonical=SITE+route
+    check(route in catalog_links,"No catalogue link: "+route)
+    check(page.canonical==[canonical] and meta.get("og:url")==canonical,"Canonical/OG URL mismatch: "+route)
+    for key in ("citation_title","citation_author","citation_publication_date","og:title","og:description","og:image","twitter:card"): check(bool(meta.get(key)),f"Missing {key}: {route}")
+    check(len(page.elements("h1"))==1,"Expected one H1: "+route)
+    status=[a.get("data-abstract-status") for _,a in page.tags if "data-abstract-status" in a]
+    verified=status==["verified"]
+    check(verified,"Abstract not verified: "+route,blockers)
+    check((canonical in urls)==verified,"Sitemap inclusion differs from verified status: "+route)
+    check(("noindex" in meta.get("robots",""))!=verified,"Robots status inconsistent: "+route)
+    image=page.local(meta.get("og:image",""))
+    check(image is not None and image.is_file(),"Missing social image: "+route,blockers)
+    if doi:
+        check(meta.get("citation_doi")==doi and any(a.get("href")=="https://doi.org/"+doi for a in page.elements("a")),"DOI mismatch: "+route)
+    else:
+        links={a.get("id"):a for a in page.elements("a")}
+        read=links.get("read-pdf",{}); down=links.get("download-pdf",{})
+        check(read.get("href")==route+"report.pdf" and "download" not in read,"Read PDF action invalid")
+        check(down.get("href")==route+"report.pdf" and "download" in down,"Download PDF action invalid")
+        check(not any(tag in ("iframe","embed","object") and "report.pdf" in str(a) or tag=="link" and "report.pdf" in str(a) and a.get("rel") in ("prefetch","preload") for tag,a in page.tags),"PDF autoload present")
+        check((p.parent/"cover.jpg").is_file(),"Exact raster cover not committed",blockers)
+for p in (ROOT/"insights").rglob("*.html"):
+    page=Page(p)
+    for tag,a in page.tags:
+        for attr in ("href","src","poster"):
+            v=a.get(attr)
+            if not v or v.startswith(("#","mailto:","data:","javascript:","//")): continue
+            u=urlsplit(v); target=page.local(v)
+            if target is None: continue
+            check(not u.path.startswith("/blog"),f"{p.relative_to(ROOT)}: obsolete URL {v}")
+            check(target.is_file() or u.path.startswith("/api/"),f"{p.relative_to(ROOT)}: missing local target {v}")
+for r in ("/insights/","/insights/articles/",BASE):
+    pg=Page(file_for(r))
+    check(any(a.get("aria-label")=="Insights sections" for a in pg.elements("nav")),"Secondary navigation missing: "+r)
+print(json.dumps({"legacy_redirects":len(old),"sitemap_urls":len(urls),"detail_pages":len(SLUGS),"errors":sorted(set(errors)),"release_blockers":sorted(set(blockers)),"release_ready":not errors and not blockers},indent=2))
+sys.exit(1 if errors or (blockers and "--preview" not in sys.argv) else 0)
