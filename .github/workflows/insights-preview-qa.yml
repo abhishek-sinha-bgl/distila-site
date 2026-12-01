@@ -42,3 +42,29 @@ jobs:
             qa/
             insights/research/reimagining-job-roles-and-families/cover.jpg
             insights/research/reimagining-job-roles-and-families/social.jpg
+  cleanup-release-branch:
+    if: github.event_name == 'push' && github.repository == 'abhishek-sinha-bgl/distila-site'
+    needs: preview
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - name: Remove PR 69 branch only after verified production deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          branch="feature/insights-research-publication-20261201"
+          pr="$(gh api "repos/$repo/pulls/69")"
+          if ! jq -e --arg sha "$RELEASE_SHA" --arg branch "$branch" '.merged == true and .merge_commit_sha == $sha and .head.ref == $branch' <<< "$pr" >/dev/null; then
+            echo "Not the PR 69 production release; no cleanup performed."
+            exit 0
+          fi
+          head="$(jq -r '.head.sha' <<< "$pr")"
+          current="$(gh api "repos/$repo/git/ref/heads/$branch" --jq '.object.sha')"
+          test "$current" = "$head" || { echo "Branch advanced since merge; retained."; exit 1; }
+          gh api --method DELETE "repos/$repo/git/refs/heads/$branch"
+          echo "Verified release branch removed: $branch"
