@@ -8,7 +8,7 @@ This repository publishes **[Epistamate](https://epistamate.com/)** on Vercel. I
 - [Strategy & Decision Continuity](https://epistamate.com/strategy.html)
 - [Research Workspace](https://epistamate.com/epistamate_demo.html)
 - [How it works](https://epistamate.com/engine.html)
-- [Insights](https://epistamate.com/blog/)
+- [Insights](https://epistamate.com/insights/)
 - [Research example](https://epistamate.com/policy-research-walkthrough.html)
 
 ## Retired desktop preview

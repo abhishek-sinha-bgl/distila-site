@@ -1,0 +1,131 @@
+"""Fail-closed release checks. --preview records blockers without allowing release."""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit, unquote
+import hashlib, json, sys, re, xml.etree.ElementTree as ET
+from html import unescape
+ROOT=Path(__file__).resolve().parents[1]
+BASE="/insights/research/"
+SLUGS={"reimagining-job-roles-and-families":None,"dcbr-engine":"10.5281/zenodo.19204972","regwatch":"10.5281/zenodo.19301680","governed-research-state":"10.5281/zenodo.23188285"}
+SITE="https://epistamate.com"
+EXPECTED="d58d9fd6ac561f9d9dcc77415f62c22b17e11105527abd74a73fa1448fe6490c"
+errors=[]; blockers=[]
+def check(ok,message,target=errors):
+    if not ok: target.append(message)
+def file_for(route):
+    p=ROOT/unquote(route).lstrip("/")
+    return p/"index.html" if p.is_dir() or route.endswith("/") else p
+class Page(HTMLParser):
+    def __init__(self,p):
+        super().__init__(); self.p=p; self.tags=[]; self.ids=set(); self.meta={}; self.canonical=[]; self.feed(p.read_text())
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs);self.tags.append((tag,a))
+        if a.get("id"): self.ids.add(a["id"])
+        if tag=="meta": self.meta[a.get("name",a.get("property",""))]=a.get("content","")
+        if tag=="link" and a.get("rel")=="canonical": self.canonical.append(a.get("href"))
+    def elements(self,tag): return [a for t,a in self.tags if t==tag]
+    def local(self,href):
+        u=urlsplit(href)
+        if u.netloc and u.netloc!="epistamate.com" or u.scheme and u.scheme not in ("http","https"): return None
+        if not u.path: return self.p
+        if u.path.startswith("/"): return file_for(u.path)
+        p=(self.p.parent/unquote(u.path)).resolve()
+        return p/"index.html" if p.is_dir() else p
+pdf=file_for(BASE+"reimagining-job-roles-and-families/report.pdf")
+check(pdf.is_file() and pdf.stat().st_size==1304183 and hashlib.sha256(pdf.read_bytes()).hexdigest()==EXPECTED,"Approved PDF missing or identity mismatch")
+redirects=json.loads((ROOT/"vercel.json").read_text())["redirects"]
+old=[r for r in redirects if r["source"].startswith("/blog")]
+check(len(old)==39,"Expected 39 legacy redirects")
+for r in old: check(r.get("permanent") and file_for(urlsplit(r["destination"]).path).is_file(),"Invalid redirect: "+str(r))
+check(not (ROOT/"blog").exists(),"Legacy blog directory still present")
+urls=[x.text for x in ET.parse(ROOT/"sitemap.xml").iter() if x.tag.endswith("}loc")]
+check(len(urls)==len(set(urls)),"Duplicate sitemap URLs")
+for u in urls: check(not urlsplit(u).path.startswith("/blog") and file_for(urlsplit(u).path).is_file(),"Invalid sitemap URL: "+u)
+catalog=Page(file_for(BASE))
+catalog_links={a.get("href") for a in catalog.elements("a")}
+for slug,doi in SLUGS.items():
+    route=BASE+slug+"/"; p=file_for(route)
+    check(p.is_file(),"Missing detail "+route)
+    if not p.is_file(): continue
+    page=Page(p); meta=page.meta; canonical=SITE+route
+    check(route in catalog_links,"No catalogue link: "+route)
+    check(page.canonical==[canonical] and meta.get("og:url")==canonical,"Canonical/OG URL mismatch: "+route)
+    for key in ("citation_title","citation_author","citation_publication_date","og:title","og:description","og:image","twitter:card"): check(bool(meta.get(key)),f"Missing {key}: {route}")
+    check(len(page.elements("h1"))==1,"Expected one H1: "+route)
+    status=[a.get("data-abstract-status") for _,a in page.tags if "data-abstract-status" in a]
+    verified=status==["verified"]
+    check(verified,"Abstract not verified: "+route,blockers)
+    check((canonical in urls)==verified,"Sitemap inclusion differs from verified status: "+route)
+    check(("noindex" in meta.get("robots",""))!=verified,"Robots status inconsistent: "+route)
+    image=page.local(meta.get("og:image",""))
+    check(image is not None and image.is_file(),"Missing social image: "+route,blockers)
+    if doi:
+        check(meta.get("citation_doi")==doi and any(a.get("href")=="https://doi.org/"+doi for a in page.elements("a")),"DOI mismatch: "+route)
+    else:
+        links={a.get("id"):a for a in page.elements("a")}
+        read=links.get("read-pdf",{}); down=links.get("download-pdf",{})
+        check(read.get("href")==route+"report.pdf" and "download" not in read,"Read PDF action invalid")
+        check(down.get("href")==route+"report.pdf" and "download" in down,"Download PDF action invalid")
+        check(not any(tag in ("iframe","embed","object") and "report.pdf" in str(a) or tag=="link" and "report.pdf" in str(a) and a.get("rel") in ("prefetch","preload") for tag,a in page.tags),"PDF autoload present")
+        for filename,digest in {"cover.jpg":"3ec135b63b31f142666c907e76eff99d0f0822d3ef410ad76731529df6a0c813","social.jpg":"2044f6d38acaadbc17d83774e94e7b3140ecc7d1b4cbb8ecbc3e68378e24d6cd"}.items():
+            artwork=p.parent/filename
+            check(artwork.is_file() and hashlib.sha256(artwork.read_bytes()).hexdigest()==digest,"Approved web artwork missing or changed: "+filename,blockers)
+        check(any(a.get("src")==route+"cover.jpg" for a in page.elements("img")),"Exact raster cover not used")
+for p in (ROOT/"insights").rglob("*.html"):
+    page=Page(p)
+    for tag,a in page.tags:
+        for attr in ("href","src","poster"):
+            v=a.get(attr)
+            if not v or v.startswith(("#","mailto:","data:","javascript:","//")): continue
+            u=urlsplit(v); target=page.local(v)
+            if target is None: continue
+            check(not u.path.startswith("/blog"),f"{p.relative_to(ROOT)}: obsolete URL {v}")
+            check(target.is_file() or u.path.startswith("/api/"),f"{p.relative_to(ROOT)}: missing local target {v}")
+# Validate local fragment links on the eight presentation-review pages.
+review_pages=[file_for(r) for r in ("/","/insights/","/insights/articles/",BASE)]+[file_for(BASE+s+"/") for s in SLUGS]
+anchor_count=0
+for p in review_pages:
+    page=Page(p)
+    for a in page.elements("a"):
+        v=a.get("href","");u=urlsplit(v)
+        if not u.fragment: continue
+        target=page.local(v)
+        if target is None or target not in review_pages: continue
+        anchor_count+=1
+        check(unquote(u.fragment) in Page(target).ids,f"{p.relative_to(ROOT)}: missing fragment {v}")
+for r in ("/insights/","/insights/articles/",BASE):
+    pg=Page(file_for(r))
+    check(any(a.get("aria-label")=="Insights sections" for a in pg.elements("nav")),"Secondary navigation missing: "+r)
+# Public edition identity and author-supplied verbatim abstract (standard v1.2).
+fixture=json.loads((ROOT/"docs/governed-research-state-v2-publication-source.json").read_text())
+grs=file_for(BASE+"governed-research-state/").read_text()
+def graph(html):
+    return json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',html,re.S).group(1))["@graph"]
+def text_content(html):
+    return unescape(re.sub(r"<[^>]+>","",html)).strip()
+sec=re.search(r'<section class="publication-abstract"[^>]*>(.*?)</section>',grs,re.S).group(1)
+paragraphs=[text_content(x) for x in re.findall(r"<p>(.*?)</p>",sec,re.S)]
+check("\n\n".join(paragraphs)==fixture["abstract"],"V2 abstract differs from author-original supplied text")
+check(text_content(re.search(r"<h1>(.*?)</h1>",grs,re.S).group(1))==fixture["title"],"V2 main title not separate")
+check(f'<p class="publication-subtitle">{fixture["subtitle"]}</p>' in grs,"V2 subtitle missing")
+for file in (file_for(BASE+"governed-research-state/"),file_for(BASE)):
+    nodes=[n for n in graph(file.read_text()) if n.get("identifier")==fixture["doi"]]
+    check(len(nodes)==1 and nodes[0].get("abstract")==fixture["abstract"] and nodes[0].get("version")=="2.0" and nodes[0].get("datePublished")==fixture["date"],"V2 structured metadata mismatch: "+str(file))
+check("https://doi.org/"+fixture["prior_doi"] in grs,"Earlier V2 version DOI missing")
+job=file_for(BASE+"reimagining-job-roles-and-families/")
+report=next(n for n in graph(job.read_text()) if n.get("@type")=="Report")
+check(report.get("version")=="1.0" and report.get("datePublished")=="2026-12-01","First public edition metadata mismatch")
+for p in (file_for("/insights/"),file_for(BASE),job):
+    check(not re.search(r'(?i)\b(?:assured candidate|final candidate|public v[23]|version 3|edition 3|draft v[0-9])\b',p.read_text()),"Internal manuscript identity leaked: "+str(p))
+# The unchanged PDF is checked byte-for-byte above. Also check its title and cover text.
+import fitz
+with fitz.open(pdf) as d:
+    check(d.metadata.get("title")=="Reimagining job roles and families in the AI age","PDF title mismatch")
+    check(not re.search(r'(?i)\b(?:candidate|draft|version 3|edition 3|v3)\b',d[0].get_text()),"Internal edition label on PDF cover")
+
+catalog_text=file_for(BASE).read_text()
+check("<h1>Epistamate Research</h1>" in catalog_text,"Research catalogue heading mismatch")
+check(catalog_text.count("research-editorial-card")==3,"Expected three technical editorial introductions")
+check(not re.search(r'<p class="publication-meta doi">',catalog_text),"Bibliography metadata leaked into catalogue cards")
+print(json.dumps({"legacy_redirects":len(old),"sitemap_urls":len(urls),"detail_pages":len(SLUGS),"anchor_checks":anchor_count,"errors":sorted(set(errors)),"release_blockers":sorted(set(blockers)),"release_ready":not errors and not blockers},indent=2))
+sys.exit(1 if errors or (blockers and "--preview" not in sys.argv) else 0)

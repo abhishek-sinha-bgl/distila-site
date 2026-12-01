@@ -1,0 +1,70 @@
+name: Insights release QA
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths: ['insights/**', 'vercel.json', 'sitemap.xml', 'scripts/verify_insights*.py', '.github/workflows/insights-preview-qa.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pymupdf pillow playwright
+      - run: python scripts/verify_insights.py
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/verify_insights_browser.py
+        if: github.event_name == 'pull_request'
+      - name: Verify original external publication destinations
+        if: github.event_name == 'pull_request'
+        run: python scripts/verify_insights_hosted.py https://epistamate.com --external-only
+      - name: Verify public production pages, metadata, PDF, redirects and DOI destinations
+        if: github.event_name == 'push'
+        run: python scripts/verify_insights_hosted.py https://epistamate.com
+      - name: Exercise actual public publication navigation and PDF actions
+        if: github.event_name == 'push'
+        env:
+          INSIGHTS_ORIGIN: https://epistamate.com
+        run: python scripts/verify_insights_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: insights-rendered-review
+          path: |
+            qa/
+            insights/research/reimagining-job-roles-and-families/cover.jpg
+            insights/research/reimagining-job-roles-and-families/social.jpg
+  cleanup-release-branch:
+    if: github.event_name == 'push' && github.repository == 'abhishek-sinha-bgl/distila-site'
+    needs: preview
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - name: Remove PR 69 branch only after verified production deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          branch="feature/insights-research-publication-20261201"
+          pr="$(gh api "repos/$repo/pulls/69")"
+          if ! jq -e --arg sha "$RELEASE_SHA" --arg branch "$branch" '.merged == true and .merge_commit_sha == $sha and .head.ref == $branch' <<< "$pr" >/dev/null; then
+            echo "Not the PR 69 production release; no cleanup performed."
+            exit 0
+          fi
+          head="$(jq -r '.head.sha' <<< "$pr")"
+          current="$(gh api "repos/$repo/git/ref/heads/$branch" --jq '.object.sha')"
+          test "$current" = "$head" || { echo "Branch advanced since merge; retained."; exit 1; }
+          gh api --method DELETE "repos/$repo/git/refs/heads/$branch"
+          echo "Verified release branch removed: $branch"

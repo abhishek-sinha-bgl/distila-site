@@ -1,0 +1,99 @@
+"""Real Chromium rendering against the checked-out draft, with local Vercel redirect emulation."""
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from functools import partial
+from threading import Thread
+from urllib.parse import urlsplit
+import hashlib,json,sys,os
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/"qa"; OUT.mkdir(exist_ok=True); (OUT/"screenshots").mkdir(exist_ok=True)
+BASE="/insights/research/"
+PAGES={"home":"/","insights":"/insights/","articles":"/insights/articles/","research":BASE,**{s:BASE+s+"/" for s in ("reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")}}
+SIZES={"desktop":(1440,1000),"tablet":(768,1024),"mobile":(390,844)}
+redirects={r["source"]:r["destination"] for r in json.loads((ROOT/"vercel.json").read_text())["redirects"]}
+class Handler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        path=urlsplit(self.path).path
+        if path in redirects:
+            self.send_response(308);self.send_header("Location",redirects[path]);self.end_headers();return
+        super().do_GET()
+server=ThreadingHTTPServer(("127.0.0.1",0),partial(Handler,directory=str(ROOT)))
+Thread(target=server.serve_forever,daemon=True).start()
+origin=os.environ.get("INSIGHTS_ORIGIN",f"http://127.0.0.1:{server.server_port}").rstrip("/")
+results=[]; failures=[]; observations=[]
+with sync_playwright() as p:
+    browser=p.chromium.launch(headless=True)
+    for device,(w,h) in SIZES.items():
+        context=browser.new_context(viewport={"width":w,"height":h},accept_downloads=True)
+        for name,path in PAGES.items():
+            page=context.new_page();requests=[];errors=[]
+            page.on("request",lambda r:requests.append(r.url))
+            page.on("pageerror",lambda e:errors.append(str(e)))
+            try:
+                response=page.goto(origin+path,wait_until="domcontentloaded",timeout=30000)
+                try: page.evaluate("Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,3500))])")
+                except Exception: pass
+                # Full-page capture must not race remote or lazy image decoding.
+                page.evaluate("""async()=>{for(const i of document.images)i.loading='eager';await Promise.race([Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,8000))])}""")
+                page.screenshot(path=str(OUT/"screenshots"/f"{name}-{device}.png"),full_page=True,animations="disabled",timeout=30000)
+                metrics=page.evaluate("""()=>({scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth,h1:document.querySelector('h1')?.textContent?.trim(),images:[...document.images].filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src),canonical:document.querySelector('link[rel=canonical]')?.href})""")
+                result={"page":name,"device":device,"status":response.status,"metrics":metrics,"page_errors":errors,"pdf_auto_requested":any(urlsplit(u).path.endswith("/report.pdf") for u in requests)}
+                if response.status!=200 or metrics["scrollWidth"]>w+2 or result["pdf_auto_requested"]: failures.append(result)
+                if metrics["images"] or errors: observations.append(result)
+                if metrics["images"]: failures.append({"page":name,"device":device,"image_load":metrics["images"]})
+                if name=="research":
+                    result["featured_top"]=page.locator(".publication-feature").bounding_box()["y"]
+                    if result["featured_top"]>=h: failures.append({"catalogue_feature_below_viewport":device,"y":result["featured_top"]})
+                if path.startswith("/insights/"):
+                    page.keyboard.press("Tab")
+                    result["first_tab"]=page.evaluate("document.activeElement.textContent.trim()")
+                    if result["first_tab"]!="Skip to main content": failures.append({"page":name,"device":device,"keyboard":result["first_tab"]})
+                    else:
+                        page.keyboard.press("Enter")
+                        result["skip_target"]=urlsplit(page.url).fragment
+                        if result["skip_target"]!="main-content": failures.append({"page":name,"device":device,"skip_target":result["skip_target"]})
+                    toggle=page.locator(".nav-toggle")
+                    if toggle.count() and toggle.is_visible():
+                        toggle.focus();page.keyboard.press("Enter")
+                        result["keyboard_menu_open"]=toggle.get_attribute("aria-expanded")=="true"
+                        page.keyboard.press("Enter")
+                        result["keyboard_menu_closed"]=toggle.get_attribute("aria-expanded")=="false"
+                        if not (result["keyboard_menu_open"] and result["keyboard_menu_closed"]): failures.append({"page":name,"device":device,"keyboard_menu":"failed"})
+                results.append(result)
+            except Exception as e: failures.append({"page":name,"device":device,"error":str(e)})
+            finally: page.close()
+        context.close()
+    ctx=browser.new_context(accept_downloads=True)
+    page=ctx.new_page()
+    page.goto(origin+BASE)
+    for name,path in PAGES.items():
+        if not path.startswith(BASE) or path==BASE: continue
+        page.goto(origin+BASE);page.locator(f'main a[href="{path}"]').first.click()
+        if urlsplit(page.url).path!=path: failures.append({"publication_navigation":name})
+    job=PAGES["reimagining-job-roles-and-families"]
+    page.goto(origin+job)
+    read=page.locator("#read-pdf")
+    href=read.get_attribute("href")
+    r=ctx.request.get(origin+href)
+    digest=hashlib.sha256(r.body()).hexdigest()
+    if r.status!=200 or "application/pdf" not in r.headers.get("content-type","") or digest!="d58d9fd6ac561f9d9dcc77415f62c22b17e11105527abd74a73fa1448fe6490c": failures.append({"read_pdf":r.status,"sha256":digest})
+    # Exercise the read link itself; Chromium can open its PDF viewer or hand off
+    # to the browser download handler depending on its headless viewer build.
+    with page.expect_request(lambda request: urlsplit(request.url).path==href,timeout=15000) as read_event:
+        read.focus();page.keyboard.press("Enter")
+    if read_event.value.method!="GET": failures.append({"read_link_method":read_event.value.method})
+    page.goto(origin+job)
+    with page.expect_download() as event: page.locator("#download-pdf").click()
+    downloaded=hashlib.sha256(Path(event.value.path()).read_bytes()).hexdigest()
+    if downloaded!=digest: failures.append({"download_pdf":downloaded})
+    for source,dest in redirects.items():
+        if not source.startswith("/blog"): continue
+        r=ctx.request.get(origin+source,max_redirects=0)
+        if r.status not in (301,308) or urlsplit(r.headers.get("location","")).path!=dest: failures.append({"redirect":source,"status":r.status})
+    browser.close()
+server.shutdown()
+summary={"renders":len(results),"results":results,"failures":failures,"observations":observations,"read_pdf_sha256":digest,"download_pdf_sha256":downloaded,"origin":origin,"limitation":"Hosted Chromium when INSIGHTS_ORIGIN is provided; otherwise local Chromium with emulated redirects. External DOI endpoints checked separately."}
+(OUT/"browser-results.json").write_text(json.dumps(summary,indent=2))
+print(json.dumps(summary,indent=2))
+sys.exit(bool(failures))
