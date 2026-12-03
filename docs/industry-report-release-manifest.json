@@ -1,0 +1,34 @@
+{
+  "ai-automotive-engineering-manufacturing": {
+    "title": "AI and the Economics of Automotive Engineering and Manufacturing",
+    "pages": 26,
+    "pdf_bytes": 720976,
+    "pdf_sha256": "0053274f3863aaf7ca7e884aad5306493641110f61f16cfa75adc82aa3366889",
+    "artwork": {
+      "cover.jpg": "b0f88ba0fcf1ce60e01d6ecffe7e1bf449e64255bea264ba84a27b55f25bfe1b",
+      "social.jpg": "8e72872e590f06e62ac7e2a7e806551b487a60507035c66d7b7f068e53fd2b9c"
+    },
+    "research_revision": "ff6f9da9244861616413f2c33a748fce709c4483",
+    "git_blobs": {
+      "report.pdf": "e1e8454788c6defb55a5c276f3870ebe06b747cd",
+      "cover.jpg": "a9f800e21dff27834ed0ae3c25caa6a943557855",
+      "social.jpg": "0a43344831dbf154d52d59a85d11fb27c3a1ba8f"
+    }
+  },
+  "ai-evolving-telecommunications-business": {
+    "title": "AI and the Evolving Telecommunications Business",
+    "pages": 27,
+    "pdf_bytes": 468733,
+    "pdf_sha256": "3449baa674a30ac0cb8857d72830556e7a51c399fe7158df19b0cad644a76bbc",
+    "artwork": {
+      "cover.jpg": "8f708d1b23a2f83645025a0c71c37181210c42e0ca797cf1c121761fe1506145",
+      "social.jpg": "5e5c669affd27c17d5f96073906270f88e81471c50e7edbf16789264d5664409"
+    },
+    "research_revision": "ff6f9da9244861616413f2c33a748fce709c4483",
+    "git_blobs": {
+      "report.pdf": "70c8e568e0da08d720757fa8eaccc390e9b55b0d",
+      "cover.jpg": "d828ca4951cd6f453527764af5c3d7f78df1ccef",
+      "social.jpg": "6476d4e6ee35daa74987b2d950193a9c14d0953d"
+    }
+  }
+}
