@@ -47,7 +47,7 @@ with sync_playwright() as p:
                 if result["research_nav_links"]!=1: failures.append({"research_nav":name,"device":device,"count":result["research_nav_links"]})
                 if name=="home" and page.locator('.home-entry-actions a[href="/insights/research/"]').count()!=1: failures.append({"home_research_action":device})
                 if name=="research":
-                    result["featured_top"]=page.locator(".publication-feature").bounding_box()["y"]
+                    result["featured_top"]=page.locator(".publication-feature").first.bounding_box()["y"]
                     if result["featured_top"]>=h: failures.append({"catalogue_feature_below_viewport":device,"y":result["featured_top"]})
                     result["forthcoming_cards"]=page.locator(".research-forthcoming-card").count()
                     result["forthcoming_motifs"]=page.locator(".research-industry-motif svg").count()
