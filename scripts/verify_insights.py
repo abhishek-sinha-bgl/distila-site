@@ -127,5 +127,20 @@ catalog_text=file_for(BASE).read_text()
 check("<h1>Epistamate Research</h1>" in catalog_text,"Research catalogue heading mismatch")
 check(catalog_text.count("research-editorial-card")==3,"Expected three technical editorial introductions")
 check(not re.search(r'<p class="publication-meta doi">',catalog_text),"Bibliography metadata leaked into catalogue cards")
+commissioned_links=[a.get("href","") for a in catalog.elements("a") if a.get("href","").startswith("mailto:hello@epistamate.com?subject=Commissioned")]
+check("commissioned-research" in catalog.ids and bool(commissioned_links),"Commissioned research section or contact route missing")
+check({a.get("data-industry") for a in catalog.elements("article") if a.get("data-industry")}=={"automotive","telecommunications","oil-and-gas"},"Forthcoming industry cards mismatch")
+check(catalog_text.count('<p class="publication-kicker">Coming soon</p>')==3,"Forthcoming labels mismatch")
+check("research-perspective" in catalog.ids and "without charge" in catalog_text,"Research perspective or access statement missing")
+check(BASE+"#commissioned-research" in {a.get("href") for a in Page(job).elements("a")},"Report-to-commissioned research route missing")
+# Every public page using the standard primary navigation must expose Research.
+for p in ROOT.rglob("*.html"):
+    rel=p.relative_to(ROOT)
+    if rel.parts[0] in ("preview","qa",".git"): continue
+    raw=p.read_text()
+    nav=re.search(r'<div class="nav-links">([\s\S]*?)</div>',raw)
+    if nav:
+        check(nav.group(1).count('href="/insights/research/"')==1,"Missing or duplicate Research navigation: "+str(rel))
+check('class="btn-secondary" href="/insights/research/">Epistamate Research' in (ROOT/"index.html").read_text(),"Homepage research action missing")
 print(json.dumps({"legacy_redirects":len(old),"sitemap_urls":len(urls),"detail_pages":len(SLUGS),"anchor_checks":anchor_count,"errors":sorted(set(errors)),"release_blockers":sorted(set(blockers)),"release_ready":not errors and not blockers},indent=2))
 sys.exit(1 if errors or (blockers and "--preview" not in sys.argv) else 0)
