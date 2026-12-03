@@ -8,7 +8,7 @@ origin=sys.argv[1].rstrip("/")
 external_only="--external-only" in sys.argv
 expected="d58d9fd6ac561f9d9dcc77415f62c22b17e11105527abd74a73fa1448fe6490c"
 base="/insights/research/"
-paths=["/","/insights/","/insights/articles/",base]+[base+s+"/" for s in ("reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")]
+paths=["/","/insights/","/insights/articles/",base]+[base+s+"/" for s in ("ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")]
 paths.append("/insights/articles/industry-insights/telecommunications/")
 results=[];failures=[]
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -51,7 +51,7 @@ def hosted_page(status,final,headers,body,path):
         pattern=rb'<script type="application/ld\+json">(.*?)</script>'
         if [json.loads(x) for x in re.findall(pattern,body,re.S)]!=[json.loads(x) for x in re.findall(pattern,local.read_bytes(),re.S)]:return False
     if path==base:
-        if b"Epistamate Research</h1>" not in body or body.count(b"research-editorial-card")!=3:return False
+        if b"Epistamate Research</h1>" not in body or body.count(b"research-editorial-card")!=3 or body.count(b"industry-report-feature")!=2:return False
     if path.endswith("/telecommunications/"):
         if b"telecommunications" not in body.lower():return False
     return True
@@ -74,6 +74,8 @@ if not external_only:
     run("hosted sitemap",origin+"/sitemap.xml",sitemap_ok)
     pdf=base+"reimagining-job-roles-and-families/report.pdf"
     run("hosted PDF exact bytes",origin+pdf,lambda s,f,h,b:s==200 and "application/pdf" in h.get("Content-Type",h.get("content-type","")).lower() and hashlib.sha256(b).hexdigest()==expected)
+    for slug,record in json.loads((ROOT/"docs/industry-report-release-manifest.json").read_text()).items():
+        run("hosted industry PDF exact bytes",origin+base+slug+"/report.pdf",lambda s,f,h,b,r=record:s==200 and "application/pdf" in h.get("Content-Type",h.get("content-type","")).lower() and hashlib.sha256(b).hexdigest()==r["pdf_sha256"])
     for red in json.loads((ROOT/"vercel.json").read_text())["redirects"]:
         if red["source"].startswith("/blog"):
             run("hosted permanent redirect",origin+red["source"],lambda s,f,h,b,d=red["destination"]:s in (301,308) and urlsplit(h.get("Location",h.get("location",""))).path==d,False)

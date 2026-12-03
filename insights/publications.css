@@ -48,3 +48,6 @@
 
 /* Small editorial motifs identify forthcoming research without implying completed covers. */
 .research-industry-motif{width:76px;height:56px;display:flex;align-items:center;justify-content:center;background:var(--research-ivory);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:.8rem}.research-industry-motif svg{width:66px;height:48px}
+
+/* Industry report catalogue additions */
+.research-catalogue .industry-report-feature{margin-top:1rem}.research-forthcoming .research-industry-grid{grid-template-columns:minmax(0,1fr)}.research-forthcoming .research-forthcoming-card{max-width:420px}
