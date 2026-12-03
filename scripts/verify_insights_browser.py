@@ -42,6 +42,10 @@ with sync_playwright() as p:
                 if response.status!=200 or metrics["scrollWidth"]>w+2 or result["pdf_auto_requested"]: failures.append(result)
                 if metrics["images"] or errors: observations.append(result)
                 if metrics["images"]: failures.append({"page":name,"device":device,"image_load":metrics["images"]})
+                nav_research=page.locator('.nav-links a[href="/insights/research/"]')
+                result["research_nav_links"]=nav_research.count()
+                if result["research_nav_links"]!=1: failures.append({"research_nav":name,"device":device,"count":result["research_nav_links"]})
+                if name=="home" and page.locator('.home-entry-actions a[href="/insights/research/"]').count()!=1: failures.append({"home_research_action":device})
                 if name=="research":
                     result["featured_top"]=page.locator(".publication-feature").bounding_box()["y"]
                     if result["featured_top"]>=h: failures.append({"catalogue_feature_below_viewport":device,"y":result["featured_top"]})
@@ -60,6 +64,7 @@ with sync_playwright() as p:
                     if toggle.count() and toggle.is_visible():
                         toggle.focus();page.keyboard.press("Enter")
                         result["keyboard_menu_open"]=toggle.get_attribute("aria-expanded")=="true"
+                        if not nav_research.is_visible(): failures.append({"research_nav_hidden":name,"device":device})
                         page.keyboard.press("Enter")
                         result["keyboard_menu_closed"]=toggle.get_attribute("aria-expanded")=="false"
                         if not (result["keyboard_menu_open"] and result["keyboard_menu_closed"]): failures.append({"page":name,"device":device,"keyboard_menu":"failed"})
