@@ -50,6 +50,8 @@ with sync_playwright() as p:
                     result["featured_top"]=page.locator(".publication-feature").bounding_box()["y"]
                     if result["featured_top"]>=h: failures.append({"catalogue_feature_below_viewport":device,"y":result["featured_top"]})
                     result["forthcoming_cards"]=page.locator(".research-forthcoming-card").count()
+                    result["forthcoming_motifs"]=page.locator(".research-industry-motif svg").count()
+                    if result["forthcoming_motifs"]!=3: failures.append({"industry_motifs":device})
                     result["commissioned_contact"]=page.locator('#commissioned-research a[href^="mailto:hello@epistamate.com"]').count()
                     if result["forthcoming_cards"]!=3 or result["commissioned_contact"]!=1: failures.append({"research_offering":device,"cards":result["forthcoming_cards"],"contacts":result["commissioned_contact"]})
                 if path.startswith("/insights/"):

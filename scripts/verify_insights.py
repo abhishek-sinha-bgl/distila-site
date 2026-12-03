@@ -131,7 +131,11 @@ commissioned_links=[a.get("href","") for a in catalog.elements("a") if a.get("hr
 check("commissioned-research" in catalog.ids and bool(commissioned_links),"Commissioned research section or contact route missing")
 check({a.get("data-industry") for a in catalog.elements("article") if a.get("data-industry")}=={"automotive","telecommunications","oil-and-gas"},"Forthcoming industry cards mismatch")
 check(catalog_text.count('<p class="publication-kicker">Coming soon</p>')==3,"Forthcoming labels mismatch")
-check("research-perspective" in catalog.ids and "without charge" in catalog_text,"Research perspective or access statement missing")
+check("research-perspective" in catalog.ids and "appropriate attribution" in catalog_text,"Research perspective or reuse orientation missing")
+check("Free to read" not in catalog_text and "Available without charge" not in job.read_text(),"Transactional access labels remain")
+check(catalog_text.count('class="research-industry-motif"')==3,"Forthcoming editorial motifs mismatch")
+check(any(a.get("href")=="https://orcid.org/0009-0006-1638-9614" for a in Page(job).elements("a")),"Visible ORCID link missing")
+check(any(a.get("href")=="https://creativecommons.org/licenses/by/4.0/" and a.get("rel")=="license" for a in Page(job).elements("a")),"Reuse notice or licence link missing")
 check(BASE+"#commissioned-research" in {a.get("href") for a in Page(job).elements("a")},"Report-to-commissioned research route missing")
 # Every public page using the standard primary navigation must expose Research.
 for p in ROOT.rglob("*.html"):
