@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 BASE="/insights/research/"
 SLUGS={"ai-automotive-engineering-manufacturing":None,"ai-evolving-telecommunications-business":None,"reimagining-job-roles-and-families":None,"dcbr-engine":"10.5281/zenodo.19204972","regwatch":"10.5281/zenodo.19301680","governed-research-state":"10.5281/zenodo.23188285"}
 SITE="https://epistamate.com"
-EXPECTED="d58d9fd6ac561f9d9dcc77415f62c22b17e11105527abd74a73fa1448fe6490c"
+EXPECTED="156d471cca0d20a3ae106aff2e2b73d83f2eb4a186405e97aadb782f492445bc"
 errors=[]; blockers=[]
 def check(ok,message,target=errors):
     if not ok: target.append(message)
@@ -32,7 +32,7 @@ class Page(HTMLParser):
         p=(self.p.parent/unquote(u.path)).resolve()
         return p/"index.html" if p.is_dir() else p
 pdf=file_for(BASE+"reimagining-job-roles-and-families/report.pdf")
-check(pdf.is_file() and pdf.stat().st_size==1304183 and hashlib.sha256(pdf.read_bytes()).hexdigest()==EXPECTED,"Approved PDF missing or identity mismatch")
+check(pdf.is_file() and pdf.stat().st_size==1867723 and hashlib.sha256(pdf.read_bytes()).hexdigest()==EXPECTED,"Approved PDF missing or identity mismatch")
 redirects=json.loads((ROOT/"vercel.json").read_text())["redirects"]
 old=[r for r in redirects if r["source"].startswith("/blog")]
 check(len(old)==39,"Expected 39 legacy redirects")
@@ -67,7 +67,7 @@ for slug,doi in SLUGS.items():
         check(read.get("href")==route+"report.pdf" and "download" not in read,"Read PDF action invalid")
         check(down.get("href")==route+"report.pdf" and "download" in down,"Download PDF action invalid")
         check(not any(tag in ("iframe","embed","object") and "report.pdf" in str(a) or tag=="link" and "report.pdf" in str(a) and a.get("rel") in ("prefetch","preload") for tag,a in page.tags),"PDF autoload present")
-        artwork_expected = {"cover.jpg":"3ec135b63b31f142666c907e76eff99d0f0822d3ef410ad76731529df6a0c813","social.jpg":"2044f6d38acaadbc17d83774e94e7b3140ecc7d1b4cbb8ecbc3e68378e24d6cd"} if slug=="reimagining-job-roles-and-families" else json.loads((ROOT/"docs/industry-report-release-manifest.json").read_text())[slug]["artwork"]
+        artwork_expected = {"cover.jpg":"5942d2dbbdd62398f65686b89bf42b0faa993ef08a0ccf3fb7196aedb33a5a0c","social.jpg":"d6302892cdeca9e0180b033dc00d5bebc8396806cf2abd8b518a9118e19986b5"} if slug=="reimagining-job-roles-and-families" else json.loads((ROOT/"docs/industry-report-release-manifest.json").read_text())[slug]["artwork"]
         for filename,digest in artwork_expected.items():
             artwork=p.parent/filename
             check(artwork.is_file() and hashlib.sha256(artwork.read_bytes()).hexdigest()==digest,"Approved web artwork missing or changed: "+filename,blockers)
@@ -118,7 +118,7 @@ report=next(n for n in graph(job.read_text()) if n.get("@type")=="Report")
 check(report.get("version")=="1.0" and report.get("datePublished")=="2026-12-01","First public edition metadata mismatch")
 for p in (file_for("/insights/"),file_for(BASE),job):
     check(not re.search(r'(?i)\b(?:assured candidate|final candidate|public v[23]|version 3|edition 3|draft v[0-9])\b',p.read_text()),"Internal manuscript identity leaked: "+str(p))
-# The unchanged PDF is checked byte-for-byte above. Also check its title and cover text.
+# The artwork-only replacement PDF is checked byte-for-byte above; original text and non-cover pixels are preserved in the release archive.
 import fitz
 with fitz.open(pdf) as d:
     check(d.metadata.get("title")=="Reimagining job roles and families in the AI age","PDF title mismatch")
@@ -132,6 +132,11 @@ commissioned_links=[a.get("href","") for a in catalog.elements("a") if a.get("hr
 check("commissioned-research" in catalog.ids and bool(commissioned_links),"Commissioned research section or contact route missing")
 check({a.get("data-industry") for a in catalog.elements("article") if a.get("data-industry")}=={"oil-and-gas"},"Forthcoming industry cards mismatch")
 check(catalog_text.count('<p class="publication-kicker">Coming soon</p>')==1,"Forthcoming labels mismatch")
+check(catalog.meta.get("og:image")=="https://epistamate.com/insights/research/social.jpg","Research sharing image missing")
+check((ROOT/"insights/research/social.jpg").is_file() and (ROOT/"insights/research/portfolio-motif.svg").is_file(),"Portfolio artwork missing")
+from PIL import Image
+with Image.open(ROOT/"insights/research/social.jpg") as im: check(im.size==(1200,630),"Research sharing image dimensions")
+check("research-report-grid" in catalog_text and catalog_text.count('class="publication-feature')==3,"Published report grid mismatch")
 check("research-perspective" in catalog.ids and "appropriate attribution" in catalog_text,"Research perspective or reuse orientation missing")
 check("Free to read" not in catalog_text and "Available without charge" not in job.read_text(),"Transactional access labels remain")
 check(catalog_text.count('class="research-industry-motif"')==1,"Forthcoming editorial motifs mismatch")

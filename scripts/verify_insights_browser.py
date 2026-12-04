@@ -93,7 +93,7 @@ with sync_playwright() as p:
     href=read.get_attribute("href")
     r=ctx.request.get(origin+href)
     digest=hashlib.sha256(r.body()).hexdigest()
-    if r.status!=200 or "application/pdf" not in r.headers.get("content-type","") or digest!="d58d9fd6ac561f9d9dcc77415f62c22b17e11105527abd74a73fa1448fe6490c": failures.append({"read_pdf":r.status,"sha256":digest})
+    if r.status!=200 or "application/pdf" not in r.headers.get("content-type","") or digest!="156d471cca0d20a3ae106aff2e2b73d83f2eb4a186405e97aadb782f492445bc": failures.append({"read_pdf":r.status,"sha256":digest})
     # Exercise the read link itself; Chromium can open its PDF viewer or hand off
     # to the browser download handler depending on its headless viewer build.
     with page.expect_request(lambda request: urlsplit(request.url).path==href,timeout=15000) as read_event:
