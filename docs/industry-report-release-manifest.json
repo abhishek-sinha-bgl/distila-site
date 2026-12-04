@@ -1,0 +1,110 @@
+{
+  "ai-automotive-engineering-manufacturing": {
+    "title": "AI and the Economics of Automotive Engineering and Manufacturing",
+    "pages": 26,
+    "source_revision": "ff6f9da9244861616413f2c33a748fce709c4483",
+    "original_pdf_sha256": "0053274f3863aaf7ca7e884aad5306493641110f61f16cfa75adc82aa3366889",
+    "pdf_sha256": "5db8342cba4f133e39126b7f418f42a812373d4a4a47939c768302d14a1410d1",
+    "pdf_bytes": 1299686,
+    "artwork": {
+      "cover.jpg": "49560732c606767187f66e788cf6790459e4b5f9e4ec0648bd0a47270b68068c",
+      "social.jpg": "c7889f06a86b7dc18d3347309cd71d74bdb7dec512b599a63e7abac1bd81cf9e"
+    },
+    "qa": {
+      "all_text_equal": true,
+      "all_noncover_page_pixels_equal": true,
+      "navigation_and_metadata_equal": true,
+      "cover_only_change": true,
+      "source_cover_image": {
+        "number": 4,
+        "bbox": [
+          84.25,
+          356.55078125,
+          512.2999877929688,
+          531.3507690429688
+        ],
+        "transform": [
+          428.04998779296875,
+          0,
+          0,
+          174.8000030517578,
+          84.25,
+          356.55078125
+        ],
+        "width": 1783,
+        "height": 728,
+        "colorspace": 3,
+        "cs-name": "DeviceRGB",
+        "xres": 96,
+        "yres": 96,
+        "bpc": 8,
+        "size": 51413,
+        "digest": "b'\\x05\\xd2\\x9dHx,\\xba5\\xe2\\x0cM\\xfe`9s*'",
+        "has-mask": false,
+        "xref": 14
+      }
+    },
+    "word_cover_media": "word/media/image1.png",
+    "word_sha256": "bb991473cfdde93f9cdb617b4fe001d3b3c28c0b9f067414a7acaa5f718616c7",
+    "research_revision": "de3390750d2c9c70f053c78c304808dd3b55b6cb",
+    "git_blobs": {
+      "report.pdf": "020ae2c99722a231ed2e57d62d57315b5da89991",
+      "cover.jpg": "33aadaf9649e3c6494fb658671886a941f0f19e3",
+      "social.jpg": "1b5f0311b2a8597b745ac5a3fb14e1e7a94ac017"
+    }
+  },
+  "ai-evolving-telecommunications-business": {
+    "title": "AI and the Evolving Telecommunications Business",
+    "pages": 27,
+    "source_revision": "ff6f9da9244861616413f2c33a748fce709c4483",
+    "original_pdf_sha256": "3449baa674a30ac0cb8857d72830556e7a51c399fe7158df19b0cad644a76bbc",
+    "pdf_sha256": "6d09e191eec3cd671e381451669779d985835888454b58f0f30f92329396183b",
+    "pdf_bytes": 1058314,
+    "artwork": {
+      "cover.jpg": "2bfb46d4fcbb12f6200e66c496781280e269c4eceef8e349644617e2aac455a0",
+      "social.jpg": "003101e8635307948c251affa2955e9832075d859ea7b9bd8beeaa819acc25ab"
+    },
+    "qa": {
+      "all_text_equal": true,
+      "all_noncover_page_pixels_equal": true,
+      "navigation_and_metadata_equal": true,
+      "cover_only_change": true,
+      "source_cover_image": {
+        "number": 4,
+        "bbox": [
+          84.25,
+          356.55078125,
+          512.2999877929688,
+          531.3507690429688
+        ],
+        "transform": [
+          428.04998779296875,
+          0,
+          0,
+          174.8000030517578,
+          84.25,
+          356.55078125
+        ],
+        "width": 1783,
+        "height": 728,
+        "colorspace": 3,
+        "cs-name": "DeviceRGB",
+        "xres": 96,
+        "yres": 96,
+        "bpc": 8,
+        "size": 51413,
+        "digest": "b'\\x05\\xd2\\x9dHx,\\xba5\\xe2\\x0cM\\xfe`9s*'",
+        "has-mask": false,
+        "xref": 14
+      }
+    },
+    "word_cover_media": "word/media/image1.png",
+    "word_sha256": "9e8f62f20165638ef3b49d4b1c51f8e0954cf9a670e2f9799fd9f9771967cedc",
+    "research_revision": "de3390750d2c9c70f053c78c304808dd3b55b6cb",
+    "git_blobs": {
+      "report.pdf": "672409a6f62fcda9c08362e7f726a875fada51d2",
+      "cover.jpg": "2586cb006389b50929789a588c3eeff85ee853cb",
+      "social.jpg": "cea5065fb84006d8395cb0b06d9ecab57e4f503d"
+    }
+  }
+}

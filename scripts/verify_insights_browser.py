@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"qa"; OUT.mkdir(exist_ok=True); (OUT/"screenshots").mkdir(exist_ok=True)
 BASE="/insights/research/"
-PAGES={"home":"/","insights":"/insights/","articles":"/insights/articles/","research":BASE,**{s:BASE+s+"/" for s in ("reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")}}
+PAGES={"home":"/","insights":"/insights/","articles":"/insights/articles/","research":BASE,**{s:BASE+s+"/" for s in ("ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")}}
 SIZES={"desktop":(1440,1000),"tablet":(768,1024),"mobile":(390,844)}
 redirects={r["source"]:r["destination"] for r in json.loads((ROOT/"vercel.json").read_text())["redirects"]}
 class Handler(SimpleHTTPRequestHandler):
@@ -47,13 +47,16 @@ with sync_playwright() as p:
                 if result["research_nav_links"]!=1: failures.append({"research_nav":name,"device":device,"count":result["research_nav_links"]})
                 if name=="home" and page.locator('.home-entry-actions a[href="/insights/research/"]').count()!=1: failures.append({"home_research_action":device})
                 if name=="research":
-                    result["featured_top"]=page.locator(".publication-feature").bounding_box()["y"]
+                    result["featured_top"]=page.locator(".research-report-grid").bounding_box()["y"]
+                    result["report_grid_columns"]=page.locator(".research-report-grid").evaluate("(el)=>getComputedStyle(el).gridTemplateColumns.split(' ').length")
+                    if result["report_grid_columns"]!={"desktop":3,"tablet":2,"mobile":1}[device] or page.locator(".research-report-grid .publication-feature").count()!=3: failures.append({"report_grid":device,"columns":result["report_grid_columns"]})
+                    if page.locator(".research-portfolio-motif").count()!=1: failures.append({"portfolio_motif":device})
                     if result["featured_top"]>=h: failures.append({"catalogue_feature_below_viewport":device,"y":result["featured_top"]})
                     result["forthcoming_cards"]=page.locator(".research-forthcoming-card").count()
                     result["forthcoming_motifs"]=page.locator(".research-industry-motif svg").count()
-                    if result["forthcoming_motifs"]!=3: failures.append({"industry_motifs":device})
+                    if result["forthcoming_motifs"]!=1: failures.append({"industry_motifs":device})
                     result["commissioned_contact"]=page.locator('#commissioned-research a[href^="mailto:hello@epistamate.com"]').count()
-                    if result["forthcoming_cards"]!=3 or result["commissioned_contact"]!=1: failures.append({"research_offering":device,"cards":result["forthcoming_cards"],"contacts":result["commissioned_contact"]})
+                    if result["forthcoming_cards"]!=1 or result["commissioned_contact"]!=1: failures.append({"research_offering":device,"cards":result["forthcoming_cards"],"contacts":result["commissioned_contact"]})
                 if path.startswith("/insights/"):
                     page.keyboard.press("Tab")
                     result["first_tab"]=page.evaluate("document.activeElement.textContent.trim()")
@@ -90,7 +93,7 @@ with sync_playwright() as p:
     href=read.get_attribute("href")
     r=ctx.request.get(origin+href)
     digest=hashlib.sha256(r.body()).hexdigest()
-    if r.status!=200 or "application/pdf" not in r.headers.get("content-type","") or digest!="d58d9fd6ac561f9d9dcc77415f62c22b17e11105527abd74a73fa1448fe6490c": failures.append({"read_pdf":r.status,"sha256":digest})
+    if r.status!=200 or "application/pdf" not in r.headers.get("content-type","") or digest!="156d471cca0d20a3ae106aff2e2b73d83f2eb4a186405e97aadb782f492445bc": failures.append({"read_pdf":r.status,"sha256":digest})
     # Exercise the read link itself; Chromium can open its PDF viewer or hand off
     # to the browser download handler depending on its headless viewer build.
     with page.expect_request(lambda request: urlsplit(request.url).path==href,timeout=15000) as read_event:
@@ -100,6 +103,14 @@ with sync_playwright() as p:
     with page.expect_download() as event: page.locator("#download-pdf").click()
     downloaded=hashlib.sha256(Path(event.value.path()).read_bytes()).hexdigest()
     if downloaded!=digest: failures.append({"download_pdf":downloaded})
+    manifest=json.loads((ROOT/"docs/industry-report-release-manifest.json").read_text())
+    for slug,record in manifest.items():
+        page.goto(origin+BASE+slug+"/")
+        href=page.locator("#read-pdf").get_attribute("href")
+        r=ctx.request.get(origin+href)
+        if r.status!=200 or hashlib.sha256(r.body()).hexdigest()!=record["pdf_sha256"]: failures.append({"industry_read_pdf":slug,"status":r.status})
+        with page.expect_download() as event: page.locator("#download-pdf").click()
+        if hashlib.sha256(Path(event.value.path()).read_bytes()).hexdigest()!=record["pdf_sha256"]: failures.append({"industry_download_pdf":slug})
     for source,dest in redirects.items():
         if not source.startswith("/blog"): continue
         r=ctx.request.get(origin+source,max_redirects=0)

@@ -1,14 +1,14 @@
 """Check actual hosted preview and external DOI endpoints. No authentication bypass."""
-import hashlib,json,sys,urllib.request,urllib.error, re, time, xml.etree.ElementTree as ET
+import hashlib,json,sys,urllib.request,urllib.error, re, time, socket, xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import urlsplit
 from html.parser import HTMLParser
 ROOT=Path(__file__).resolve().parents[1]
 origin=sys.argv[1].rstrip("/")
 external_only="--external-only" in sys.argv
-expected="d58d9fd6ac561f9d9dcc77415f62c22b17e11105527abd74a73fa1448fe6490c"
+expected="156d471cca0d20a3ae106aff2e2b73d83f2eb4a186405e97aadb782f492445bc"
 base="/insights/research/"
-paths=["/","/insights/","/insights/articles/",base]+[base+s+"/" for s in ("reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")]
+paths=["/","/insights/","/insights/articles/",base]+[base+s+"/" for s in ("ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")]
 paths.append("/insights/articles/industry-insights/telecommunications/")
 results=[];failures=[]
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -21,7 +21,14 @@ def get(url,redirect=True):
     except urllib.error.HTTPError as e:return e.code,e.geturl(),dict(e.headers.items()),b""
 def run(name,url,check,redirect=True):
     try:
-        status,final,headers,body=get(url,redirect)
+        # Retry transient transport timeouts without weakening destination assertions.
+        for attempt in range(3):
+            try:
+                status,final,headers,body=get(url,redirect)
+                break
+            except (TimeoutError,socket.timeout,urllib.error.URLError):
+                if attempt==2: raise
+                time.sleep(2*(attempt+1))
         ok=check(status,final,headers,body)
         row={"name":name,"url":url,"status":status,"final":final,"ok":bool(ok)}
     except Exception as e: row={"name":name,"url":url,"ok":False,"error":str(e)}
@@ -51,7 +58,8 @@ def hosted_page(status,final,headers,body,path):
         pattern=rb'<script type="application/ld\+json">(.*?)</script>'
         if [json.loads(x) for x in re.findall(pattern,body,re.S)]!=[json.loads(x) for x in re.findall(pattern,local.read_bytes(),re.S)]:return False
     if path==base:
-        if b"Epistamate Research</h1>" not in body or body.count(b"research-editorial-card")!=3:return False
+        if b"Epistamate Research</h1>" not in body or body.count(b"research-editorial-card")!=3 or body.count(b"industry-report-feature")!=2:return False
+        if doc.meta.get("og:image")!="https://epistamate.com/insights/research/social.jpg":return False
     if path.endswith("/telecommunications/"):
         if b"telecommunications" not in body.lower():return False
     return True
@@ -72,8 +80,11 @@ if not external_only:
     for path in paths:
         run("hosted page",origin+path,lambda s,f,h,b,p=path:hosted_page(s,f,h,b,p))
     run("hosted sitemap",origin+"/sitemap.xml",sitemap_ok)
+    run("hosted Research sharing artwork",origin+base+"social.jpg",lambda s,f,h,b:s==200 and hashlib.sha256(b).hexdigest()==hashlib.sha256((ROOT/"insights/research/social.jpg").read_bytes()).hexdigest())
     pdf=base+"reimagining-job-roles-and-families/report.pdf"
     run("hosted PDF exact bytes",origin+pdf,lambda s,f,h,b:s==200 and "application/pdf" in h.get("Content-Type",h.get("content-type","")).lower() and hashlib.sha256(b).hexdigest()==expected)
+    for slug,record in json.loads((ROOT/"docs/industry-report-release-manifest.json").read_text()).items():
+        run("hosted industry PDF exact bytes",origin+base+slug+"/report.pdf",lambda s,f,h,b,r=record:s==200 and "application/pdf" in h.get("Content-Type",h.get("content-type","")).lower() and hashlib.sha256(b).hexdigest()==r["pdf_sha256"])
     for red in json.loads((ROOT/"vercel.json").read_text())["redirects"]:
         if red["source"].startswith("/blog"):
             run("hosted permanent redirect",origin+red["source"],lambda s,f,h,b,d=red["destination"]:s in (301,308) and urlsplit(h.get("Location",h.get("location",""))).path==d,False)
