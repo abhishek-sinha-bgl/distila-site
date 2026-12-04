@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="490" viewBox="0 0 1200 490">
+<defs>
+<linearGradient id="left" x1="0" y1=".1" x2="1" y2=".9" gradientUnits="objectBoundingBox"><stop stop-color="#527B73" stop-opacity=".42"/><stop offset="1" stop-color="#ADC2B9" stop-opacity=".82"/></linearGradient>
+<linearGradient id="right" x1="1" y1=".1" x2="0" y2=".9"><stop stop-color="#527B73" stop-opacity=".42"/><stop offset="1" stop-color="#ADC2B9" stop-opacity=".82"/></linearGradient>
+<radialGradient id="core"><stop stop-color="#B76F55"/><stop offset="1" stop-color="#82463D"/></radialGradient>
+</defs>
+<rect width="1200" height="490" fill="#193F40"/>
+<g transform="translate(600 245)">
+<path d="M-560 -172 Q-290 -260 0 0 Q-270 260 -560 172 Q-406 0 -560 -172Z" fill="url(#left)" stroke="#ADC2B9" stroke-width="1.5"/>
+<path d="M560 -172 Q290 -260 0 0 Q270 260 560 172 Q406 0 560 -172Z" fill="url(#right)" stroke="#ADC2B9" stroke-width="1.5"/>
+<path d="M0 -228 Q200 -100 0 0 Q-200 -100 0 -228Z M0 228 Q-200 100 0 0 Q200 100 0 228Z" fill="#ADC2B9" opacity=".46"/>
+<path d="M-560 -172 Q-260 -185 0 0 Q260 185 560 172 M-560 172 Q-260 185 0 0 Q260 -185 560 -172 M-560 -85 Q-305 -105 0 0 Q305 105 560 85 M-560 85 Q-305 105 0 0 Q305 -105 560 -85" fill="none" stroke="#DDE7E1" stroke-opacity=".55" stroke-width="2"/>
+<path d="M0 -173 Q126 -97 233 0 Q126 97 0 173 Q-126 97 -233 0 Q-126 -97 0 -173Z" fill="url(#core)" stroke="#D6B6A0" stroke-width="1.4"/>
+<g fill="none" stroke="#F5F3ED" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-100 -71 Q-48 -85 0 -47 Q48 -85 100 -71 V79 Q48 65 0 102 Q-48 65 -100 79 Z M0 -47 V102"/>
+<path d="M-72 -33 L-25 -13 M-72 -5 L-25 15 M-72 23 L-25 43 M25 -13 L72 -33 M25 15 L72 -5 M25 43 L72 23"/>
+</g></g></svg>
