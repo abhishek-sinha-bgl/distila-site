@@ -72,6 +72,11 @@ for slug,doi in SLUGS.items():
             artwork=p.parent/filename
             check(artwork.is_file() and hashlib.sha256(artwork.read_bytes()).hexdigest()==digest,"Approved web artwork missing or changed: "+filename,blockers)
         check(any(a.get("src")==route+"cover.jpg" for a in page.elements("img")),"Exact raster cover not used")
+        if slug=="oil-and-gas-engineering-innovation-and-ai":
+            from PIL import Image
+            with Image.open(p.parent/"cover.jpg") as cover:
+                check(cover.size==(680,896),"Oil and Gas cover dimensions differ from portfolio")
+            check(any(a.get("src")==route+"cover.jpg" and a.get("width")=="680" and a.get("height")=="896" for a in page.elements("img")),"Oil and Gas cover HTML dimensions differ from portfolio")
 for p in (ROOT/"insights").rglob("*.html"):
     page=Page(p)
     for tag,a in page.tags:

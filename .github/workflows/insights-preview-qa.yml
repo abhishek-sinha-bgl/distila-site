@@ -57,10 +57,10 @@ jobs:
         run: |
           set -euo pipefail
           repo="$GITHUB_REPOSITORY"
-          branch="release/oil-gas-20261205"
+          branch="release/oil-gas-cover-consistency-20261205"
           pr="$(gh api "repos/$repo/commits/$RELEASE_SHA/pulls" | jq -c --arg branch "$branch" --arg sha "$RELEASE_SHA" '[.[] | select(.head.ref==$branch and .merged_at!=null and .merge_commit_sha==$sha)] | if length==1 then .[0] else {} end')"
           if ! jq -e --arg sha "$RELEASE_SHA" --arg branch "$branch" '.merged == true and .merge_commit_sha == $sha and .head.ref == $branch' <<< "$pr" >/dev/null; then
-            echo "Not the Oil and Gas production release; no cleanup performed."
+            echo "Not the Oil and Gas cover consistency release; no cleanup performed."
             exit 0
           fi
           head="$(jq -r '.head.sha' <<< "$pr")"

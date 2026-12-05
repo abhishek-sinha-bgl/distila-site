@@ -63,6 +63,10 @@ with sync_playwright() as p:
                     if result["first_tab"]!="Skip to main content": failures.append({"page":name,"device":device,"keyboard":result["first_tab"]})
                     else:
                         page.keyboard.press("Enter")
+                        # Keyboard activation can complete fragment navigation on a later browser tick.
+                        # Preserve the same strict target assertion, allowing the navigation to settle.
+                        try: page.wait_for_function("location.hash === '#main-content'", timeout=5000)
+                        except Exception: pass
                         result["skip_target"]=urlsplit(page.url).fragment
                         if result["skip_target"]!="main-content": failures.append({"page":name,"device":device,"skip_target":result["skip_target"]})
                     toggle=page.locator(".nav-toggle")
