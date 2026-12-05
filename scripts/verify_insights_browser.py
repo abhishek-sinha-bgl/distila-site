@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"qa"; OUT.mkdir(exist_ok=True); (OUT/"screenshots").mkdir(exist_ok=True)
 BASE="/insights/research/"
-PAGES={"home":"/","insights":"/insights/","articles":"/insights/articles/","research":BASE,**{s:BASE+s+"/" for s in ("oil-and-gas-engineering-innovation-and-ai","ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")}}
+PAGES={"home":"/","about":"/about.html","insights":"/insights/","articles":"/insights/articles/","research":BASE,**{s:BASE+s+"/" for s in ("oil-and-gas-engineering-innovation-and-ai","ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")}}
 SIZES={"desktop":(1440,1000),"tablet":(768,1024),"mobile":(390,844)}
 redirects={r["source"]:r["destination"] for r in json.loads((ROOT/"vercel.json").read_text())["redirects"]}
 class Handler(SimpleHTTPRequestHandler):
@@ -45,6 +45,12 @@ with sync_playwright() as p:
                 nav_research=page.locator('.nav-links a[href="/insights/research/"]')
                 result["research_nav_links"]=nav_research.count()
                 if result["research_nav_links"]!=1: failures.append({"research_nav":name,"device":device,"count":result["research_nav_links"]})
+                nav_about=page.locator('.nav-links a[href="/about.html"]')
+                if nav_about.count()!=1: failures.append({"about_nav":name,"device":device,"count":nav_about.count()})
+                if name=="about":
+                    if metrics["h1"]!="The enterprise is never quite finished" or metrics["canonical"]!="https://epistamate.com/about.html": failures.append({"about_identity":device})
+                    if page.locator("main article a").count()!=3 or page.locator('.nav-links a[aria-current="page"][href="/about.html"]').count()!=1: failures.append({"about_links":device})
+                    if errors: failures.append({"about_page_errors":device,"errors":errors})
                 if name=="home" and page.locator('.home-entry-actions a[href="/insights/research/"]').count()!=1: failures.append({"home_research_action":device})
                 if name=="research":
                     result["featured_top"]=page.locator(".research-report-grid").bounding_box()["y"]
@@ -57,7 +63,7 @@ with sync_playwright() as p:
                     if result["forthcoming_motifs"]!=0: failures.append({"industry_motifs":device})
                     result["commissioned_contact"]=page.locator('#commissioned-research a[href^="mailto:hello@epistamate.com"]').count()
                     if result["forthcoming_cards"]!=0 or result["commissioned_contact"]!=1: failures.append({"research_offering":device,"cards":result["forthcoming_cards"],"contacts":result["commissioned_contact"]})
-                if path.startswith("/insights/"):
+                if path.startswith("/insights/") or name=="about":
                     page.keyboard.press("Tab")
                     result["first_tab"]=page.evaluate("document.activeElement.textContent.trim()")
                     if result["first_tab"]!="Skip to main content": failures.append({"page":name,"device":device,"keyboard":result["first_tab"]})
@@ -73,6 +79,7 @@ with sync_playwright() as p:
                     if toggle.count() and toggle.is_visible():
                         toggle.focus();page.keyboard.press("Enter")
                         result["keyboard_menu_open"]=toggle.get_attribute("aria-expanded")=="true"
+                        if not nav_about.is_visible(): failures.append({"about_nav_hidden":name,"device":device})
                         if not nav_research.is_visible(): failures.append({"research_nav_hidden":name,"device":device})
                         page.keyboard.press("Enter")
                         result["keyboard_menu_closed"]=toggle.get_attribute("aria-expanded")=="false"
