@@ -111,18 +111,18 @@
     "title": "Oil and Gas: How Engineering Innovation and AI Are Changing the Economics of the Industry",
     "pages": 33,
     "date": "2026-12-05",
-    "source_revision": "d9e1ea85c7145fc555bcd4e37fe59d06d2f97b3b",
+    "source_revision": "0f6d2d445203512b06a1d7ecb921545e9cde80ba",
     "source_pdf_sha256": "d91bf5c57c5b5a64ba33514064a2df419026db4c1c62efae7fabe1495d64abdf",
-    "pdf_sha256": "3b2ddb58405c5ab4dd20c48d1b3209c3673eb7c55fddbadc7c47f20d775dc8bc",
-    "pdf_bytes": 890975,
+    "pdf_sha256": "ef5f0c43a79a288176bb70c9ece2cbc8633e99a44ff132660619d4c23a0ff6a3",
+    "pdf_bytes": 1460589,
     "artwork": {
-      "cover.jpg": "6dc30ed811a3afbcd8179f3d94efc6536369ce9a0ccf7161308c7be568eed3ac",
-      "social.jpg": "4efeed3ea8a5ebb6e9e2922bc355e9772672857275e2ff3d044f84a948b4e344"
+      "cover.jpg": "7697e66113407764a417e17d06452df7f84cbf409a869f0e39881a7016aea50e",
+      "social.jpg": "5fd11669b80955b879e0df611aa521b7c5668679a697a926e469bf8d74b13ed4"
     },
     "git_blobs": {
-      "report.pdf": "4efcc444f14c239b3ce78846d0da14b28423a453",
-      "cover.jpg": "32fa35487241470ebc829ca470df4a652e8252bc",
-      "social.jpg": "64cd9a0b4e70c91da9769aafc858719e5c5e5a29"
+      "report.pdf": "1f79601e239a463b99330f81f7d932e0346d4978",
+      "cover.jpg": "d8e1fec62b2017b77a8d198d79735efb0fb72170",
+      "social.jpg": "d53a950fec03bf70982053344d02211c1c546713"
     },
     "qa": {
       "same_renderer_changed_pages": [
@@ -137,10 +137,47 @@
       "external_links": 87,
       "tagged": true,
       "cover_size": [
-        679,
-        960
-      ]
+        680,
+        896
+      ],
+      "all_text_equal": true,
+      "all_noncover_page_pixels_equal": true,
+      "navigation_and_metadata_equal": true,
+      "cover_only_change": true,
+      "source_cover_image": {
+        "number": 6,
+        "bbox": [
+          84.25,
+          373.30078125,
+          512.2999877929688,
+          548.1007690429688
+        ],
+        "transform": [
+          428.04998779296875,
+          0,
+          0,
+          174.8000030517578,
+          84.25,
+          373.30078125
+        ],
+        "width": 1783,
+        "height": 728,
+        "colorspace": 3,
+        "cs-name": "DeviceRGB",
+        "xres": 96,
+        "yres": 96,
+        "bpc": 8,
+        "size": 63198,
+        "digest": "b'7\\xa9\\xf3:\\xac\\x95\\x8f\\xee\\x16\\xe7\\x9c\\x86\\xe6\\xe4\\xf9\\xbe'",
+        "has-mask": false,
+        "xref": 16
+      },
+      "public_edition_body_unchanged": true
     },
-    "approved_manuscript_revision": "13478e921c2707bc7c8f0adee9be2159a0d7fafc"
+    "approved_manuscript_revision": "13478e921c2707bc7c8f0adee9be2159a0d7fafc",
+    "original_pdf_sha256": "3b2ddb58405c5ab4dd20c48d1b3209c3673eb7c55fddbadc7c47f20d775dc8bc",
+    "word_cover_media": "word/media/image1.png",
+    "word_sha256": "563d61e8c923dc204e536418fdf4c582553d9e76c9b85fe58371f7e962b81050",
+    "original_public_release_revision": "d9e1ea85c7145fc555bcd4e37fe59d06d2f97b3b"
   }
 }
