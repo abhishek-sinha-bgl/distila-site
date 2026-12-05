@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"qa"; OUT.mkdir(exist_ok=True); (OUT/"screenshots").mkdir(exist_ok=True)
 BASE="/insights/research/"
-PAGES={"home":"/","insights":"/insights/","articles":"/insights/articles/","research":BASE,**{s:BASE+s+"/" for s in ("ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")}}
+PAGES={"home":"/","insights":"/insights/","articles":"/insights/articles/","research":BASE,**{s:BASE+s+"/" for s in ("oil-and-gas-engineering-innovation-and-ai","ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")}}
 SIZES={"desktop":(1440,1000),"tablet":(768,1024),"mobile":(390,844)}
 redirects={r["source"]:r["destination"] for r in json.loads((ROOT/"vercel.json").read_text())["redirects"]}
 class Handler(SimpleHTTPRequestHandler):
@@ -49,14 +49,14 @@ with sync_playwright() as p:
                 if name=="research":
                     result["featured_top"]=page.locator(".research-report-grid").bounding_box()["y"]
                     result["report_grid_columns"]=page.locator(".research-report-grid").evaluate("(el)=>getComputedStyle(el).gridTemplateColumns.split(' ').length")
-                    if result["report_grid_columns"]!={"desktop":3,"tablet":2,"mobile":1}[device] or page.locator(".research-report-grid .publication-feature").count()!=3: failures.append({"report_grid":device,"columns":result["report_grid_columns"]})
+                    if result["report_grid_columns"]!={"desktop":4,"tablet":2,"mobile":1}[device] or page.locator(".research-report-grid .publication-feature").count()!=4: failures.append({"report_grid":device,"columns":result["report_grid_columns"]})
                     if page.locator(".research-portfolio-motif").count()!=1: failures.append({"portfolio_motif":device})
                     if result["featured_top"]>=h: failures.append({"catalogue_feature_below_viewport":device,"y":result["featured_top"]})
                     result["forthcoming_cards"]=page.locator(".research-forthcoming-card").count()
                     result["forthcoming_motifs"]=page.locator(".research-industry-motif svg").count()
-                    if result["forthcoming_motifs"]!=1: failures.append({"industry_motifs":device})
+                    if result["forthcoming_motifs"]!=0: failures.append({"industry_motifs":device})
                     result["commissioned_contact"]=page.locator('#commissioned-research a[href^="mailto:hello@epistamate.com"]').count()
-                    if result["forthcoming_cards"]!=1 or result["commissioned_contact"]!=1: failures.append({"research_offering":device,"cards":result["forthcoming_cards"],"contacts":result["commissioned_contact"]})
+                    if result["forthcoming_cards"]!=0 or result["commissioned_contact"]!=1: failures.append({"research_offering":device,"cards":result["forthcoming_cards"],"contacts":result["commissioned_contact"]})
                 if path.startswith("/insights/"):
                     page.keyboard.press("Tab")
                     result["first_tab"]=page.evaluate("document.activeElement.textContent.trim()")

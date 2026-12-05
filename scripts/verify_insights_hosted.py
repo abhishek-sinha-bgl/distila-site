@@ -8,7 +8,7 @@ origin=sys.argv[1].rstrip("/")
 external_only="--external-only" in sys.argv
 expected="156d471cca0d20a3ae106aff2e2b73d83f2eb4a186405e97aadb782f492445bc"
 base="/insights/research/"
-paths=["/","/insights/","/insights/articles/",base]+[base+s+"/" for s in ("ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")]
+paths=["/","/insights/","/insights/articles/",base]+[base+s+"/" for s in ("oil-and-gas-engineering-innovation-and-ai","ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")]
 paths.append("/insights/articles/industry-insights/telecommunications/")
 results=[];failures=[]
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -58,7 +58,7 @@ def hosted_page(status,final,headers,body,path):
         pattern=rb'<script type="application/ld\+json">(.*?)</script>'
         if [json.loads(x) for x in re.findall(pattern,body,re.S)]!=[json.loads(x) for x in re.findall(pattern,local.read_bytes(),re.S)]:return False
     if path==base:
-        if b"Epistamate Research</h1>" not in body or body.count(b"research-editorial-card")!=3 or body.count(b"industry-report-feature")!=2:return False
+        if b"Epistamate Research</h1>" not in body or body.count(b"research-editorial-card")!=3 or body.count(b"industry-report-feature")!=3:return False
         if doc.meta.get("og:image")!="https://epistamate.com/insights/research/social.jpg":return False
     if path.endswith("/telecommunications/"):
         if b"telecommunications" not in body.lower():return False

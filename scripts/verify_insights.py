@@ -6,7 +6,7 @@ import hashlib, json, sys, re, xml.etree.ElementTree as ET
 from html import unescape
 ROOT=Path(__file__).resolve().parents[1]
 BASE="/insights/research/"
-SLUGS={"ai-automotive-engineering-manufacturing":None,"ai-evolving-telecommunications-business":None,"reimagining-job-roles-and-families":None,"dcbr-engine":"10.5281/zenodo.19204972","regwatch":"10.5281/zenodo.19301680","governed-research-state":"10.5281/zenodo.23188285"}
+SLUGS={"oil-and-gas-engineering-innovation-and-ai":None,"ai-automotive-engineering-manufacturing":None,"ai-evolving-telecommunications-business":None,"reimagining-job-roles-and-families":None,"dcbr-engine":"10.5281/zenodo.19204972","regwatch":"10.5281/zenodo.19301680","governed-research-state":"10.5281/zenodo.23188285"}
 SITE="https://epistamate.com"
 EXPECTED="156d471cca0d20a3ae106aff2e2b73d83f2eb4a186405e97aadb782f492445bc"
 errors=[]; blockers=[]
@@ -130,16 +130,16 @@ check(catalog_text.count("research-editorial-card")==3,"Expected three technical
 check(not re.search(r'<p class="publication-meta doi">',catalog_text),"Bibliography metadata leaked into catalogue cards")
 commissioned_links=[a.get("href","") for a in catalog.elements("a") if a.get("href","").startswith("mailto:hello@epistamate.com?subject=Commissioned")]
 check("commissioned-research" in catalog.ids and bool(commissioned_links),"Commissioned research section or contact route missing")
-check({a.get("data-industry") for a in catalog.elements("article") if a.get("data-industry")}=={"oil-and-gas"},"Forthcoming industry cards mismatch")
-check(catalog_text.count('<p class="publication-kicker">Coming soon</p>')==1,"Forthcoming labels mismatch")
+check({a.get("data-industry") for a in catalog.elements("article") if a.get("data-industry")}==set(),"Forthcoming industry cards mismatch")
+check(catalog_text.count('<p class="publication-kicker">Coming soon</p>')==0,"Forthcoming labels mismatch")
 check(catalog.meta.get("og:image")=="https://epistamate.com/insights/research/social.jpg","Research sharing image missing")
 check((ROOT/"insights/research/social.jpg").is_file() and (ROOT/"insights/research/portfolio-motif.svg").is_file(),"Portfolio artwork missing")
 from PIL import Image
 with Image.open(ROOT/"insights/research/social.jpg") as im: check(im.size==(1200,630),"Research sharing image dimensions")
-check("research-report-grid" in catalog_text and catalog_text.count('class="publication-feature')==3,"Published report grid mismatch")
+check("research-report-grid" in catalog_text and catalog_text.count('class="publication-feature')==4,"Published report grid mismatch")
 check("research-perspective" in catalog.ids and "appropriate attribution" in catalog_text,"Research perspective or reuse orientation missing")
 check("Free to read" not in catalog_text and "Available without charge" not in job.read_text(),"Transactional access labels remain")
-check(catalog_text.count('class="research-industry-motif"')==1,"Forthcoming editorial motifs mismatch")
+check(catalog_text.count('class="research-industry-motif"')==0,"Forthcoming editorial motifs mismatch")
 check(any(a.get("href")=="https://orcid.org/0009-0006-1638-9614" for a in Page(job).elements("a")),"Visible ORCID link missing")
 check(any(a.get("href")=="https://creativecommons.org/licenses/by/4.0/" and a.get("rel")=="license" for a in Page(job).elements("a")),"Reuse notice or licence link missing")
 check(BASE+"#commissioned-research" in {a.get("href") for a in Page(job).elements("a")},"Report-to-commissioned research route missing")
@@ -161,9 +161,15 @@ for slug,record in manifest.items():
     if pdf.is_file():
         with fitz.open(pdf) as doc:
             check(doc.metadata.get("title")==record["title"] and len(doc)==record["pages"],"Release PDF metadata mismatch: "+slug)
-            check("4 December 2026" in " ".join(doc[0].get_text().split()),"Release date mismatch: "+slug)
+            release_date=record.get("date","2026-12-04")
+            from datetime import date
+            formatted=date.fromisoformat(release_date).strftime("%-d %B %Y")
+            check(formatted in " ".join(doc[0].get_text().split()),"Release date mismatch: "+slug)
             check(not re.search(r'(?i)\b(?:author-review copy|prepared for author review|private candidate)\b',doc[0].get_text()),"Private wording on cover: "+slug)
+            if slug=="oil-and-gas-engineering-innovation-and-ai":
+                check("CC BY 4.0" in doc[-1].get_text() and "No licence is granted" not in doc[-1].get_text(),"Public reuse notice missing or provisional")
+                check("cannot be assessed solely through its deployment" in " ".join(doc[1].get_text().split()),"Approved AI perspective missing from PDF summary")
     n=next(x for x in graph(p.read_text()) if x.get("@type")=="Report")
-    check(n.get("datePublished")=="2026-12-04" and n.get("version")=="1.0" and n.get("numberOfPages")==record["pages"],"Landing metadata mismatch: "+slug)
+    check(n.get("datePublished")==record.get("date","2026-12-04") and n.get("version")=="1.0" and n.get("numberOfPages")==record["pages"],"Landing metadata mismatch: "+slug)
 print(json.dumps({"legacy_redirects":len(old),"sitemap_urls":len(urls),"detail_pages":len(SLUGS),"anchor_checks":anchor_count,"errors":sorted(set(errors)),"release_blockers":sorted(set(blockers)),"release_ready":not errors and not blockers},indent=2))
 sys.exit(1 if errors or (blockers and "--preview" not in sys.argv) else 0)
