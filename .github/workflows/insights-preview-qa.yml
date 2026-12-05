@@ -50,17 +50,17 @@ jobs:
       contents: write
       pull-requests: read
     steps:
-      - name: Remove PR 69 branch only after verified production deployment
+      - name: Remove release branch only after verified production deployment
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           repo="$GITHUB_REPOSITORY"
-          branch="feature/insights-research-publication-20261201"
-          pr="$(gh api "repos/$repo/pulls/69")"
+          branch="release/oil-gas-20261205"
+          pr="$(gh api "repos/$repo/commits/$RELEASE_SHA/pulls" | jq -c --arg branch "$branch" --arg sha "$RELEASE_SHA" '[.[] | select(.head.ref==$branch and .merged_at!=null and .merge_commit_sha==$sha)] | if length==1 then .[0] else {} end')"
           if ! jq -e --arg sha "$RELEASE_SHA" --arg branch "$branch" '.merged == true and .merge_commit_sha == $sha and .head.ref == $branch' <<< "$pr" >/dev/null; then
-            echo "Not the PR 69 production release; no cleanup performed."
+            echo "Not the Oil and Gas production release; no cleanup performed."
             exit 0
           fi
           head="$(jq -r '.head.sha' <<< "$pr")"
