@@ -51,6 +51,10 @@ with sync_playwright() as p:
                     if metrics["h1"]!="The enterprise is never quite finished" or metrics["canonical"]!="https://epistamate.com/about.html": failures.append({"about_identity":device})
                     if page.locator("main article a").count()!=3 or page.locator('.nav-links a[aria-current="page"][href="/about.html"]').count()!=1: failures.append({"about_links":device})
                     if errors: failures.append({"about_page_errors":device,"errors":errors})
+                footer_links=page.locator('.footer-links a')
+                actual_footer=footer_links.evaluate_all("(els)=>els.map(a=>[a.getAttribute('href'),a.textContent.trim()])")
+                expected_footer=[["/possibilities.html","Possibilities"],["/workshop.html","Workshop"],["/strategy.html","Strategy"],["/epistamate_demo.html","Research Workspace"],["/advisory.html","Advisory"],["/assurance.html","Assurance"],["/engine.html","How it works"],["/insights/research/","Research"],["/insights/","Insights"],["/about.html","About"],["mailto:hello@epistamate.com","Get in touch"]]
+                if actual_footer!=expected_footer: failures.append({"footer_links":name,"device":device,"actual":actual_footer})
                 if name=="home" and page.locator('.home-entry-actions a[href="/insights/research/"]').count()!=1: failures.append({"home_research_action":device})
                 if name=="research":
                     result["featured_top"]=page.locator(".research-report-grid").bounding_box()["y"]

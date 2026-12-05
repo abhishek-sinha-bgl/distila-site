@@ -8,7 +8,7 @@ origin=sys.argv[1].rstrip("/")
 external_only="--external-only" in sys.argv
 expected="156d471cca0d20a3ae106aff2e2b73d83f2eb4a186405e97aadb782f492445bc"
 base="/insights/research/"
-paths=["/","/insights/","/insights/articles/",base]+[base+s+"/" for s in ("oil-and-gas-engineering-innovation-and-ai","ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")]
+paths=["/","/about.html","/insights/","/insights/articles/",base]+[base+s+"/" for s in ("oil-and-gas-engineering-innovation-and-ai","ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")]
 paths.append("/insights/articles/industry-insights/telecommunications/")
 results=[];failures=[]
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -46,9 +46,14 @@ class Page(HTMLParser):
 def hosted_page(status,final,headers,body,path):
     if status!=200 or urlsplit(final).hostname!=urlsplit(origin).hostname: return False
     doc=Page(body)
-    local=ROOT/path.lstrip("/")/"index.html"
+    local=ROOT/path.lstrip("/")
+    if path.endswith("/"): local=local/"index.html"
     expected_doc=Page(local.read_bytes())
     if doc.canonical!=expected_doc.canonical or doc.meta.get("robots")!=expected_doc.meta.get("robots"):return False
+    footer_pattern=rb'<div class="footer-links">([\s\S]*?)</div>'
+    actual_footer=re.search(footer_pattern,body)
+    expected_footer=re.search(footer_pattern,local.read_bytes())
+    if not actual_footer or not expected_footer or actual_footer.group(1)!=expected_footer.group(1): return False
     if path.startswith("/insights/"):
         if doc.meta.get("og:url")!=expected_doc.meta.get("og:url"):return False
     if path.startswith(base) and path!=base:

@@ -176,5 +176,36 @@ for slug,record in manifest.items():
                 check("cannot be assessed solely through its deployment" in " ".join(doc[1].get_text().split()),"Approved AI perspective missing from PDF summary")
     n=next(x for x in graph(p.read_text()) if x.get("@type")=="Report")
     check(n.get("datePublished")==record.get("date","2026-12-04") and n.get("version")=="1.0" and n.get("numberOfPages")==record["pages"],"Landing metadata mismatch: "+slug)
+
+# Public navigation and canonical consistency: distinct canonical pages only in sitemap.
+footer_expected = [["/possibilities.html","Possibilities"],["/workshop.html","Workshop"],["/strategy.html","Strategy"],["/epistamate_demo.html","Research Workspace"],["/advisory.html","Advisory"],["/assurance.html","Assurance"],["/engine.html","How it works"],["/insights/research/","Research"],["/insights/","Insights"],["/about.html","About"],["mailto:hello@epistamate.com","Get in touch"]]
+footer_pages = set(file_for(urlsplit(u).path) for u in urls) | {ROOT/"scholarly-source-check.html", ROOT/"contact-success.html", ROOT/"insights/articles/when-ai-changes-world-around-enterprise.html"}
+for u in urls:
+    p=file_for(urlsplit(u).path)
+    if not p.is_file(): continue
+    page=Page(p)
+    check(page.canonical==[u],"Sitemap canonical mismatch: "+u)
+    check("noindex" not in page.meta.get("robots","").lower(),"Non-indexable sitemap entry: "+u)
+for p in sorted(footer_pages):
+    if not p.is_file(): continue
+    raw=p.read_text()
+    match=re.search(r'<div class="footer-links">([\s\S]*?)</div>',raw)
+    actual=[list(x) for x in re.findall(r'<a href="([^"]+)">([^<]+)</a>',match.group(1))] if match else []
+    check(actual==footer_expected,"Footer links inconsistent: "+str(p.relative_to(ROOT)))
+    for a in Page(p).elements("a"):
+        v=a.get("href","")
+        if not v: continue
+        u=urlsplit(v)
+        if u.netloc and u.netloc!="epistamate.com": continue
+        if u.scheme and u.scheme not in ("http","https"): continue
+        target=Page(p).local(v)
+        if target is None: continue
+        if target==ROOT/"index.html":
+            check(u.fragment!="contact","Obsolete homepage contact anchor: "+str(p.relative_to(ROOT)))
+        if u.path.startswith("/blog/") or u.path=="blog/index.html":
+            check(False,"Obsolete internal navigation: "+str(p.relative_to(ROOT))+" "+v)
+# Historical and cross-published pages are deliberately outside the sitemap.
+check("https://epistamate.com/insights/articles/when-ai-changes-world-around-enterprise.html" not in urls,"Cross-canonical essay should not be in sitemap")
+
 print(json.dumps({"legacy_redirects":len(old),"sitemap_urls":len(urls),"detail_pages":len(SLUGS),"anchor_checks":anchor_count,"errors":sorted(set(errors)),"release_blockers":sorted(set(blockers)),"release_ready":not errors and not blockers},indent=2))
 sys.exit(1 if errors or (blockers and "--preview" not in sys.argv) else 0)
