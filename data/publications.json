@@ -117,11 +117,16 @@
           "id": "oil-and-gas-engineering-innovation-and-ai-1.0",
           "label": "1.0",
           "date": "2026-12-05",
-          "artifact_ref": {
-            "manifest": "docs/industry-report-release-manifest.json",
-            "key": "oil-and-gas-engineering-innovation-and-ai",
-            "path": "insights/research/oil-and-gas-engineering-innovation-and-ai/report.pdf"
-          }
+          "artifacts": [
+            {
+              "id": "oil-and-gas-engineering-innovation-and-ai-approved-web-pdf-20261205",
+              "standing": "current",
+              "manifest_revision": "c145281c8eb17c89fca7df90930cb275b5ac54dc",
+              "manifest": "docs/industry-report-release-manifest.json",
+              "key": "oil-and-gas-engineering-innovation-and-ai",
+              "path": "insights/research/oil-and-gas-engineering-innovation-and-ai/report.pdf"
+            }
+          ]
         }
       ]
     },
@@ -160,11 +165,16 @@
           "id": "ai-automotive-engineering-manufacturing-1.0",
           "label": "1.0",
           "date": "2026-12-04",
-          "artifact_ref": {
-            "manifest": "docs/industry-report-release-manifest.json",
-            "key": "ai-automotive-engineering-manufacturing",
-            "path": "insights/research/ai-automotive-engineering-manufacturing/report.pdf"
-          }
+          "artifacts": [
+            {
+              "id": "ai-automotive-engineering-manufacturing-approved-web-pdf-20261205",
+              "standing": "current",
+              "manifest_revision": "c145281c8eb17c89fca7df90930cb275b5ac54dc",
+              "manifest": "docs/industry-report-release-manifest.json",
+              "key": "ai-automotive-engineering-manufacturing",
+              "path": "insights/research/ai-automotive-engineering-manufacturing/report.pdf"
+            }
+          ]
         }
       ]
     },
@@ -203,11 +213,16 @@
           "id": "ai-evolving-telecommunications-business-1.0",
           "label": "1.0",
           "date": "2026-12-04",
-          "artifact_ref": {
-            "manifest": "docs/industry-report-release-manifest.json",
-            "key": "ai-evolving-telecommunications-business",
-            "path": "insights/research/ai-evolving-telecommunications-business/report.pdf"
-          }
+          "artifacts": [
+            {
+              "id": "ai-evolving-telecommunications-business-approved-web-pdf-20261205",
+              "standing": "current",
+              "manifest_revision": "c145281c8eb17c89fca7df90930cb275b5ac54dc",
+              "manifest": "docs/industry-report-release-manifest.json",
+              "key": "ai-evolving-telecommunications-business",
+              "path": "insights/research/ai-evolving-telecommunications-business/report.pdf"
+            }
+          ]
         }
       ]
     },
@@ -244,11 +259,16 @@
           "id": "reimagining-job-roles-and-families-1.0",
           "label": "1.0",
           "date": "2026-12-01",
-          "artifact_ref": {
-            "manifest": "docs/research-portfolio-cover-refresh.json",
-            "key": "reimagining-job-roles-and-families",
-            "path": "insights/research/reimagining-job-roles-and-families/report.pdf"
-          }
+          "artifacts": [
+            {
+              "id": "reimagining-job-roles-and-families-approved-web-pdf-20261205",
+              "standing": "current",
+              "manifest_revision": "c145281c8eb17c89fca7df90930cb275b5ac54dc",
+              "manifest": "docs/research-portfolio-cover-refresh.json",
+              "key": "reimagining-job-roles-and-families",
+              "path": "insights/research/reimagining-job-roles-and-families/report.pdf"
+            }
+          ]
         }
       ]
     },
