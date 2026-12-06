@@ -11,6 +11,7 @@ OUT=ROOT/"qa"; OUT.mkdir(exist_ok=True); (OUT/"screenshots").mkdir(exist_ok=True
 BASE="/insights/research/"
 PAGES={"home":"/","about":"/about.html","insights":"/insights/","articles":"/insights/articles/","research":BASE,**{s:BASE+s+"/" for s in ("oil-and-gas-engineering-innovation-and-ai","ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")}}
 PAGES.update({"archive":"/insights/articles/archive.html","industry":"/insights/articles/industry-insights/","automotive":"/insights/articles/industry-insights/automotive/","telecom":"/insights/articles/industry-insights/telecommunications/","automotive-article":"/insights/articles/industry-insights/automotive/ai-automotive-manufacturing.html","telecom-article":"/insights/articles/industry-insights/telecommunications/ai-telecom-networks.html","older-article":"/insights/articles/ai-amplification-vs-corroboration.html","cross-published":"/insights/articles/when-ai-changes-world-around-enterprise.html"})
+PAGES["catalogue"]="/insights/publications/"
 SIZES={"desktop":(1440,1000),"tablet":(768,1024),"mobile":(390,844)}
 redirects={r["source"]:r["destination"] for r in json.loads((ROOT/"vercel.json").read_text())["redirects"]}
 class Handler(SimpleHTTPRequestHandler):
@@ -100,6 +101,22 @@ with sync_playwright() as p:
         context.close()
     ctx=browser.new_context(accept_downloads=True)
     page=ctx.new_page()
+    page.goto(origin+"/insights/publications/")
+    expected_count=len(json.loads((ROOT/"data/publications.json").read_text())["publications"])
+    if page.locator(".catalogue-record").count()!=expected_count: failures.append({"catalogue_total":"mismatch"})
+    page.locator("#q").fill("Toyota-not-a-published-record")
+    if page.locator(".catalogue-record:visible").count()!=0 or not page.locator("#catalogue-empty").is_visible(): failures.append({"catalogue_empty":"failed"})
+    page.locator("button[type=reset]").click()
+    page.wait_for_function("document.querySelectorAll('.catalogue-record:not([hidden])').length === "+str(expected_count))
+    page.locator("#type").select_option("institutional_report")
+    page.locator("#industry").select_option("Automotive")
+    if page.locator(".catalogue-record:visible").count()!=1: failures.append({"catalogue_intersection":"failed"})
+    page.goto(origin+"/insights/publications/?industry=Telecommunications")
+    if page.locator("#industry").input_value()!="Telecommunications" or page.locator(".catalogue-record:visible").count()!=3: failures.append({"catalogue_deep_link":"failed"})
+    nojs=browser.new_context(java_script_enabled=False)
+    nj=nojs.new_page();nj.goto(origin+"/insights/publications/")
+    if nj.locator(".catalogue-record h2 a:visible").count()!=expected_count: failures.append({"catalogue_no_js":"failed"})
+    nojs.close()
     page.goto(origin+BASE)
     for name,path in PAGES.items():
         if not path.startswith(BASE) or path==BASE: continue

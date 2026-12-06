@@ -226,5 +226,8 @@ for slug in json.loads((ROOT/"docs/industry-report-release-manifest.json").read_
 # Historical and cross-published pages are deliberately outside the sitemap.
 check("https://epistamate.com/insights/articles/when-ai-changes-world-around-enterprise.html" not in urls,"Cross-canonical essay should not be in sitemap")
 
+import subprocess
+result=subprocess.run(["node",str(ROOT/"scripts/generate_publications.mjs"),"--check"],cwd=ROOT)
+check(result.returncode==0,"Publication registry/catalogue verification failed")
 print(json.dumps({"legacy_redirects":len(old),"sitemap_urls":len(urls),"detail_pages":len(SLUGS),"anchor_checks":anchor_count,"errors":sorted(set(errors)),"release_blockers":sorted(set(blockers)),"release_ready":not errors and not blockers},indent=2))
 sys.exit(1 if errors or (blockers and "--preview" not in sys.argv) else 0)
