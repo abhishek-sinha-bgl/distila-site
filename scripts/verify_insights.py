@@ -43,12 +43,15 @@ check(len(urls)==len(set(urls)),"Duplicate sitemap URLs")
 for u in urls: check(not urlsplit(u).path.startswith("/blog") and file_for(urlsplit(u).path).is_file(),"Invalid sitemap URL: "+u)
 catalog=Page(file_for(BASE))
 catalog_links={a.get("href") for a in catalog.elements("a")}
+registry=json.loads((ROOT/"data/publications.json").read_text())["publications"]
+editorial=json.loads((ROOT/"data/publication-editorial.json").read_text())
+registry_by_id={p["id"]:p for p in registry}
 for slug,doi in SLUGS.items():
     route=BASE+slug+"/"; p=file_for(route)
     check(p.is_file(),"Missing detail "+route)
     if not p.is_file(): continue
     page=Page(p); meta=page.meta; canonical=SITE+route
-    check(route in catalog_links,"No catalogue link: "+route)
+    check(route in catalog_links or (slug in registry_by_id and registry_by_id[slug]["type"]=="institutional_report" and slug not in editorial["research_featured"]),"No research discovery route: "+route)
     check(page.canonical==[canonical] and meta.get("og:url")==canonical,"Canonical/OG URL mismatch: "+route)
     for key in ("citation_title","citation_author","citation_publication_date","og:title","og:description","og:image","twitter:card"): check(bool(meta.get(key)),f"Missing {key}: {route}")
     check(len(page.elements("h1"))==1,"Expected one H1: "+route)
@@ -143,7 +146,7 @@ check(catalog.meta.get("og:image")=="https://epistamate.com/insights/research/so
 check((ROOT/"insights/research/social.jpg").is_file() and (ROOT/"insights/research/portfolio-motif.svg").is_file(),"Portfolio artwork missing")
 from PIL import Image
 with Image.open(ROOT/"insights/research/social.jpg") as im: check(im.size==(1200,630),"Research sharing image dimensions")
-check("research-report-grid" in catalog_text and catalog_text.count('class="publication-feature')==4,"Published report grid mismatch")
+check("research-report-grid" in catalog_text and catalog_text.count('class="publication-feature')==len(editorial["research_featured"]),"Published report grid mismatch")
 check("research-perspective" in catalog.ids and "appropriate attribution" in catalog_text,"Research perspective or reuse orientation missing")
 check("Free to read" not in catalog_text and "Available without charge" not in job.read_text(),"Transactional access labels remain")
 check(catalog_text.count('class="research-industry-motif"')==0,"Forthcoming editorial motifs mismatch")
@@ -211,9 +214,11 @@ article_root=ROOT/"insights/articles"
 archive=Page(article_root/"archive.html")
 article_files={p for p in article_root.rglob("*.html") if p.name not in ("index.html","archive.html")}
 archive_cards=[a.get("href") for a in archive.elements("a") if "article-card" in a.get("class","").split()]
-expected_cards={"/"+p.relative_to(ROOT).as_posix() for p in article_files}
+expected_cards={p.get("local_aliases",[p["discovery_url"]])[0] for p in registry if p["type"] in ("article","essay")}
+expected_local={"/"+p.relative_to(ROOT).as_posix() for p in article_files}
+check(expected_local<=expected_cards,"Missing local archive record")
 check(set(archive_cards)==expected_cards and len(archive_cards)==len(expected_cards),"Article archive coverage or duplicate entries")
-check(f"All {len(expected_cards)} articles" in (article_root/"archive.html").read_text(),"Archive count mismatch")
+check(f"Explore all {len(expected_cards)} articles and individual essays" in (article_root/"archive.html").read_text(),"Archive count mismatch")
 nav_expected=["/possibilities.html","/workshop.html","/#applications","/engine.html","/insights/research/","/insights/","/about.html"]
 for p in article_root.rglob("*.html"):
     raw=p.read_text()
@@ -221,13 +226,16 @@ for p in article_root.rglob("*.html"):
     actual=re.findall(r'href="([^"]+)"',match.group(1)) if match else []
     check(actual==nav_expected,"Article primary navigation mismatch: "+str(p.relative_to(ROOT)))
 recent=re.search(r'<section[^>]*id="industry-research">([\s\S]*?)</section>',(ROOT/"insights/index.html").read_text())
-for slug in json.loads((ROOT/"docs/industry-report-release-manifest.json").read_text()):
-    check(bool(recent and BASE+slug+"/" in recent.group(1)),"Missing recent industry report: "+slug)
+recent_expected=sorted([p for p in registry if p["type"]=="institutional_report" and p["industries"] and p["id"]!=editorial["insights_featured"]],key=lambda p:p["date"],reverse=True)[:editorial["insights_recent_limit"]]
+check(bool(recent and all(p["discovery_url"] in recent.group(1) for p in recent_expected)),"Missing recent industry selection")
+check(len(re.findall(r'class="publication-card"',recent.group(1)))==len(recent_expected),"Recent selection exceeds bound")
 # Historical and cross-published pages are deliberately outside the sitemap.
 check("https://epistamate.com/insights/articles/when-ai-changes-world-around-enterprise.html" not in urls,"Cross-canonical essay should not be in sitemap")
 
 import subprocess
 result=subprocess.run(["node",str(ROOT/"scripts/generate_publications.mjs"),"--check"],cwd=ROOT)
 check(result.returncode==0,"Publication registry/catalogue verification failed")
+result=subprocess.run(["node",str(ROOT/"scripts/generate_discovery_destinations.mjs"),"--check"],cwd=ROOT)
+check(result.returncode==0,"Registry destination verification failed")
 print(json.dumps({"legacy_redirects":len(old),"sitemap_urls":len(urls),"detail_pages":len(SLUGS),"anchor_checks":anchor_count,"errors":sorted(set(errors)),"release_blockers":sorted(set(blockers)),"release_ready":not errors and not blockers},indent=2))
 sys.exit(1 if errors or (blockers and "--preview" not in sys.argv) else 0)

@@ -9,6 +9,7 @@ external_only="--external-only" in sys.argv
 expected="156d471cca0d20a3ae106aff2e2b73d83f2eb4a186405e97aadb782f492445bc"
 base="/insights/research/"
 paths=["/","/about.html","/insights/","/insights/articles/",base]+[base+s+"/" for s in ("oil-and-gas-engineering-innovation-and-ai","ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")]
+paths.append("/insights/publications/")
 paths.extend(["/insights/articles/archive.html","/insights/articles/industry-insights/","/insights/articles/industry-insights/automotive/","/insights/articles/industry-insights/telecommunications/","/insights/articles/industry-insights/automotive/ai-automotive-manufacturing.html","/insights/articles/industry-insights/telecommunications/ai-telecom-networks.html","/insights/articles/ai-amplification-vs-corroboration.html","/insights/articles/when-ai-changes-world-around-enterprise.html"])
 results=[];failures=[]
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -68,8 +69,11 @@ def hosted_page(status,final,headers,body,path):
         pattern=rb'<script type="application/ld\+json">(.*?)</script>'
         if [json.loads(x) for x in re.findall(pattern,body,re.S)]!=[json.loads(x) for x in re.findall(pattern,local.read_bytes(),re.S)]:return False
     if path==base:
-        if b"Epistamate Research</h1>" not in body or body.count(b"research-editorial-card")!=3 or body.count(b"industry-report-feature")!=3:return False
+        if b"Epistamate Research</h1>" not in body or body.count(b"research-editorial-card")!=3 or body.count(b'class="publication-feature')!=len(json.loads((ROOT/"data/publication-editorial.json").read_text())["research_featured"]):return False
         if doc.meta.get("og:image")!="https://epistamate.com/insights/research/social.jpg":return False
+    if path in ("/insights/","/insights/research/","/insights/articles/","/insights/articles/archive.html","/insights/articles/industry-insights/","/insights/articles/industry-insights/automotive/","/insights/articles/industry-insights/telecommunications/","/insights/publications/"):
+        # Require the exact generated representation, not only the canonical tag.
+        if body!=local.read_bytes():return False
     if path.endswith("/telecommunications/"):
         if b"telecommunications" not in body.lower():return False
     return True

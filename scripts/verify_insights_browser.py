@@ -12,6 +12,8 @@ BASE="/insights/research/"
 PAGES={"home":"/","about":"/about.html","insights":"/insights/","articles":"/insights/articles/","research":BASE,**{s:BASE+s+"/" for s in ("oil-and-gas-engineering-innovation-and-ai","ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")}}
 PAGES.update({"archive":"/insights/articles/archive.html","industry":"/insights/articles/industry-insights/","automotive":"/insights/articles/industry-insights/automotive/","telecom":"/insights/articles/industry-insights/telecommunications/","automotive-article":"/insights/articles/industry-insights/automotive/ai-automotive-manufacturing.html","telecom-article":"/insights/articles/industry-insights/telecommunications/ai-telecom-networks.html","older-article":"/insights/articles/ai-amplification-vs-corroboration.html","cross-published":"/insights/articles/when-ai-changes-world-around-enterprise.html"})
 PAGES["catalogue"]="/insights/publications/"
+REGISTRY=json.loads((ROOT/"data/publications.json").read_text())["publications"]
+EDITORIAL=json.loads((ROOT/"data/publication-editorial.json").read_text())
 SIZES={"desktop":(1440,1000),"tablet":(768,1024),"mobile":(390,844)}
 redirects={r["source"]:r["destination"] for r in json.loads((ROOT/"vercel.json").read_text())["redirects"]}
 class Handler(SimpleHTTPRequestHandler):
@@ -61,7 +63,7 @@ with sync_playwright() as p:
                 if name=="research":
                     result["featured_top"]=page.locator(".research-report-grid").bounding_box()["y"]
                     result["report_grid_columns"]=page.locator(".research-report-grid").evaluate("(el)=>getComputedStyle(el).gridTemplateColumns.split(' ').length")
-                    if result["report_grid_columns"]!={"desktop":4,"tablet":2,"mobile":1}[device] or page.locator(".research-report-grid .publication-feature").count()!=4: failures.append({"report_grid":device,"columns":result["report_grid_columns"]})
+                    if result["report_grid_columns"]!={"desktop":4,"tablet":2,"mobile":1}[device] or page.locator(".research-report-grid .publication-feature").count()!=len(EDITORIAL["research_featured"]): failures.append({"report_grid":device,"columns":result["report_grid_columns"]})
                     if page.locator(".research-portfolio-motif").count()!=1: failures.append({"portfolio_motif":device})
                     if result["featured_top"]>=h: failures.append({"catalogue_feature_below_viewport":device,"y":result["featured_top"]})
                     result["forthcoming_cards"]=page.locator(".research-forthcoming-card").count()
@@ -72,7 +74,7 @@ with sync_playwright() as p:
                 if name in ("archive","industry","automotive","telecom","automotive-article","telecom-article","older-article","cross-published"):
                     actual=page.locator(".nav-links a").evaluate_all("(els)=>els.map(a=>a.getAttribute('href'))")
                     if actual!=["/possibilities.html","/workshop.html","/#applications","/engine.html","/insights/research/","/insights/","/about.html"]: failures.append({"primary_nav":name,"device":device,"actual":actual})
-                    if name=="archive" and page.locator(".article-card").count()!=len([p for p in (ROOT/"insights/articles").rglob("*.html") if p.name not in ("index.html","archive.html")]): failures.append({"archive_coverage":device})
+                    if name=="archive" and page.locator(".article-card").count()!=sum(p["type"] in ("article","essay") for p in REGISTRY): failures.append({"archive_coverage":device})
                 if page.locator(".publication-skip").count() or name=="about":
                     page.keyboard.press("Tab")
                     result["first_tab"]=page.evaluate("document.activeElement.textContent.trim()")
@@ -116,6 +118,19 @@ with sync_playwright() as p:
     if page.locator(".catalogue-record:visible").count()!=auto_reports: failures.append({"catalogue_intersection":"failed"})
     page.goto(origin+"/insights/publications/?industry=Telecommunications")
     if page.locator("#industry").input_value()!="Telecommunications" or page.locator(".catalogue-record:visible").count()!=telecom_publications: failures.append({"catalogue_deep_link":"failed"})
+    # Representative discovery paths, not just direct page requests.
+    page.goto(origin+"/insights/")
+    page.locator('main a[href="/insights/publications/"]').first.click()
+    if urlsplit(page.url).path!="/insights/publications/": failures.append({"insights_catalogue":"failed"})
+    page.goto(origin+BASE)
+    page.locator('main a[href="/insights/publications/?type=institutional_report"]').first.click()
+    if page.locator("#type").input_value()!="institutional_report" or page.locator(".catalogue-record:visible").count()!=sum(p["type"]=="institutional_report" for p in REGISTRY): failures.append({"research_catalogue":"failed"})
+    page.goto(origin+"/insights/")
+    page.locator('main a[href="/insights/publications/?theme=Organisational%20design"]').first.click()
+    if page.locator("#theme").input_value()!="Organisational design" or page.locator(".catalogue-record:visible").count()!=sum("Organisational design" in p["themes"] for p in REGISTRY): failures.append({"theme_catalogue":"failed"})
+    page.goto(origin+"/insights/articles/industry-insights/automotive/")
+    page.locator('main a[href="/insights/research/ai-automotive-engineering-manufacturing/"]').first.click()
+    if urlsplit(page.url).path!="/insights/research/ai-automotive-engineering-manufacturing/": failures.append({"industry_report_journey":"failed"})
     nojs=browser.new_context(java_script_enabled=False)
     nj=nojs.new_page();nj.goto(origin+"/insights/publications/")
     if nj.locator(".catalogue-record h2 a:visible").count()!=expected_count: failures.append({"catalogue_no_js":"failed"})
@@ -123,7 +138,12 @@ with sync_playwright() as p:
     page.goto(origin+BASE)
     for name,path in PAGES.items():
         if not path.startswith(BASE) or path==BASE: continue
-        page.goto(origin+BASE);page.locator(f'main a[href="{path}"]').first.click()
+        page.goto(origin+BASE)
+        target=page.locator(f'main a[href="{path}"]')
+        if target.count()==0:
+            page.goto(origin+"/insights/publications/")
+            target=page.locator(f'.catalogue-record h2 a[href="{path}"]')
+        target.first.click()
         if urlsplit(page.url).path!=path: failures.append({"publication_navigation":name})
     job=PAGES["reimagining-job-roles-and-families"]
     page.goto(origin+job)
