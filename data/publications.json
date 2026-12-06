@@ -293,8 +293,8 @@
         "Telecommunications"
       ],
       "themes": [
-        "Engineering economics",
-        "Industrial capabilities"
+        "Industrial capabilities",
+        "Engineering economics"
       ],
       "enterprises": [],
       "investigations": [
@@ -440,12 +440,12 @@
         "abhishek-sinha"
       ],
       "publisher": "epistamate",
-      "date": "2026-11",
+      "date": "2026-11-07",
       "canonical_url": "https://epistamate.com/insights/articles/enterprise-ai-strategy-evidence-decisions.html",
       "discovery_url": "/insights/articles/enterprise-ai-strategy-evidence-decisions.html",
       "source": {
         "path": "insights/articles/enterprise-ai-strategy-evidence-decisions.html",
-        "metadata_basis": "Article archive title, description and displayed publication date"
+        "metadata_basis": "Article archive title, description and displayed publication date; exact publication date from article JSON-LD"
       },
       "industries": [],
       "themes": [
@@ -597,12 +597,12 @@
         "abhishek-sinha"
       ],
       "publisher": "epistamate",
-      "date": "2026-10",
+      "date": "2026-10-16",
       "canonical_url": "https://epistamate.com/insights/articles/agentic-ai-limits-of-what-we-know-today.html",
       "discovery_url": "/insights/articles/agentic-ai-limits-of-what-we-know-today.html",
       "source": {
         "path": "insights/articles/agentic-ai-limits-of-what-we-know-today.html",
-        "metadata_basis": "Article archive title, description and displayed publication date"
+        "metadata_basis": "Article archive title, description and displayed publication date; exact publication date from article JSON-LD"
       },
       "industries": [],
       "themes": [
@@ -622,17 +622,18 @@
         "abhishek-sinha"
       ],
       "publisher": "epistamate",
-      "date": "2026-09",
+      "date": "2026-09-16",
       "canonical_url": "https://epistamate.com/insights/articles/scarce-resource-is-attention.html",
       "discovery_url": "/insights/articles/scarce-resource-is-attention.html",
       "source": {
         "path": "insights/articles/scarce-resource-is-attention.html",
-        "metadata_basis": "Article archive title, description and displayed publication date"
+        "metadata_basis": "Article archive title, description and displayed publication date; exact publication date from article JSON-LD"
       },
       "industries": [],
       "themes": [
         "Evidence and judgement",
-        "Research methods"
+        "Research methods",
+        "Professional work"
       ],
       "enterprises": [],
       "investigations": [],
@@ -648,12 +649,12 @@
         "abhishek-sinha"
       ],
       "publisher": "epistamate",
-      "date": "2026-08",
+      "date": "2026-08-03",
       "canonical_url": "https://epistamate.com/insights/articles/claim-correct-not-current.html",
       "discovery_url": "/insights/articles/claim-correct-not-current.html",
       "source": {
         "path": "insights/articles/claim-correct-not-current.html",
-        "metadata_basis": "Article archive title, description and displayed publication date"
+        "metadata_basis": "Article archive title, description and displayed publication date; exact publication date from article JSON-LD"
       },
       "industries": [],
       "themes": [
@@ -699,12 +700,12 @@
         "abhishek-sinha"
       ],
       "publisher": "epistamate",
-      "date": "2026-07",
+      "date": "2026-07-16",
       "canonical_url": "https://epistamate.com/insights/articles/ai-research-verification-mainframe-case-study.html",
       "discovery_url": "/insights/articles/ai-research-verification-mainframe-case-study.html",
       "source": {
         "path": "insights/articles/ai-research-verification-mainframe-case-study.html",
-        "metadata_basis": "Article archive title, description and displayed publication date"
+        "metadata_basis": "Article archive title, description and displayed publication date; exact publication date from article JSON-LD"
       },
       "industries": [],
       "themes": [
@@ -724,12 +725,12 @@
         "abhishek-sinha"
       ],
       "publisher": "epistamate",
-      "date": "2026-07",
+      "date": "2026-07-19",
       "canonical_url": "https://epistamate.com/insights/articles/human-reviewer-not-one-variable.html",
       "discovery_url": "/insights/articles/human-reviewer-not-one-variable.html",
       "source": {
         "path": "insights/articles/human-reviewer-not-one-variable.html",
-        "metadata_basis": "Article archive title, description and displayed publication date"
+        "metadata_basis": "Article archive title, description and displayed publication date; exact publication date from article JSON-LD"
       },
       "industries": [],
       "themes": [
@@ -751,12 +752,12 @@
         "abhishek-sinha"
       ],
       "publisher": "epistamate",
-      "date": "2026-07",
+      "date": "2026-07-05",
       "canonical_url": "https://epistamate.com/insights/articles/model-agreement-is-not-verification.html",
       "discovery_url": "/insights/articles/model-agreement-is-not-verification.html",
       "source": {
         "path": "insights/articles/model-agreement-is-not-verification.html",
-        "metadata_basis": "Article archive title, description and displayed publication date"
+        "metadata_basis": "Article archive title, description and displayed publication date; exact publication date from article JSON-LD"
       },
       "industries": [],
       "themes": [
@@ -771,22 +772,23 @@
       "id": "ai-judging-ai-reliability-problem",
       "type": "article",
       "standing": "published",
-      "title": "AI judging AI has a reliability problem",
+      "title": "AI judging AI has a reliability problem. Recent research measured exactly how unreliable.",
       "summary": "Repeated judge trials reveal why evaluator output is useful process evidence but not authority by itself.",
       "authors": [
         "abhishek-sinha"
       ],
       "publisher": "epistamate",
-      "date": "2026-07",
+      "date": "2026-07-09",
       "canonical_url": "https://epistamate.com/insights/articles/ai-judging-ai-reliability-problem.html",
       "discovery_url": "/insights/articles/ai-judging-ai-reliability-problem.html",
       "source": {
         "path": "insights/articles/ai-judging-ai-reliability-problem.html",
-        "metadata_basis": "Article archive title, description and displayed publication date"
+        "metadata_basis": "Article archive title, description and displayed publication date; exact publication date from article JSON-LD; full source headline"
       },
       "industries": [],
       "themes": [
-        "Evidence and judgement"
+        "Evidence and judgement",
+        "AI assurance and governance"
       ],
       "enterprises": [],
       "investigations": [],
@@ -822,18 +824,18 @@
       "id": "cited-source-vs-supporting-source",
       "type": "article",
       "standing": "published",
-      "title": "A cited source and a supporting source are not the same thing",
+      "title": "A cited source and a supporting source are not the same thing. AI research tools treat them as if they are.",
       "summary": "A citation resolving correctly does not establish that the cited material supports the proposition attached to it.",
       "authors": [
         "abhishek-sinha"
       ],
       "publisher": "epistamate",
-      "date": "2026-06",
+      "date": "2026-06-23",
       "canonical_url": "https://epistamate.com/insights/articles/cited-source-vs-supporting-source.html",
       "discovery_url": "/insights/articles/cited-source-vs-supporting-source.html",
       "source": {
         "path": "insights/articles/cited-source-vs-supporting-source.html",
-        "metadata_basis": "Article archive title, description and displayed publication date"
+        "metadata_basis": "Article archive title, description and displayed publication date; exact publication date from article JSON-LD; full source headline"
       },
       "industries": [],
       "themes": [
@@ -847,24 +849,24 @@
       "id": "verification-trap-expertise-atrophy",
       "type": "article",
       "standing": "published",
-      "title": "AI research tools erode the expertise that can catch what they get wrong",
+      "title": "AI research tools erode the one expertise that can catch what they get wrong",
       "summary": "The verification capacity of the reviewer can decline as the tool substitutes for the work that built it.",
       "authors": [
         "abhishek-sinha"
       ],
       "publisher": "epistamate",
-      "date": "2026-06",
+      "date": "2026-06-23",
       "canonical_url": "https://epistamate.com/insights/articles/verification-trap-expertise-atrophy.html",
       "discovery_url": "/insights/articles/verification-trap-expertise-atrophy.html",
       "source": {
         "path": "insights/articles/verification-trap-expertise-atrophy.html",
-        "metadata_basis": "Article archive title, description and displayed publication date"
+        "metadata_basis": "Article archive title, description and displayed publication date; exact publication date from article JSON-LD; full source headline"
       },
       "industries": [],
       "themes": [
         "Evidence and judgement",
         "Human and AI collaboration",
-        "Human oversight"
+        "Professional work"
       ],
       "enterprises": [],
       "investigations": [],
@@ -874,18 +876,18 @@
       "id": "binding-law-vs-non-binding-guidance",
       "type": "article",
       "standing": "published",
-      "title": "Binding law vs non-binding guidance",
+      "title": "Binding law vs non-binding guidance: a distinction AI research tools collapse, with compliance consequences",
       "summary": "For compliance work, source authority and legal status cannot be flattened into topical relevance.",
       "authors": [
         "abhishek-sinha"
       ],
       "publisher": "epistamate",
-      "date": "2026-06",
+      "date": "2026-06-21",
       "canonical_url": "https://epistamate.com/insights/articles/binding-law-vs-non-binding-guidance.html",
       "discovery_url": "/insights/articles/binding-law-vs-non-binding-guidance.html",
       "source": {
         "path": "insights/articles/binding-law-vs-non-binding-guidance.html",
-        "metadata_basis": "Article archive title, description and displayed publication date"
+        "metadata_basis": "Article archive title, description and displayed publication date; exact publication date from article JSON-LD; full source headline"
       },
       "industries": [],
       "themes": [
@@ -905,12 +907,12 @@
         "abhishek-sinha"
       ],
       "publisher": "epistamate",
-      "date": "2026-06",
+      "date": "2026-06-10",
       "canonical_url": "https://epistamate.com/insights/articles/confident-and-wrong.html",
       "discovery_url": "/insights/articles/confident-and-wrong.html",
       "source": {
         "path": "insights/articles/confident-and-wrong.html",
-        "metadata_basis": "Article archive title, description and displayed publication date"
+        "metadata_basis": "Article archive title, description and displayed publication date; exact publication date from article JSON-LD"
       },
       "industries": [],
       "themes": [
@@ -925,18 +927,18 @@
       "id": "ai-consulting-output-confidence-checking",
       "type": "article",
       "standing": "published",
-      "title": "In AI-assisted consulting work, the most confident output may need the most checking",
+      "title": "In AI-assisted consulting work, the output that looks most confident is sometimes the work that most needs checking",
       "summary": "When AI moves outside its capability frontier, surface confidence is a poor guide to correctness.",
       "authors": [
         "abhishek-sinha"
       ],
       "publisher": "epistamate",
-      "date": "2026-06",
+      "date": "2026-06-30",
       "canonical_url": "https://epistamate.com/insights/articles/ai-consulting-output-confidence-checking.html",
       "discovery_url": "/insights/articles/ai-consulting-output-confidence-checking.html",
       "source": {
         "path": "insights/articles/ai-consulting-output-confidence-checking.html",
-        "metadata_basis": "Article archive title, description and displayed publication date"
+        "metadata_basis": "Article archive title, description and displayed publication date; exact publication date from article JSON-LD; full source headline"
       },
       "industries": [],
       "themes": [
@@ -957,12 +959,12 @@
         "abhishek-sinha"
       ],
       "publisher": "epistamate",
-      "date": "2026-06",
+      "date": "2026-06-24",
       "canonical_url": "https://epistamate.com/insights/articles/compounding-evidence-problem-agentic-pipelines.html",
       "discovery_url": "/insights/articles/compounding-evidence-problem-agentic-pipelines.html",
       "source": {
         "path": "insights/articles/compounding-evidence-problem-agentic-pipelines.html",
-        "metadata_basis": "Article archive title, description and displayed publication date"
+        "metadata_basis": "Article archive title, description and displayed publication date; exact publication date from article JSON-LD"
       },
       "industries": [],
       "themes": [
@@ -977,23 +979,23 @@
       "id": "model-collapse-evidence-base",
       "type": "article",
       "standing": "published",
-      "title": "The internet is eating itself: model collapse and the evidence base",
+      "title": "The internet is eating itself: model collapse and what it means for the evidence base",
       "summary": "Synthetic content changes the evidence environment that future models and researchers depend on.",
       "authors": [
         "abhishek-sinha"
       ],
       "publisher": "epistamate",
-      "date": "2026-06",
+      "date": "2026-06-23",
       "canonical_url": "https://epistamate.com/insights/articles/model-collapse-evidence-base.html",
       "discovery_url": "/insights/articles/model-collapse-evidence-base.html",
       "source": {
         "path": "insights/articles/model-collapse-evidence-base.html",
-        "metadata_basis": "Article archive title, description and displayed publication date"
+        "metadata_basis": "Article archive title, description and displayed publication date; exact publication date from article JSON-LD; full source headline"
       },
       "industries": [],
       "themes": [
         "Evidence and judgement",
-        "AI assurance and governance"
+        "Research methods"
       ],
       "enterprises": [],
       "investigations": [],
@@ -1009,17 +1011,17 @@
         "abhishek-sinha"
       ],
       "publisher": "epistamate",
-      "date": "2026-06",
+      "date": "2026-06-03",
       "canonical_url": "https://epistamate.com/insights/articles/peer-review-loop-breaking.html",
       "discovery_url": "/insights/articles/peer-review-loop-breaking.html",
       "source": {
         "path": "insights/articles/peer-review-loop-breaking.html",
-        "metadata_basis": "Article archive title, description and displayed publication date"
+        "metadata_basis": "Article archive title, description and displayed publication date; exact publication date from article JSON-LD"
       },
       "industries": [],
       "themes": [
         "Evidence and judgement",
-        "AI assurance and governance"
+        "Research methods"
       ],
       "enterprises": [],
       "investigations": [],
@@ -1035,12 +1037,12 @@
         "abhishek-sinha"
       ],
       "publisher": "epistamate",
-      "date": "2026-05",
+      "date": "2026-05-29",
       "canonical_url": "https://epistamate.com/insights/articles/ai-fabricated-citations-reference-integrity.html",
       "discovery_url": "/insights/articles/ai-fabricated-citations-reference-integrity.html",
       "source": {
         "path": "insights/articles/ai-fabricated-citations-reference-integrity.html",
-        "metadata_basis": "Article archive title, description and displayed publication date"
+        "metadata_basis": "Article archive title, description and displayed publication date; exact publication date from article JSON-LD"
       },
       "industries": [],
       "themes": [
@@ -1060,12 +1062,12 @@
         "abhishek-sinha"
       ],
       "publisher": "epistamate",
-      "date": "2026-05",
+      "date": "2026-05-26",
       "canonical_url": "https://epistamate.com/insights/articles/ai-amplification-vs-corroboration.html",
       "discovery_url": "/insights/articles/ai-amplification-vs-corroboration.html",
       "source": {
         "path": "insights/articles/ai-amplification-vs-corroboration.html",
-        "metadata_basis": "Article archive title, description and displayed publication date"
+        "metadata_basis": "Article archive title, description and displayed publication date; exact publication date from article JSON-LD"
       },
       "industries": [],
       "themes": [
@@ -1085,12 +1087,12 @@
         "abhishek-sinha"
       ],
       "publisher": "epistamate",
-      "date": "2026-05",
+      "date": "2026-05-30",
       "canonical_url": "https://epistamate.com/insights/articles/fragility-is-not-falsehood.html",
       "discovery_url": "/insights/articles/fragility-is-not-falsehood.html",
       "source": {
         "path": "insights/articles/fragility-is-not-falsehood.html",
-        "metadata_basis": "Article archive title, description and displayed publication date"
+        "metadata_basis": "Article archive title, description and displayed publication date; exact publication date from article JSON-LD"
       },
       "industries": [],
       "themes": [
@@ -1122,7 +1124,8 @@
       "themes": [
         "Regulatory intelligence",
         "Research methods",
-        "Evidence and judgement"
+        "Evidence and judgement",
+        "Cumulative intelligence"
       ],
       "enterprises": [],
       "investigations": [],
