@@ -1,0 +1,1159 @@
+{
+  "schema_version": 1,
+  "scope": "Published works represented in Epistamate's Research and Articles & Essays destinations, including canonical external essays and technical paper landing pages. Not an exhaustive personal-site bibliography.",
+  "people": {
+    "abhishek-sinha": {
+      "name": "Abhishek Sinha",
+      "orcid": "https://orcid.org/0009-0006-1638-9614"
+    }
+  },
+  "publishers": {
+    "epistamate": {
+      "name": "Epistamate",
+      "kind": "institutional"
+    },
+    "personal": {
+      "name": "Abhishek Sinha",
+      "kind": "individual"
+    },
+    "zenodo": {
+      "name": "Zenodo",
+      "kind": "external repository"
+    }
+  },
+  "investigations": [
+    {
+      "id": "automotive-engineering-manufacturing",
+      "label": "Automotive engineering and manufacturing"
+    },
+    {
+      "id": "telecommunications-business-networks",
+      "label": "Telecommunications business and networks"
+    },
+    {
+      "id": "oil-gas-engineering-economics",
+      "label": "Oil and Gas engineering economics"
+    },
+    {
+      "id": "job-roles-families",
+      "label": "Job roles and families"
+    }
+  ],
+  "series": [
+    {
+      "id": "automotive-article-series",
+      "label": "AI and the Automotive Industry"
+    },
+    {
+      "id": "telecommunications-article-series",
+      "label": "AI and the Telecommunications Industry"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "ai-automotive-engineering-manufacturing",
+      "to": "ai-automotive-rd-engineering",
+      "type": "companion_article"
+    },
+    {
+      "from": "ai-automotive-engineering-manufacturing",
+      "to": "ai-automotive-manufacturing",
+      "type": "companion_article"
+    },
+    {
+      "from": "ai-evolving-telecommunications-business",
+      "to": "ai-telecommunications-business",
+      "type": "companion_article"
+    },
+    {
+      "from": "ai-evolving-telecommunications-business",
+      "to": "ai-telecom-networks",
+      "type": "companion_article"
+    },
+    {
+      "from": "reimagining-job-roles-and-families",
+      "to": "ai-enterprise-organisational-design",
+      "type": "related_reading"
+    },
+    {
+      "from": "reimagining-job-roles-and-families",
+      "to": "when-ai-changes-world-around-enterprise",
+      "type": "related_reading"
+    }
+  ],
+  "publications": [
+    {
+      "id": "oil-and-gas-engineering-innovation-and-ai",
+      "type": "institutional_report",
+      "standing": "published",
+      "title": "Oil and Gas: How Engineering Innovation and AI Are Changing the Economics of the Industry",
+      "summary": "How AI-assisted engineering inquiry, dependable knowledge, commercial arrangements and operating capabilities change the economics of exploration, field development, production and refining.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-12-05",
+      "canonical_url": "https://epistamate.com/insights/research/oil-and-gas-engineering-innovation-and-ai/",
+      "discovery_url": "/insights/research/oil-and-gas-engineering-innovation-and-ai/",
+      "source": {
+        "path": "insights/research/oil-and-gas-engineering-innovation-and-ai/index.html",
+        "metadata_basis": "Detail-page structured publication metadata"
+      },
+      "industries": [
+        "Oil and Gas"
+      ],
+      "themes": [
+        "Engineering economics",
+        "Industrial capabilities",
+        "Enterprise strategy"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "oil-gas-engineering-economics"
+      ],
+      "series": [],
+      "editions": [
+        {
+          "id": "oil-and-gas-engineering-innovation-and-ai-1.0",
+          "label": "1.0",
+          "date": "2026-12-05",
+          "artifact_ref": {
+            "manifest": "docs/industry-report-release-manifest.json",
+            "key": "oil-and-gas-engineering-innovation-and-ai",
+            "path": "insights/research/oil-and-gas-engineering-innovation-and-ai/report.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-automotive-engineering-manufacturing",
+      "type": "institutional_report",
+      "standing": "published",
+      "title": "AI and the Economics of Automotive Engineering and Manufacturing",
+      "summary": "Earlier engineering evidence, the economics of successive vehicle programmes, product and production choices, and the commercial value of manufacturing flexibility.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-12-04",
+      "canonical_url": "https://epistamate.com/insights/research/ai-automotive-engineering-manufacturing/",
+      "discovery_url": "/insights/research/ai-automotive-engineering-manufacturing/",
+      "source": {
+        "path": "insights/research/ai-automotive-engineering-manufacturing/index.html",
+        "metadata_basis": "Detail-page structured publication metadata"
+      },
+      "industries": [
+        "Automotive"
+      ],
+      "themes": [
+        "Engineering economics",
+        "Industrial capabilities",
+        "Enterprise strategy"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "automotive-engineering-manufacturing"
+      ],
+      "series": [],
+      "editions": [
+        {
+          "id": "ai-automotive-engineering-manufacturing-1.0",
+          "label": "1.0",
+          "date": "2026-12-04",
+          "artifact_ref": {
+            "manifest": "docs/industry-report-release-manifest.json",
+            "key": "ai-automotive-engineering-manufacturing",
+            "path": "insights/research/ai-automotive-engineering-manufacturing/report.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-evolving-telecommunications-business",
+      "type": "institutional_report",
+      "standing": "published",
+      "title": "AI and the Evolving Telecommunications Business",
+      "summary": "Changing customer requirements, network capabilities, viable service commitments, investment choices and the economics of developing further capabilities.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-12-04",
+      "canonical_url": "https://epistamate.com/insights/research/ai-evolving-telecommunications-business/",
+      "discovery_url": "/insights/research/ai-evolving-telecommunications-business/",
+      "source": {
+        "path": "insights/research/ai-evolving-telecommunications-business/index.html",
+        "metadata_basis": "Detail-page structured publication metadata"
+      },
+      "industries": [
+        "Telecommunications"
+      ],
+      "themes": [
+        "Engineering economics",
+        "Industrial capabilities",
+        "Enterprise strategy"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "telecommunications-business-networks"
+      ],
+      "series": [],
+      "editions": [
+        {
+          "id": "ai-evolving-telecommunications-business-1.0",
+          "label": "1.0",
+          "date": "2026-12-04",
+          "artifact_ref": {
+            "manifest": "docs/industry-report-release-manifest.json",
+            "key": "ai-evolving-telecommunications-business",
+            "path": "insights/research/ai-evolving-telecommunications-business/report.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reimagining-job-roles-and-families",
+      "type": "institutional_report",
+      "standing": "published",
+      "title": "Reimagining job roles and families in the AI age",
+      "summary": "AI changes the economics of existing activities and can alter both the contribution a professional makes and the business an enterprise pursues. The research connects these possibilities with the structures that organise work, sustain expertise and determine professional value.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-12-01",
+      "canonical_url": "https://epistamate.com/insights/research/reimagining-job-roles-and-families/",
+      "discovery_url": "/insights/research/reimagining-job-roles-and-families/",
+      "source": {
+        "path": "insights/research/reimagining-job-roles-and-families/index.html",
+        "metadata_basis": "Detail-page structured publication metadata"
+      },
+      "industries": [],
+      "themes": [
+        "Organisational design",
+        "Professional work",
+        "Enterprise strategy"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "job-roles-families"
+      ],
+      "series": [],
+      "editions": [
+        {
+          "id": "reimagining-job-roles-and-families-1.0",
+          "label": "1.0",
+          "date": "2026-12-01",
+          "artifact_ref": {
+            "manifest": "docs/research-portfolio-cover-refresh.json",
+            "key": "reimagining-job-roles-and-families",
+            "path": "insights/research/reimagining-job-roles-and-families/report.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-telecom-networks",
+      "type": "article",
+      "standing": "published",
+      "title": "AI in Telecom Networks: What the Evidence Shows",
+      "summary": "What the evidence shows about AI-RAN, network optimisation, neural receivers, edge computing, sensing and autonomous telecommunications networks.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-11-26",
+      "canonical_url": "https://epistamate.com/insights/articles/industry-insights/telecommunications/ai-telecom-networks.html",
+      "discovery_url": "/insights/articles/industry-insights/telecommunications/ai-telecom-networks.html",
+      "source": {
+        "path": "insights/articles/industry-insights/telecommunications/ai-telecom-networks.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [
+        "Telecommunications"
+      ],
+      "themes": [
+        "Engineering economics",
+        "Industrial capabilities"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "telecommunications-business-networks"
+      ],
+      "series": [
+        "telecommunications-article-series"
+      ]
+    },
+    {
+      "id": "ai-telecommunications-business",
+      "type": "article",
+      "standing": "published",
+      "title": "AI in Telecommunications: Changing Markets, Services and Strategy",
+      "summary": "How AI infrastructure demand, new competitors and emerging services are changing telecommunications markets, operator strategy and investment choices.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-11-26",
+      "canonical_url": "https://epistamate.com/insights/articles/industry-insights/telecommunications/ai-telecommunications-business.html",
+      "discovery_url": "/insights/articles/industry-insights/telecommunications/ai-telecommunications-business.html",
+      "source": {
+        "path": "insights/articles/industry-insights/telecommunications/ai-telecommunications-business.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [
+        "Telecommunications"
+      ],
+      "themes": [
+        "Engineering economics",
+        "Industrial capabilities",
+        "Enterprise strategy"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "telecommunications-business-networks"
+      ],
+      "series": [
+        "telecommunications-article-series"
+      ]
+    },
+    {
+      "id": "ai-enterprise-organisational-design",
+      "type": "essay",
+      "standing": "published",
+      "title": "AI and Enterprise Organisational Design",
+      "summary": "How AI changes the economics of expertise, work, decision authority and accountability. An evidence-informed management perspective and seven questions for enterprise leaders.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "personal",
+      "date": "2026-11-25",
+      "canonical_url": "https://abhishek-sinha-bgl.github.io/articles/ai-enterprise-organisational-design.html",
+      "discovery_url": "https://abhishek-sinha-bgl.github.io/articles/ai-enterprise-organisational-design.html",
+      "source": {
+        "repository": "abhishek-sinha-bgl/abhishek-sinha-bgl.github.io",
+        "path": "articles/ai-enterprise-organisational-design.html",
+        "blob": "2e413348dcaccb655882931691c6ca138c97200a",
+        "metadata_basis": "Canonical personal-site source metadata"
+      },
+      "industries": [],
+      "themes": [
+        "Organisational design",
+        "Enterprise strategy",
+        "Professional work"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "ai-automotive-manufacturing",
+      "type": "article",
+      "standing": "published",
+      "title": "AI in Automotive Manufacturing: What the Evidence Shows",
+      "summary": "A source-grounded examination of where AI contributes to automotive production and what newer robotics may add to established factory operations.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-11-13",
+      "canonical_url": "https://epistamate.com/insights/articles/industry-insights/automotive/ai-automotive-manufacturing.html",
+      "discovery_url": "/insights/articles/industry-insights/automotive/ai-automotive-manufacturing.html",
+      "source": {
+        "path": "insights/articles/industry-insights/automotive/ai-automotive-manufacturing.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [
+        "Automotive"
+      ],
+      "themes": [
+        "Engineering economics",
+        "Industrial capabilities"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "automotive-engineering-manufacturing"
+      ],
+      "series": [
+        "automotive-article-series"
+      ]
+    },
+    {
+      "id": "ai-automotive-rd-engineering",
+      "type": "article",
+      "standing": "published",
+      "title": "AI in Automotive R&D and Engineering: What the Evidence Shows",
+      "summary": "An evidence-led account of AI in established engineering, new technical possibilities and research across manufacturers and their partners.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-11-11",
+      "canonical_url": "https://epistamate.com/insights/articles/industry-insights/automotive/ai-automotive-rd-engineering.html",
+      "discovery_url": "/insights/articles/industry-insights/automotive/ai-automotive-rd-engineering.html",
+      "source": {
+        "path": "insights/articles/industry-insights/automotive/ai-automotive-rd-engineering.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [
+        "Automotive"
+      ],
+      "themes": [
+        "Engineering economics",
+        "Industrial capabilities"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "automotive-engineering-manufacturing"
+      ],
+      "series": [
+        "automotive-article-series"
+      ]
+    },
+    {
+      "id": "enterprise-ai-strategy-evidence-decisions",
+      "type": "article",
+      "standing": "published",
+      "title": "Enterprise AI Strategy: Good Advice, Uneven Evidence, Hard Decisions",
+      "summary": "What the emerging enterprise AI consensus gets right, what wider evidence changes, and what leaders must decide for themselves.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-11",
+      "canonical_url": "https://epistamate.com/insights/articles/enterprise-ai-strategy-evidence-decisions.html",
+      "discovery_url": "/insights/articles/enterprise-ai-strategy-evidence-decisions.html",
+      "source": {
+        "path": "insights/articles/enterprise-ai-strategy-evidence-decisions.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "Enterprise strategy",
+        "Evidence and judgement"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "when-ai-changes-world-around-enterprise",
+      "type": "essay",
+      "standing": "published",
+      "title": "When AI Changes the World Around the Enterprise",
+      "summary": "AI is changing not only what enterprises can do, but the competitive, social and regulatory environment in which their decisions must succeed.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "personal",
+      "date": "2026-10-31",
+      "canonical_url": "https://abhishek-sinha-bgl.github.io/articles/when-ai-changes-world-around-enterprise.html",
+      "discovery_url": "https://abhishek-sinha-bgl.github.io/articles/when-ai-changes-world-around-enterprise.html",
+      "source": {
+        "repository": "abhishek-sinha-bgl/abhishek-sinha-bgl.github.io",
+        "path": "articles/when-ai-changes-world-around-enterprise.html",
+        "blob": "c0a4e02704b7f5232c22142074fe1bc05cfd9ed3",
+        "metadata_basis": "Canonical personal-site source metadata"
+      },
+      "industries": [],
+      "themes": [
+        "Enterprise strategy"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "local_aliases": [
+        "/insights/articles/when-ai-changes-world-around-enterprise.html"
+      ]
+    },
+    {
+      "id": "unfinished-ai-enterprise",
+      "type": "essay",
+      "standing": "published",
+      "title": "The Unfinished AI Enterprise",
+      "summary": "A successful AI programme can meet its objectives while changing the organisation's understanding of its work, decisions, capabilities and future opportunities.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "personal",
+      "date": "2026-10-16",
+      "canonical_url": "https://abhishek-sinha-bgl.github.io/articles/unfinished-ai-enterprise.html",
+      "discovery_url": "https://abhishek-sinha-bgl.github.io/articles/unfinished-ai-enterprise.html",
+      "source": {
+        "repository": "abhishek-sinha-bgl/abhishek-sinha-bgl.github.io",
+        "path": "articles/unfinished-ai-enterprise.html",
+        "blob": "cd1ccfbe3f7940d126f94bbf57df72212627ae51",
+        "metadata_basis": "Canonical personal-site source metadata"
+      },
+      "industries": [],
+      "themes": [
+        "Enterprise strategy",
+        "Organisational design"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "ai-assurance-halo-validation-passed",
+      "type": "essay",
+      "standing": "published",
+      "title": "The AI Assurance Halo: What “Validation Passed” Does and Doesn’t Do",
+      "summary": "The AI assurance halo: why validated AI assessments can hide missing evidence, dependent controls and changing human oversight—and six actions CIOs can take.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "personal",
+      "date": "2026-10-09",
+      "canonical_url": "https://abhishek-sinha-bgl.github.io/articles/ai-assurance-halo-validation-passed.html",
+      "discovery_url": "https://abhishek-sinha-bgl.github.io/articles/ai-assurance-halo-validation-passed.html",
+      "source": {
+        "repository": "abhishek-sinha-bgl/abhishek-sinha-bgl.github.io",
+        "path": "articles/ai-assurance-halo-validation-passed.html",
+        "blob": "2ca8a8d6003f63fe6c78e76cc1366b3b430ef0d1",
+        "metadata_basis": "Canonical personal-site source metadata"
+      },
+      "industries": [],
+      "themes": [
+        "AI assurance and governance",
+        "Human oversight",
+        "Evidence and judgement"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "governed-research-state",
+      "type": "technical_paper",
+      "standing": "published",
+      "title": "Governed Research State for AI-Assisted Analytical Work: An Implemented Reference Architecture for Evidence-Bearing State Around Frontier Models",
+      "summary": "An implemented reference architecture for persistent, inspectable analytical state around frontier model operations. The paper describes bounded author-run cases and does not establish improved research quality or productivity.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "zenodo",
+      "date": "2026-10-06",
+      "canonical_url": "https://epistamate.com/insights/research/governed-research-state/",
+      "discovery_url": "/insights/research/governed-research-state/",
+      "source": {
+        "path": "insights/research/governed-research-state/index.html",
+        "metadata_basis": "Detail-page bibliographic metadata; editorial catalogue summary"
+      },
+      "industries": [],
+      "themes": [
+        "Cumulative intelligence",
+        "Research methods",
+        "Evidence and judgement",
+        "Human and AI collaboration"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "editions": [
+        {
+          "id": "governed-research-state-2.0",
+          "label": "2.0",
+          "date": "2026-10-06",
+          "doi": "10.5281/zenodo.23188285",
+          "external_url": "https://doi.org/10.5281/zenodo.23188285"
+        },
+        {
+          "id": "governed-research-state-1",
+          "label": "1.0",
+          "doi": "10.5281/zenodo.23100100",
+          "external_url": "https://doi.org/10.5281/zenodo.23100100"
+        }
+      ],
+      "external_publication_url": "https://doi.org/10.5281/zenodo.23188285"
+    },
+    {
+      "id": "agentic-ai-limits-of-what-we-know-today",
+      "type": "article",
+      "standing": "published",
+      "title": "Agentic AI and the Limits of What We Know Today",
+      "summary": "As agentic systems become more capable and carefully engineered, recent investigations reveal what their safeguards establish, and what remains uncertain.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-10",
+      "canonical_url": "https://epistamate.com/insights/articles/agentic-ai-limits-of-what-we-know-today.html",
+      "discovery_url": "/insights/articles/agentic-ai-limits-of-what-we-know-today.html",
+      "source": {
+        "path": "insights/articles/agentic-ai-limits-of-what-we-know-today.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "AI assurance and governance"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "scarce-resource-is-attention",
+      "type": "article",
+      "standing": "published",
+      "title": "The Scarce Resource Isn't Information. It's Attention.",
+      "summary": "Different professions run on different sources and different assurance standards, but they share one increasingly scarce resource: human attention.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-09",
+      "canonical_url": "https://epistamate.com/insights/articles/scarce-resource-is-attention.html",
+      "discovery_url": "/insights/articles/scarce-resource-is-attention.html",
+      "source": {
+        "path": "insights/articles/scarce-resource-is-attention.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "Research methods"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "claim-correct-not-current",
+      "type": "article",
+      "standing": "published",
+      "title": "A claim can be correct, well-sourced, and no longer true",
+      "summary": "Citation accuracy and corroboration are not the same property as currency. A taxonomy for how claims expire.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-08",
+      "canonical_url": "https://epistamate.com/insights/articles/claim-correct-not-current.html",
+      "discovery_url": "/insights/articles/claim-correct-not-current.html",
+      "source": {
+        "path": "insights/articles/claim-correct-not-current.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "Evidence and judgement"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "when-evidence-does-not-converge",
+      "type": "article",
+      "standing": "published",
+      "title": "When Evidence Does Not Converge",
+      "summary": "A synthesized answer can read smoothly while credible evidence still points in different directions. How to diagnose disagreement before resolving it.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-08",
+      "canonical_url": "https://epistamate.com/insights/articles/when-evidence-does-not-converge.html",
+      "discovery_url": "/insights/articles/when-evidence-does-not-converge.html",
+      "source": {
+        "path": "insights/articles/when-evidence-does-not-converge.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "Research methods"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "ai-research-verification-mainframe-case-study",
+      "type": "article",
+      "standing": "published",
+      "title": "A careful AI research process still missed the story that mattered most",
+      "summary": "A structured research process can still flatten evidence tiers and miss a market-moving fact.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-07",
+      "canonical_url": "https://epistamate.com/insights/articles/ai-research-verification-mainframe-case-study.html",
+      "discovery_url": "/insights/articles/ai-research-verification-mainframe-case-study.html",
+      "source": {
+        "path": "insights/articles/ai-research-verification-mainframe-case-study.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "Evidence and judgement"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "human-reviewer-not-one-variable",
+      "type": "article",
+      "standing": "published",
+      "title": "A human reviewer is not one variable. AI oversight requirements treat it like one.",
+      "summary": "Availability, competence and state fail independently. Oversight needs a more precise model of the human reviewer.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-07",
+      "canonical_url": "https://epistamate.com/insights/articles/human-reviewer-not-one-variable.html",
+      "discovery_url": "/insights/articles/human-reviewer-not-one-variable.html",
+      "source": {
+        "path": "insights/articles/human-reviewer-not-one-variable.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "Human and AI collaboration",
+        "Human oversight",
+        "AI assurance and governance"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "model-agreement-is-not-verification",
+      "type": "article",
+      "standing": "published",
+      "title": "A model agreeing with another model is not the same as a claim being verified.",
+      "summary": "Cross-model agreement can improve robustness without becoming independent corroboration.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-07",
+      "canonical_url": "https://epistamate.com/insights/articles/model-agreement-is-not-verification.html",
+      "discovery_url": "/insights/articles/model-agreement-is-not-verification.html",
+      "source": {
+        "path": "insights/articles/model-agreement-is-not-verification.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "Research methods"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "ai-judging-ai-reliability-problem",
+      "type": "article",
+      "standing": "published",
+      "title": "AI judging AI has a reliability problem",
+      "summary": "Repeated judge trials reveal why evaluator output is useful process evidence but not authority by itself.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-07",
+      "canonical_url": "https://epistamate.com/insights/articles/ai-judging-ai-reliability-problem.html",
+      "discovery_url": "/insights/articles/ai-judging-ai-reliability-problem.html",
+      "source": {
+        "path": "insights/articles/ai-judging-ai-reliability-problem.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "Evidence and judgement"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "human-ai-collaboration-evidence",
+      "type": "article",
+      "standing": "published",
+      "title": "When humans and AI work together, what the evidence actually shows",
+      "summary": "A human reviewer being present is not the same as oversight working. What controlled research says about the combination.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-07",
+      "canonical_url": "https://epistamate.com/insights/articles/human-ai-collaboration-evidence.html",
+      "discovery_url": "/insights/articles/human-ai-collaboration-evidence.html",
+      "source": {
+        "path": "insights/articles/human-ai-collaboration-evidence.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "Human and AI collaboration",
+        "Human oversight"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "cited-source-vs-supporting-source",
+      "type": "article",
+      "standing": "published",
+      "title": "A cited source and a supporting source are not the same thing",
+      "summary": "A citation resolving correctly does not establish that the cited material supports the proposition attached to it.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-06",
+      "canonical_url": "https://epistamate.com/insights/articles/cited-source-vs-supporting-source.html",
+      "discovery_url": "/insights/articles/cited-source-vs-supporting-source.html",
+      "source": {
+        "path": "insights/articles/cited-source-vs-supporting-source.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "Evidence and judgement"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "verification-trap-expertise-atrophy",
+      "type": "article",
+      "standing": "published",
+      "title": "AI research tools erode the expertise that can catch what they get wrong",
+      "summary": "The verification capacity of the reviewer can decline as the tool substitutes for the work that built it.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-06",
+      "canonical_url": "https://epistamate.com/insights/articles/verification-trap-expertise-atrophy.html",
+      "discovery_url": "/insights/articles/verification-trap-expertise-atrophy.html",
+      "source": {
+        "path": "insights/articles/verification-trap-expertise-atrophy.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "Human and AI collaboration",
+        "Human oversight"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "binding-law-vs-non-binding-guidance",
+      "type": "article",
+      "standing": "published",
+      "title": "Binding law vs non-binding guidance",
+      "summary": "For compliance work, source authority and legal status cannot be flattened into topical relevance.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-06",
+      "canonical_url": "https://epistamate.com/insights/articles/binding-law-vs-non-binding-guidance.html",
+      "discovery_url": "/insights/articles/binding-law-vs-non-binding-guidance.html",
+      "source": {
+        "path": "insights/articles/binding-law-vs-non-binding-guidance.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "Regulatory intelligence"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "confident-and-wrong",
+      "type": "article",
+      "standing": "published",
+      "title": "Confident and wrong: why AI can't tell you when it doesn't know",
+      "summary": "Output confidence is a property of generation, not an inspectable measure of the underlying evidence.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-06",
+      "canonical_url": "https://epistamate.com/insights/articles/confident-and-wrong.html",
+      "discovery_url": "/insights/articles/confident-and-wrong.html",
+      "source": {
+        "path": "insights/articles/confident-and-wrong.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "Research methods"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "ai-consulting-output-confidence-checking",
+      "type": "article",
+      "standing": "published",
+      "title": "In AI-assisted consulting work, the most confident output may need the most checking",
+      "summary": "When AI moves outside its capability frontier, surface confidence is a poor guide to correctness.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-06",
+      "canonical_url": "https://epistamate.com/insights/articles/ai-consulting-output-confidence-checking.html",
+      "discovery_url": "/insights/articles/ai-consulting-output-confidence-checking.html",
+      "source": {
+        "path": "insights/articles/ai-consulting-output-confidence-checking.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "Professional work"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "compounding-evidence-problem-agentic-pipelines",
+      "type": "article",
+      "standing": "published",
+      "title": "The compounding evidence problem: why agentic research pipelines fail quietly",
+      "summary": "Dynamic pipelines inherit, transform and propagate evidence errors across stages.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-06",
+      "canonical_url": "https://epistamate.com/insights/articles/compounding-evidence-problem-agentic-pipelines.html",
+      "discovery_url": "/insights/articles/compounding-evidence-problem-agentic-pipelines.html",
+      "source": {
+        "path": "insights/articles/compounding-evidence-problem-agentic-pipelines.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "AI assurance and governance"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "model-collapse-evidence-base",
+      "type": "article",
+      "standing": "published",
+      "title": "The internet is eating itself: model collapse and the evidence base",
+      "summary": "Synthetic content changes the evidence environment that future models and researchers depend on.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-06",
+      "canonical_url": "https://epistamate.com/insights/articles/model-collapse-evidence-base.html",
+      "discovery_url": "/insights/articles/model-collapse-evidence-base.html",
+      "source": {
+        "path": "insights/articles/model-collapse-evidence-base.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "AI assurance and governance"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "peer-review-loop-breaking",
+      "type": "article",
+      "standing": "published",
+      "title": "The peer review loop is breaking",
+      "summary": "When AI participates in both production and review, the provenance of the evidence base matters more.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-06",
+      "canonical_url": "https://epistamate.com/insights/articles/peer-review-loop-breaking.html",
+      "discovery_url": "/insights/articles/peer-review-loop-breaking.html",
+      "source": {
+        "path": "insights/articles/peer-review-loop-breaking.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "AI assurance and governance"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "ai-fabricated-citations-reference-integrity",
+      "type": "article",
+      "standing": "published",
+      "title": "A citation used to be evidence. It isn't anymore.",
+      "summary": "Fabricated and misbound references make source identity and claim support separate verification problems.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-05",
+      "canonical_url": "https://epistamate.com/insights/articles/ai-fabricated-citations-reference-integrity.html",
+      "discovery_url": "/insights/articles/ai-fabricated-citations-reference-integrity.html",
+      "source": {
+        "path": "insights/articles/ai-fabricated-citations-reference-integrity.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "Evidence and judgement"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "ai-amplification-vs-corroboration",
+      "type": "article",
+      "standing": "published",
+      "title": "Forty sources, one claim: corroboration vs amplification",
+      "summary": "Source count can disguise one underlying evidence path. Independence is an evidence-lineage problem.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-05",
+      "canonical_url": "https://epistamate.com/insights/articles/ai-amplification-vs-corroboration.html",
+      "discovery_url": "/insights/articles/ai-amplification-vs-corroboration.html",
+      "source": {
+        "path": "insights/articles/ai-amplification-vs-corroboration.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "Evidence and judgement"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "fragility-is-not-falsehood",
+      "type": "article",
+      "standing": "published",
+      "title": "Fragility is not falsehood. That's the harder problem.",
+      "summary": "A claim can be true and correctly cited while resting on an evidential base too fragile for the decision being made.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-05",
+      "canonical_url": "https://epistamate.com/insights/articles/fragility-is-not-falsehood.html",
+      "discovery_url": "/insights/articles/fragility-is-not-falsehood.html",
+      "source": {
+        "path": "insights/articles/fragility-is-not-falsehood.html",
+        "metadata_basis": "Article archive title, description and displayed publication date"
+      },
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "Research methods"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": []
+    },
+    {
+      "id": "regwatch",
+      "type": "technical_paper",
+      "standing": "published",
+      "title": "RegWatch: Domain-Configurable Bidirectional Reasoning as Epistemic Infrastructure for Regulatory Intelligence",
+      "summary": "A technical paper describing a regulatory intelligence configuration of the DCBR engine, operational research sessions, a baseline comparison and limitations.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "zenodo",
+      "date": "2026-03-29",
+      "canonical_url": "https://epistamate.com/insights/research/regwatch/",
+      "discovery_url": "/insights/research/regwatch/",
+      "source": {
+        "path": "insights/research/regwatch/index.html",
+        "metadata_basis": "Detail-page bibliographic metadata; editorial catalogue summary"
+      },
+      "industries": [],
+      "themes": [
+        "Regulatory intelligence",
+        "Research methods",
+        "Evidence and judgement"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "editions": [
+        {
+          "id": "regwatch-Version-1",
+          "label": "Version 1",
+          "date": "2026-03-29",
+          "doi": "10.5281/zenodo.19301680",
+          "external_url": "https://doi.org/10.5281/zenodo.19301680"
+        }
+      ],
+      "external_publication_url": "https://doi.org/10.5281/zenodo.19301680"
+    },
+    {
+      "id": "dcbr-engine",
+      "type": "technical_paper",
+      "standing": "published",
+      "title": "A Domain-Configurable Bidirectional Reasoning Engine for Evidence-Grounded Decision Making: Architecture and Design",
+      "summary": "An architecture and design paper describing a domain-configurable reasoning engine for evidence-grounded knowledge outputs, its demonstrated variants and limitations.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "zenodo",
+      "date": "2026-03-24",
+      "canonical_url": "https://epistamate.com/insights/research/dcbr-engine/",
+      "discovery_url": "/insights/research/dcbr-engine/",
+      "source": {
+        "path": "insights/research/dcbr-engine/index.html",
+        "metadata_basis": "Detail-page bibliographic metadata; editorial catalogue summary"
+      },
+      "industries": [],
+      "themes": [
+        "Research methods",
+        "Evidence and judgement",
+        "Cumulative intelligence"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "editions": [
+        {
+          "id": "dcbr-engine-Version-1",
+          "label": "Version 1",
+          "date": "2026-03-24",
+          "doi": "10.5281/zenodo.19204972",
+          "external_url": "https://doi.org/10.5281/zenodo.19204972"
+        }
+      ],
+      "external_publication_url": "https://doi.org/10.5281/zenodo.19204972"
+    }
+  ]
+}
