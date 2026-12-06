@@ -1,0 +1,51 @@
+{
+  "research_featured": [
+    "reimagining-job-roles-and-families",
+    "ai-automotive-engineering-manufacturing",
+    "ai-evolving-telecommunications-business",
+    "oil-and-gas-engineering-innovation-and-ai"
+  ],
+  "research_feature_limit": 4,
+  "insights_featured": "reimagining-job-roles-and-families",
+  "insights_recent_limit": 3,
+  "theme_choices": [
+    "Enterprise strategy",
+    "Organisational design",
+    "Engineering economics",
+    "Human oversight",
+    "Evidence and judgement",
+    "Cumulative intelligence"
+  ],
+  "industry_hubs": {
+    "Automotive": "/insights/articles/industry-insights/automotive/",
+    "Telecommunications": "/insights/articles/industry-insights/telecommunications/"
+  },
+  "series_order": {
+    "automotive-article-series": [
+      "ai-automotive-rd-engineering",
+      "ai-automotive-manufacturing"
+    ],
+    "telecommunications-article-series": [
+      "ai-telecommunications-business",
+      "ai-telecom-networks"
+    ]
+  },
+  "series_art": {
+    "ai-automotive-rd-engineering": [
+      "/assets/articles/automotive-industry-feature.webp",
+      "Finished graphite sedan in a dark architectural setting"
+    ],
+    "ai-automotive-manufacturing": [
+      "/assets/articles/automotive-manufacturing-assembly.webp",
+      "Partly assembled silver-grey car body surrounded by robotic arms in a dark factory"
+    ],
+    "ai-telecommunications-business": [
+      "/assets/articles/telecom-business-feature.svg",
+      "Editorial illustration of fibre interconnection and data centre infrastructure"
+    ],
+    "ai-telecom-networks": [
+      "/assets/articles/telecom-networks-feature.svg",
+      "Editorial illustration of a mobile radio antenna and network infrastructure"
+    ]
+  }
+}

@@ -200,5 +200,11 @@
       "destination": "/insights/articles/industry-insights/telecommunications/",
       "permanent": true
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "**": false,
+      "main": true
+    }
+  }
 }
