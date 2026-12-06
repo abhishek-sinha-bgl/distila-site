@@ -9,7 +9,7 @@ external_only="--external-only" in sys.argv
 expected="156d471cca0d20a3ae106aff2e2b73d83f2eb4a186405e97aadb782f492445bc"
 base="/insights/research/"
 paths=["/","/about.html","/insights/","/insights/articles/",base]+[base+s+"/" for s in ("oil-and-gas-engineering-innovation-and-ai","ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")]
-paths.append("/insights/articles/industry-insights/telecommunications/")
+paths.extend(["/insights/articles/archive.html","/insights/articles/industry-insights/","/insights/articles/industry-insights/automotive/","/insights/articles/industry-insights/telecommunications/","/insights/articles/industry-insights/automotive/ai-automotive-manufacturing.html","/insights/articles/industry-insights/telecommunications/ai-telecom-networks.html","/insights/articles/ai-amplification-vs-corroboration.html","/insights/articles/when-ai-changes-world-around-enterprise.html"])
 results=[];failures=[]
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
@@ -54,10 +54,15 @@ def hosted_page(status,final,headers,body,path):
     actual_footer=re.search(footer_pattern,body)
     expected_footer=re.search(footer_pattern,local.read_bytes())
     if not actual_footer or not expected_footer or actual_footer.group(1)!=expected_footer.group(1): return False
+    if path.startswith("/insights/articles/"):
+        pattern=rb'<(?:div|nav)\b[^>]*class="nav-links"[^>]*>([\s\S]*?)</(?:div|nav)>'
+        actual_nav=re.search(pattern,body)
+        local_nav=re.search(pattern,local.read_bytes())
+        if not actual_nav or not local_nav or actual_nav.group(1)!=local_nav.group(1):return False
     if path.startswith("/insights/"):
         if doc.meta.get("og:url")!=expected_doc.meta.get("og:url"):return False
     if path.startswith(base) and path!=base:
-        for k in ("citation_title","citation_author","citation_publication_date","citation_doi"):
+        for k in ("citation_title","citation_author","citation_publication_date","citation_doi","citation_pdf_url"):
             if doc.meta.get(k)!=expected_doc.meta.get(k):return False
         if b"publication-abstract" not in body:return False
         pattern=rb'<script type="application/ld\+json">(.*?)</script>'

@@ -59,6 +59,8 @@ for slug,doi in SLUGS.items():
     check(("noindex" in meta.get("robots",""))!=verified,"Robots status inconsistent: "+route)
     image=page.local(meta.get("og:image",""))
     check(image is not None and image.is_file(),"Missing social image: "+route,blockers)
+    if not doi:
+        check(meta.get("citation_pdf_url")==canonical+"report.pdf","Missing or incorrect local PDF citation URL: "+route)
     if doi:
         check(meta.get("citation_doi")==doi and any(a.get("href")=="https://doi.org/"+doi for a in page.elements("a")),"DOI mismatch: "+route)
     else:
@@ -204,6 +206,23 @@ for p in sorted(footer_pages):
             check(u.fragment!="contact","Obsolete homepage contact anchor: "+str(p.relative_to(ROOT)))
         if u.path.startswith("/blog/") or u.path=="blog/index.html":
             check(False,"Obsolete internal navigation: "+str(p.relative_to(ROOT))+" "+v)
+# Article archive completeness and primary navigation.
+article_root=ROOT/"insights/articles"
+archive=Page(article_root/"archive.html")
+article_files={p for p in article_root.rglob("*.html") if p.name not in ("index.html","archive.html")}
+archive_cards=[a.get("href") for a in archive.elements("a") if "article-card" in a.get("class","").split()]
+expected_cards={"/"+p.relative_to(ROOT).as_posix() for p in article_files}
+check(set(archive_cards)==expected_cards and len(archive_cards)==len(expected_cards),"Article archive coverage or duplicate entries")
+check(f"All {len(expected_cards)} articles" in (article_root/"archive.html").read_text(),"Archive count mismatch")
+nav_expected=["/possibilities.html","/workshop.html","/#applications","/engine.html","/insights/research/","/insights/","/about.html"]
+for p in article_root.rglob("*.html"):
+    raw=p.read_text()
+    match=re.search(r'<(?:div|nav)\b[^>]*class="nav-links"[^>]*>([\s\S]*?)</(?:div|nav)>',raw)
+    actual=re.findall(r'href="([^"]+)"',match.group(1)) if match else []
+    check(actual==nav_expected,"Article primary navigation mismatch: "+str(p.relative_to(ROOT)))
+recent=re.search(r'<section[^>]*id="industry-research">([\s\S]*?)</section>',(ROOT/"insights/index.html").read_text())
+for slug in json.loads((ROOT/"docs/industry-report-release-manifest.json").read_text()):
+    check(bool(recent and BASE+slug+"/" in recent.group(1)),"Missing recent industry report: "+slug)
 # Historical and cross-published pages are deliberately outside the sitemap.
 check("https://epistamate.com/insights/articles/when-ai-changes-world-around-enterprise.html" not in urls,"Cross-canonical essay should not be in sitemap")
 

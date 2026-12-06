@@ -10,6 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"qa"; OUT.mkdir(exist_ok=True); (OUT/"screenshots").mkdir(exist_ok=True)
 BASE="/insights/research/"
 PAGES={"home":"/","about":"/about.html","insights":"/insights/","articles":"/insights/articles/","research":BASE,**{s:BASE+s+"/" for s in ("oil-and-gas-engineering-innovation-and-ai","ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")}}
+PAGES.update({"archive":"/insights/articles/archive.html","industry":"/insights/articles/industry-insights/","automotive":"/insights/articles/industry-insights/automotive/","telecom":"/insights/articles/industry-insights/telecommunications/","automotive-article":"/insights/articles/industry-insights/automotive/ai-automotive-manufacturing.html","telecom-article":"/insights/articles/industry-insights/telecommunications/ai-telecom-networks.html","older-article":"/insights/articles/ai-amplification-vs-corroboration.html","cross-published":"/insights/articles/when-ai-changes-world-around-enterprise.html"})
 SIZES={"desktop":(1440,1000),"tablet":(768,1024),"mobile":(390,844)}
 redirects={r["source"]:r["destination"] for r in json.loads((ROOT/"vercel.json").read_text())["redirects"]}
 class Handler(SimpleHTTPRequestHandler):
@@ -67,7 +68,11 @@ with sync_playwright() as p:
                     if result["forthcoming_motifs"]!=0: failures.append({"industry_motifs":device})
                     result["commissioned_contact"]=page.locator('#commissioned-research a[href^="mailto:hello@epistamate.com"]').count()
                     if result["forthcoming_cards"]!=0 or result["commissioned_contact"]!=1: failures.append({"research_offering":device,"cards":result["forthcoming_cards"],"contacts":result["commissioned_contact"]})
-                if path.startswith("/insights/") or name=="about":
+                if name in ("archive","industry","automotive","telecom","automotive-article","telecom-article","older-article","cross-published"):
+                    actual=page.locator(".nav-links a").evaluate_all("(els)=>els.map(a=>a.getAttribute('href'))")
+                    if actual!=["/possibilities.html","/workshop.html","/#applications","/engine.html","/insights/research/","/insights/","/about.html"]: failures.append({"primary_nav":name,"device":device,"actual":actual})
+                    if name=="archive" and page.locator(".article-card").count()!=len([p for p in (ROOT/"insights/articles").rglob("*.html") if p.name not in ("index.html","archive.html")]): failures.append({"archive_coverage":device})
+                if page.locator(".publication-skip").count() or name=="about":
                     page.keyboard.press("Tab")
                     result["first_tab"]=page.evaluate("document.activeElement.textContent.trim()")
                     if result["first_tab"]!="Skip to main content": failures.append({"page":name,"device":device,"keyboard":result["first_tab"]})
@@ -79,6 +84,7 @@ with sync_playwright() as p:
                         except Exception: pass
                         result["skip_target"]=urlsplit(page.url).fragment
                         if result["skip_target"]!="main-content": failures.append({"page":name,"device":device,"skip_target":result["skip_target"]})
+                if path.startswith("/insights/") or name=="about":
                     toggle=page.locator(".nav-toggle")
                     if toggle.count() and toggle.is_visible():
                         toggle.focus();page.keyboard.press("Enter")
