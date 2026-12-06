@@ -79,6 +79,36 @@
       "from": "reimagining-job-roles-and-families",
       "to": "when-ai-changes-world-around-enterprise",
       "type": "related_reading"
+    },
+    {
+      "from": "regwatch",
+      "to": "dcbr-engine",
+      "type": "derived_configuration",
+      "reason": "RegWatch explicitly instantiates the DCBR architecture for regulatory compliance intelligence."
+    },
+    {
+      "from": "when-evidence-does-not-converge",
+      "to": "claim-correct-not-current",
+      "type": "related_reading",
+      "reason": "The article explicitly distinguishes temporal validity from disagreement between comparable claims and refers to the earlier article."
+    },
+    {
+      "from": "human-ai-collaboration-evidence",
+      "to": "human-reviewer-not-one-variable",
+      "type": "related_reading",
+      "reason": "The later article explicitly develops the earlier distinction between reviewer availability, competence and state in the context of human-AI collaboration."
+    },
+    {
+      "from": "governed-research-state",
+      "to": "when-evidence-does-not-converge",
+      "type": "related_reading",
+      "reason": "The article examines how credible disagreement can disappear in synthesis; the paper describes preserving evidence, unresolved work and researcher judgement in analytical state. This is complementary reading, not evidence that the architecture resolves disagreement."
+    },
+    {
+      "from": "oil-and-gas-engineering-innovation-and-ai",
+      "to": "enterprise-ai-strategy-evidence-decisions",
+      "type": "related_reading",
+      "reason": "The report distinguishes improving existing activities from making alternative activities viable and qualifies AI-specific financial attribution; the article distinguishes task gains, enterprise value and competitive advantage and asks which constraints and costs govern an investment."
     }
   ],
   "publications": [
@@ -560,7 +590,7 @@
       "discovery_url": "/insights/research/governed-research-state/",
       "source": {
         "path": "insights/research/governed-research-state/index.html",
-        "metadata_basis": "Detail-page bibliographic metadata; editorial catalogue summary"
+        "metadata_basis": "Detail-page bibliographic metadata; editorial catalogue summary; publication standing from visible detail-page attribution"
       },
       "industries": [],
       "themes": [
@@ -587,7 +617,8 @@
           "external_url": "https://doi.org/10.5281/zenodo.23100100"
         }
       ],
-      "external_publication_url": "https://doi.org/10.5281/zenodo.23188285"
+      "external_publication_url": "https://doi.org/10.5281/zenodo.23188285",
+      "publication_status": "Unreviewed technical paper"
     },
     {
       "id": "agentic-ai-limits-of-what-we-know-today",
@@ -1120,7 +1151,7 @@
       "discovery_url": "/insights/research/regwatch/",
       "source": {
         "path": "insights/research/regwatch/index.html",
-        "metadata_basis": "Detail-page bibliographic metadata; editorial catalogue summary"
+        "metadata_basis": "Detail-page bibliographic metadata; editorial catalogue summary; publication standing from visible detail-page attribution"
       },
       "industries": [],
       "themes": [
@@ -1141,7 +1172,8 @@
           "external_url": "https://doi.org/10.5281/zenodo.19301680"
         }
       ],
-      "external_publication_url": "https://doi.org/10.5281/zenodo.19301680"
+      "external_publication_url": "https://doi.org/10.5281/zenodo.19301680",
+      "publication_status": "Preprint"
     },
     {
       "id": "dcbr-engine",
@@ -1158,7 +1190,7 @@
       "discovery_url": "/insights/research/dcbr-engine/",
       "source": {
         "path": "insights/research/dcbr-engine/index.html",
-        "metadata_basis": "Detail-page bibliographic metadata; editorial catalogue summary"
+        "metadata_basis": "Detail-page bibliographic metadata; editorial catalogue summary; publication standing from visible detail-page attribution"
       },
       "industries": [],
       "themes": [
@@ -1178,7 +1210,12 @@
           "external_url": "https://doi.org/10.5281/zenodo.19204972"
         }
       ],
-      "external_publication_url": "https://doi.org/10.5281/zenodo.19204972"
+      "external_publication_url": "https://doi.org/10.5281/zenodo.19204972",
+      "publication_status": "Preprint"
     }
-  ]
+  ],
+  "catalogue": {
+    "canonical_url": "https://epistamate.com/insights/publications/",
+    "indexable": true
+  }
 }

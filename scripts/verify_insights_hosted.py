@@ -51,6 +51,8 @@ def hosted_page(status,final,headers,body,path):
     if path.endswith("/"): local=local/"index.html"
     expected_doc=Page(local.read_bytes())
     if doc.canonical!=expected_doc.canonical or doc.meta.get("robots")!=expected_doc.meta.get("robots"):return False
+    if path=="/insights/publications/" and "noindex" not in expected_doc.meta.get("robots","").lower():
+        if any(k.lower()=="x-robots-tag" and "noindex" in v.lower() for k,v in headers.items()):return False
     footer_pattern=rb'<div class="footer-links">([\s\S]*?)</div>'
     actual_footer=re.search(footer_pattern,body)
     expected_footer=re.search(footer_pattern,local.read_bytes())
