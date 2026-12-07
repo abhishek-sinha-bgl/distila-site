@@ -37,6 +37,10 @@
     {
       "id": "job-roles-families",
       "label": "Job roles and families"
+    },
+    {
+      "id": "agentic-soc",
+      "label": "Agentic SOC"
     }
   ],
   "series": [
@@ -112,6 +116,36 @@
     }
   ],
   "publications": [
+    {
+      "id": "agentic-soc",
+      "type": "article",
+      "standing": "published",
+      "title": "Agentic SOC: Is Machine-Speed Response Enough to Keep Pace with AI-Enabled Threats?",
+      "summary": "Why faster investigation and response are only part of keeping pace, and how enterprises can develop and exercise more dependable protection.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-12-07",
+      "canonical_url": "https://epistamate.com/insights/articles/agentic-soc.html",
+      "discovery_url": "/insights/articles/agentic-soc.html",
+      "source": {
+        "path": "insights/articles/agentic-soc.html",
+        "metadata_basis": "Author-approved final article title, discovery description and displayed publication date; matching Article JSON-LD."
+      },
+      "industries": [],
+      "themes": [
+        "Cybersecurity",
+        "Enterprise strategy",
+        "AI assurance and governance",
+        "Human oversight"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "agentic-soc"
+      ],
+      "series": []
+    },
     {
       "id": "oil-and-gas-engineering-innovation-and-ai",
       "type": "institutional_report",
