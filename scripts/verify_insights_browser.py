@@ -60,6 +60,15 @@ with sync_playwright() as p:
                 expected_footer=[["/possibilities.html","Possibilities"],["/workshop.html","Workshop"],["/strategy.html","Strategy"],["/epistamate_demo.html","Research Workspace"],["/advisory.html","Advisory"],["/assurance.html","Assurance"],["/engine.html","How it works"],["/insights/research/","Research"],["/insights/","Insights"],["/about.html","About"],["mailto:hello@epistamate.com","Get in touch"]]
                 if actual_footer!=expected_footer: failures.append({"footer_links":name,"device":device,"actual":actual_footer})
                 if name=="home" and page.locator('.home-entry-actions a[href="/insights/research/"]').count()!=1: failures.append({"home_research_action":device})
+                if name=="insights":
+                    first=page.locator(".hub-record").first
+                    expected=sorted(sorted(REGISTRY,key=lambda p:p["title"]),key=lambda p:p["date"],reverse=True)[:EDITORIAL["insights_recent_limit"]]
+                    result["first_recent_top"]=first.bounding_box()["y"]
+                    result["first_recent_bottom"]=first.locator("h3").bounding_box()["y"]+first.locator("h3").bounding_box()["height"]
+                    actual=page.locator(".hub-record h3 a").evaluate_all("(els)=>els.map(a=>a.getAttribute('href'))")
+                    if actual!=[p["discovery_url"] for p in expected]: failures.append({"overview_order":device,"actual":actual})
+                    if result["first_recent_bottom"]>h: failures.append({"overview_first_title_below_viewport":device,"bottom":result["first_recent_bottom"]})
+                    if not page.locator("#hub-q").is_visible() or page.locator(".hub-destination").count()!=2: failures.append({"overview_entry":device})
                 if name=="research":
                     result["featured_top"]=page.locator(".research-report-grid").bounding_box()["y"]
                     result["report_grid_columns"]=page.locator(".research-report-grid").evaluate("(el)=>getComputedStyle(el).gridTemplateColumns.split(' ').length")
@@ -119,6 +128,10 @@ with sync_playwright() as p:
     page.goto(origin+"/insights/publications/?industry=Telecommunications")
     if page.locator("#industry").input_value()!="Telecommunications" or page.locator(".catalogue-record:visible").count()!=telecom_publications: failures.append({"catalogue_deep_link":"failed"})
     # Representative discovery paths, not just direct page requests.
+    page.goto(origin+"/insights/")
+    page.locator("#hub-q").fill("Agentic SOC")
+    page.locator(".hub-search button").click()
+    if urlsplit(page.url).path!="/insights/publications/" or page.locator("#q").input_value()!="Agentic SOC" or page.locator("#publication-agentic-soc:visible").count()!=1: failures.append({"overview_search":"failed"})
     page.goto(origin+"/insights/")
     page.locator('main a[href="/insights/publications/"]').first.click()
     if urlsplit(page.url).path!="/insights/publications/": failures.append({"insights_catalogue":"failed"})

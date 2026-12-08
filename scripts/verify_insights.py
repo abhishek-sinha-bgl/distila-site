@@ -106,7 +106,11 @@ for p in review_pages:
         check(unquote(u.fragment) in Page(target).ids,f"{p.relative_to(ROOT)}: missing fragment {v}")
 for r in ("/insights/","/insights/articles/",BASE):
     pg=Page(file_for(r))
-    check(any(a.get("aria-label")=="Insights sections" for a in pg.elements("nav")),"Secondary navigation missing: "+r)
+    if r=="/insights/":
+        links={a.get("href") for a in pg.elements("a") if "hub-destination" in a.get("class","").split()}
+        check(any(a.get("aria-label")=="Insights sections" for a in pg.elements("nav")) and links=={"/insights/research/","/insights/articles/"},"Overview collection navigation missing")
+    else:
+        check(any(a.get("aria-label")=="Insights sections" for a in pg.elements("nav")),"Secondary navigation missing: "+r)
 # Public edition identity and author-supplied verbatim abstract (standard v1.2).
 fixture=json.loads((ROOT/"docs/governed-research-state-v2-publication-source.json").read_text())
 grs=file_for(BASE+"governed-research-state/").read_text()
@@ -225,7 +229,7 @@ for p in article_root.rglob("*.html"):
     match=re.search(r'<(?:div|nav)\b[^>]*class="nav-links"[^>]*>([\s\S]*?)</(?:div|nav)>',raw)
     actual=re.findall(r'href="([^"]+)"',match.group(1)) if match else []
     check(actual==nav_expected,"Article primary navigation mismatch: "+str(p.relative_to(ROOT)))
-recent=re.search(r'<section[^>]*id="industry-research">([\s\S]*?)</section>',(ROOT/"insights/index.html").read_text())
+recent=re.search(r'<section[^>]*id="industry-research"[^>]*>([\s\S]*?)</section>',(ROOT/"insights/index.html").read_text())
 recent_expected=sorted(sorted(registry,key=lambda p:p["title"]),key=lambda p:p["date"],reverse=True)[:editorial["insights_recent_limit"]]
 check(bool(recent and all(p["discovery_url"] in recent.group(1) for p in recent_expected)),"Missing recent publication selection")
 check(bool(recent and len(re.findall(r'class="hub-record"',recent.group(1)))==len(recent_expected)),"Recent selection exceeds bound")
