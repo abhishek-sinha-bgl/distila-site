@@ -6,8 +6,7 @@
     "oil-and-gas-engineering-innovation-and-ai"
   ],
   "research_feature_limit": 4,
-  "insights_featured": "reimagining-job-roles-and-families",
-  "insights_recent_limit": 3,
+  "insights_recent_limit": 4,
   "theme_choices": [
     "Enterprise strategy",
     "Organisational design",
@@ -47,5 +46,13 @@
       "/assets/articles/telecom-networks-feature.svg",
       "Editorial illustration of a mobile radio antenna and network infrastructure"
     ]
-  }
+  },
+  "insights_theme_choices": [
+    "Enterprise strategy",
+    "Cybersecurity",
+    "Organisational design",
+    "Engineering economics",
+    "Evidence and judgement",
+    "Cumulative intelligence"
+  ]
 }
