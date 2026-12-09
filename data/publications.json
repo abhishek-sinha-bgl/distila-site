@@ -41,6 +41,10 @@
     {
       "id": "agentic-soc",
       "label": "Agentic SOC"
+    },
+    {
+      "id": "power-sector-electricity-economics",
+      "label": "Power sector electricity economics"
     }
   ],
   "series": [
@@ -1246,6 +1250,55 @@
       ],
       "external_publication_url": "https://doi.org/10.5281/zenodo.19204972",
       "publication_status": "Preprint"
+    },
+    {
+      "id": "power-sector-ai-changing-economics-electricity",
+      "type": "institutional_report",
+      "standing": "published",
+      "title": "Power Sector: AI and the Changing Economics of Electricity",
+      "summary": "How AI changes the economics of electricity generation, delivery and consumption through engineering inquiry, customer requirements, dependable industrial capabilities and commercial and institutional arrangements.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-12-09",
+      "canonical_url": "https://epistamate.com/insights/research/power-sector-ai-changing-economics-electricity/",
+      "discovery_url": "/insights/research/power-sector-ai-changing-economics-electricity/",
+      "source": {
+        "path": "insights/research/power-sector-ai-changing-economics-electricity/index.html",
+        "metadata_basis": "Detail-page structured publication metadata"
+      },
+      "industries": [
+        "Power Sector"
+      ],
+      "themes": [
+        "Engineering economics",
+        "Industrial capabilities",
+        "Enterprise strategy"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "power-sector-electricity-economics"
+      ],
+      "series": [],
+      "editions": [
+        {
+          "id": "power-sector-ai-changing-economics-electricity-1.0",
+          "label": "1.0",
+          "date": "2026-12-09",
+          "artifacts": [
+            {
+              "id": "power-sector-ai-changing-economics-electricity-approved-web-pdf-20261209",
+              "standing": "current",
+              "manifest_revision": "a85c593ad25430962ddff6c2ba880e1c7d9fcdc2",
+              "manifest": "docs/industry-report-release-manifest.json",
+              "key": "power-sector-ai-changing-economics-electricity",
+              "path": "insights/research/power-sector-ai-changing-economics-electricity/report.pdf"
+            }
+          ]
+        }
+      ],
+      "subtitle": "Evolving technologies, customer requirements and industrial capabilities across generation, delivery and consumption"
     }
   ],
   "catalogue": {
