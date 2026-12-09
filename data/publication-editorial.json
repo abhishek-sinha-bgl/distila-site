@@ -1,11 +1,6 @@
 {
-  "research_featured": [
-    "reimagining-job-roles-and-families",
-    "ai-automotive-engineering-manufacturing",
-    "ai-evolving-telecommunications-business",
-    "oil-and-gas-engineering-innovation-and-ai"
-  ],
-  "research_feature_limit": 4,
+  "research_latest_limit": 4,
+  "research_industry_inline_limit": 4,
   "insights_recent_limit": 4,
   "theme_choices": [
     "Enterprise strategy",
