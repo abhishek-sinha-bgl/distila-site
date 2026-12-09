@@ -46,12 +46,14 @@ catalog_links={a.get("href") for a in catalog.elements("a")}
 registry=json.loads((ROOT/"data/publications.json").read_text())["publications"]
 editorial=json.loads((ROOT/"data/publication-editorial.json").read_text())
 registry_by_id={p["id"]:p for p in registry}
+research_reports=sorted(sorted((p for p in registry if p["type"]=="institutional_report" and p["standing"]=="published"),key=lambda p:(p["title"],p["id"])),key=lambda p:p["date"],reverse=True)
+latest_reports=research_reports[:editorial["research_latest_limit"]]
 for slug,doi in SLUGS.items():
     route=BASE+slug+"/"; p=file_for(route)
     check(p.is_file(),"Missing detail "+route)
     if not p.is_file(): continue
     page=Page(p); meta=page.meta; canonical=SITE+route
-    check(route in catalog_links or (slug in registry_by_id and registry_by_id[slug]["type"]=="institutional_report" and slug not in editorial["research_featured"]),"No research discovery route: "+route)
+    check(route in catalog_links or (slug in registry_by_id and registry_by_id[slug]["type"]=="institutional_report" and slug not in {p["id"] for p in latest_reports}),"No research discovery route: "+route)
     check(page.canonical==[canonical] and meta.get("og:url")==canonical,"Canonical/OG URL mismatch: "+route)
     for key in ("citation_title","citation_author","citation_publication_date","og:title","og:description","og:image","twitter:card"): check(bool(meta.get(key)),f"Missing {key}: {route}")
     check(len(page.elements("h1"))==1,"Expected one H1: "+route)
@@ -158,7 +160,29 @@ check(catalog.meta.get("og:image")=="https://epistamate.com/insights/research/so
 check((ROOT/"insights/research/social.jpg").is_file() and (ROOT/"insights/research/portfolio-motif.svg").is_file(),"Portfolio artwork missing")
 from PIL import Image
 with Image.open(ROOT/"insights/research/social.jpg") as im: check(im.size==(1200,630),"Research sharing image dimensions")
-check("research-report-grid" in catalog_text and catalog_text.count('class="publication-feature')==len(editorial["research_featured"]),"Published report grid mismatch")
+check("research-report-grid" in catalog_text and catalog_text.count('class="publication-feature')==len(latest_reports),"Published report grid mismatch")
+from urllib.parse import parse_qs, quote
+research_paths=[p["discovery_url"] for p in latest_reports]
+actual_latest=[a.get("href") for a in catalog.elements("a") if a.get("class")=="publication-cover-link"]
+check(actual_latest==research_paths,"Latest research order or coverage mismatch")
+expected_industries={i:sum(i in p["industries"] for p in research_reports) for i in sorted({i for p in research_reports for i in p["industries"]})}
+industry_links=[a for a in catalog.elements("a") if a.get("class")=="research-discovery-link"]
+industry_queries=[parse_qs(urlsplit(a.get("href","")).query) for a in industry_links]
+check(all(q.get("type")==["institutional_report"] for q in industry_queries),"Industry links must lead to institutional reports")
+check({q["industry"][0] for q in industry_queries if "industry" in q}==set(expected_industries),"Institutional sector coverage")
+check(sum(q.get("scope")==["enterprise"] for q in industry_queries)==int(any(not p["industries"] for p in research_reports)),"Enterprise research route coverage")
+check("Latest research reports" in catalog_text and "Explore our research" in catalog_text,"Two research paths absent")
+collection=Page(file_for("/insights/publications/"))
+for report in research_reports:
+    cover=next((a for a in report["editions"][0]["artifacts"] if a["standing"]=="current"),None)
+    if not cover: continue
+    cover_path=(ROOT/cover["path"]).parent/"cover.jpg"
+    from PIL import Image
+    with Image.open(cover_path) as im: width,height=im.size
+    cover_url="/"+cover_path.relative_to(ROOT).as_posix()
+    for page,label in [(collection,"catalogue")]+([(catalog,"landing")] if report in latest_reports else []):
+        imgs=[i for i in page.elements("img") if i.get("src")==cover_url]
+        check(len(imgs)==1 and imgs[0].get("width")==str(width) and imgs[0].get("height")==str(height),"Approved cover dimensions "+label+": "+report["id"])
 check("research-perspective" in catalog.ids and "appropriate attribution" in catalog_text,"Research perspective or reuse orientation missing")
 check("Free to read" not in catalog_text and "Available without charge" not in job.read_text(),"Transactional access labels remain")
 check(catalog_text.count('class="research-industry-motif"')==0,"Forthcoming editorial motifs mismatch")

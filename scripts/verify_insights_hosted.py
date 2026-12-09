@@ -71,7 +71,7 @@ def hosted_page(status,final,headers,body,path):
         pattern=rb'<script type="application/ld\+json">(.*?)</script>'
         if [json.loads(x) for x in re.findall(pattern,body,re.S)]!=[json.loads(x) for x in re.findall(pattern,local.read_bytes(),re.S)]:return False
     if path==base:
-        if b"Epistamate Research</h1>" not in body or body.count(b"research-editorial-card")!=3 or body.count(b'class="publication-feature')!=len(json.loads((ROOT/"data/publication-editorial.json").read_text())["research_featured"]):return False
+        if b"Epistamate Research</h1>" not in body or body.count(b"research-editorial-card")!=3 or body.count(b'class="publication-feature')!=min(json.loads((ROOT/"data/publication-editorial.json").read_text())["research_latest_limit"],sum(p["type"]=="institutional_report" and p["standing"]=="published" for p in json.loads((ROOT/"data/publications.json").read_text())["publications"])):return False
         if doc.meta.get("og:image")!="https://epistamate.com/insights/research/social.jpg":return False
     if path in ("/insights/","/insights/research/","/insights/articles/","/insights/articles/archive.html","/insights/articles/industry-insights/","/insights/articles/industry-insights/automotive/","/insights/articles/industry-insights/telecommunications/","/insights/publications/"):
         # Require the exact generated representation, not only the canonical tag.

@@ -3,8 +3,8 @@ from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
-from urllib.parse import urlsplit
-import hashlib,json,sys,os
+from urllib.parse import urlsplit,quote
+import hashlib,json,sys,os,subprocess
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"qa"; OUT.mkdir(exist_ok=True); (OUT/"screenshots").mkdir(exist_ok=True)
@@ -14,6 +14,15 @@ PAGES.update({"archive":"/insights/articles/archive.html","industry":"/insights/
 PAGES["catalogue"]="/insights/publications/"
 REGISTRY=json.loads((ROOT/"data/publications.json").read_text())["publications"]
 EDITORIAL=json.loads((ROOT/"data/publication-editorial.json").read_text())
+REPORTS=sorted(sorted([p for p in REGISTRY if p["type"]=="institutional_report" and p["standing"]=="published"],key=lambda p:(p["title"],p["id"])),key=lambda p:p["date"],reverse=True)
+LATEST=REPORTS[:EDITORIAL["research_latest_limit"]]
+INDUSTRIES=sorted({i for p in REPORTS for i in p["industries"]})
+COLLECTIONS={("collection-"+i.lower().replace(" ","-")):("/insights/publications/?type=institutional_report&industry="+quote(i),i,[p for p in REPORTS if i in p["industries"]]) for i in INDUSTRIES}
+if any(not p["industries"] for p in REPORTS): COLLECTIONS["collection-enterprise"]=("/insights/publications/?type=institutional_report&scope=enterprise","Enterprise research",[p for p in REPORTS if not p["industries"]])
+PAGES.update({name:entry[0] for name,entry in COLLECTIONS.items()})
+def catalogue_ready(page):
+    page.locator('#catalogue-controls[data-ready="true"]').wait_for(state="visible",timeout=10000)
+
 SIZES={"desktop":(1440,1000),"tablet":(768,1024),"mobile":(390,844)}
 redirects={r["source"]:r["destination"] for r in json.loads((ROOT/"vercel.json").read_text())["redirects"]}
 class Handler(SimpleHTTPRequestHandler):
@@ -25,6 +34,9 @@ class Handler(SimpleHTTPRequestHandler):
 server=ThreadingHTTPServer(("127.0.0.1",0),partial(Handler,directory=str(ROOT)))
 Thread(target=server.serve_forever,daemon=True).start()
 origin=os.environ.get("INSIGHTS_ORIGIN",f"http://127.0.0.1:{server.server_port}").rstrip("/")
+if not os.environ.get("INSIGHTS_ORIGIN"):
+    subprocess.run(["node","scripts/generate_discovery_destinations.mjs","--qa-growth"],cwd=ROOT,check=True)
+
 results=[]; failures=[]; observations=[]
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True)
