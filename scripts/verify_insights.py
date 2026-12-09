@@ -6,7 +6,7 @@ import hashlib, json, sys, re, xml.etree.ElementTree as ET
 from html import unescape
 ROOT=Path(__file__).resolve().parents[1]
 BASE="/insights/research/"
-SLUGS={"oil-and-gas-engineering-innovation-and-ai":None,"ai-automotive-engineering-manufacturing":None,"ai-evolving-telecommunications-business":None,"reimagining-job-roles-and-families":None,"dcbr-engine":"10.5281/zenodo.19204972","regwatch":"10.5281/zenodo.19301680","governed-research-state":"10.5281/zenodo.23188285"}
+SLUGS={"power-sector-ai-changing-economics-electricity":None,"oil-and-gas-engineering-innovation-and-ai":None,"ai-automotive-engineering-manufacturing":None,"ai-evolving-telecommunications-business":None,"reimagining-job-roles-and-families":None,"dcbr-engine":"10.5281/zenodo.19204972","regwatch":"10.5281/zenodo.19301680","governed-research-state":"10.5281/zenodo.23188285"}
 SITE="https://epistamate.com"
 EXPECTED="156d471cca0d20a3ae106aff2e2b73d83f2eb4a186405e97aadb782f492445bc"
 errors=[]; blockers=[]
@@ -77,6 +77,14 @@ for slug,doi in SLUGS.items():
             artwork=p.parent/filename
             check(artwork.is_file() and hashlib.sha256(artwork.read_bytes()).hexdigest()==digest,"Approved web artwork missing or changed: "+filename,blockers)
         check(any(a.get("src")==route+"cover.jpg" for a in page.elements("img")),"Exact raster cover not used")
+        if slug=="power-sector-ai-changing-economics-electricity":
+            from PIL import Image
+            for name, size in (("cover.jpg",(679,960)),("social.jpg",(1200,630))):
+                with Image.open(p.parent/name) as im: check(im.size==size,"Power Sector artwork dimensions: "+name)
+            check(any(a.get("src")==route+"cover.jpg" and a.get("width")=="679" and a.get("height")=="960" for a in page.elements("img")),"Power Sector cover dimensions")
+            check(meta.get("citation_publication_date")=="2026/12/09","Power Sector citation date")
+            check(any(a.get("href")=="https://orcid.org/0009-0006-1638-9614" for a in page.elements("a")),"Power Sector ORCID missing")
+            check(any(a.get("href")=="https://creativecommons.org/licenses/by/4.0/" and a.get("rel")=="license" for a in page.elements("a")),"Power Sector scoped licence missing")
         if slug=="oil-and-gas-engineering-innovation-and-ai":
             from PIL import Image
             with Image.open(p.parent/"cover.jpg") as cover:
@@ -173,6 +181,7 @@ for slug,record in manifest.items():
     pdf=p.parent/"report.pdf"
     check(pdf.is_file() and hashlib.sha256(pdf.read_bytes()).hexdigest()==record["pdf_sha256"],"Release PDF identity mismatch: "+slug)
     if pdf.is_file():
+        check(pdf.stat().st_size==record["pdf_bytes"],"Release PDF byte length mismatch: "+slug)
         with fitz.open(pdf) as doc:
             check(doc.metadata.get("title")==record["title"] and len(doc)==record["pages"],"Release PDF metadata mismatch: "+slug)
             release_date=record.get("date","2026-12-04")
@@ -180,6 +189,9 @@ for slug,record in manifest.items():
             formatted=date.fromisoformat(release_date).strftime("%-d %B %Y")
             check(formatted in " ".join(doc[0].get_text().split()),"Release date mismatch: "+slug)
             check(not re.search(r'(?i)\b(?:author-review copy|prepared for author review|private candidate)\b',doc[0].get_text()),"Private wording on cover: "+slug)
+            if slug=="power-sector-ai-changing-economics-electricity":
+                check(doc.metadata.get("author")=="Abhishek Sinha","Power Sector PDF author")
+                check("CC BY 4.0" in doc[-1].get_text(),"Power Sector PDF reuse notice missing")
             if slug=="oil-and-gas-engineering-innovation-and-ai":
                 check("CC BY 4.0" in doc[-1].get_text() and "No licence is granted" not in doc[-1].get_text(),"Public reuse notice missing or provisional")
                 check("cannot be assessed solely through its deployment" in " ".join(doc[1].get_text().split()),"Approved AI perspective missing from PDF summary")

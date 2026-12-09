@@ -179,5 +179,44 @@
     "word_cover_media": "word/media/image1.png",
     "word_sha256": "563d61e8c923dc204e536418fdf4c582553d9e76c9b85fe58371f7e962b81050",
     "original_public_release_revision": "d9e1ea85c7145fc555bcd4e37fe59d06d2f97b3b"
+  },
+  "power-sector-ai-changing-economics-electricity": {
+    "title": "Power Sector: AI and the Changing Economics of Electricity",
+    "pages": 35,
+    "date": "2026-12-09",
+    "source_revision": "4f982082d245054a7219c423a24a5d1c2cfd278c",
+    "approved_manuscript_revision": "4f982082d245054a7219c423a24a5d1c2cfd278c",
+    "research_revision": "99aa8ea5e86c0387c170c7265a63eab3aca3eff7",
+    "source_pdf_sha256": "8e5e6782113d0a88a541243c97580f11be8304ac4b8ba9c85cb8b29bcc046a9d",
+    "original_pdf_sha256": "8e5e6782113d0a88a541243c97580f11be8304ac4b8ba9c85cb8b29bcc046a9d",
+    "pdf_sha256": "8e5e6782113d0a88a541243c97580f11be8304ac4b8ba9c85cb8b29bcc046a9d",
+    "pdf_bytes": 720892,
+    "artwork": {
+      "cover.jpg": "5e71957559f051816761598897ae79bca2e3ed416543206972c05d8818c84319",
+      "social.jpg": "0030c12cf411b781472752ebeac7cb7682d401afb20a4792585b990df1aa5f5d"
+    },
+    "git_blobs": {
+      "report.pdf": "2623bbe924f296b3daac785489f7bc586fc2f878",
+      "cover.jpg": "4b21eb4d0f137a07a552624838c8a94206d8f142",
+      "social.jpg": "6c3423764ed5ab2789c1bd239749f568209e03d0"
+    },
+    "qa": {
+      "assurance_repository": "abhishek-sinha-bgl/epistamate-article-research",
+      "assurance_revision": "018b65b79e0e8cd518570fac32aa68855a0d51aa",
+      "assurance_path": "electricity/report/power-sector-public-edition-1.0/2026-12-09_public_edition_assurance.md",
+      "public_edition_body_unchanged": true,
+      "non_administrative_pages_pixel_identical": true,
+      "cover_size": [
+        679,
+        960
+      ],
+      "social_size": [
+        1200,
+        630
+      ],
+      "bookmarks": 48,
+      "internal_links": 95,
+      "external_links": 120
+    }
   }
 }

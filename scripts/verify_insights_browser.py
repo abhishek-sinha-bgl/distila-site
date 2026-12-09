@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"qa"; OUT.mkdir(exist_ok=True); (OUT/"screenshots").mkdir(exist_ok=True)
 BASE="/insights/research/"
-PAGES={"home":"/","about":"/about.html","insights":"/insights/","articles":"/insights/articles/","research":BASE,**{s:BASE+s+"/" for s in ("oil-and-gas-engineering-innovation-and-ai","ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")}}
+PAGES={"home":"/","about":"/about.html","insights":"/insights/","articles":"/insights/articles/","research":BASE,**{s:BASE+s+"/" for s in ("power-sector-ai-changing-economics-electricity","oil-and-gas-engineering-innovation-and-ai","ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")}}
 PAGES.update({"archive":"/insights/articles/archive.html","industry":"/insights/articles/industry-insights/","automotive":"/insights/articles/industry-insights/automotive/","telecom":"/insights/articles/industry-insights/telecommunications/","automotive-article":"/insights/articles/industry-insights/automotive/ai-automotive-manufacturing.html","telecom-article":"/insights/articles/industry-insights/telecommunications/ai-telecom-networks.html","older-article":"/insights/articles/ai-amplification-vs-corroboration.html","cross-published":"/insights/articles/when-ai-changes-world-around-enterprise.html"})
 PAGES["catalogue"]="/insights/publications/"
 REGISTRY=json.loads((ROOT/"data/publications.json").read_text())["publications"]
@@ -128,6 +128,17 @@ with sync_playwright() as p:
     page.goto(origin+"/insights/publications/?industry=Telecommunications")
     if page.locator("#industry").input_value()!="Telecommunications" or page.locator(".catalogue-record:visible").count()!=telecom_publications: failures.append({"catalogue_deep_link":"failed"})
     # Representative discovery paths, not just direct page requests.
+    page.goto(origin+BASE)
+    page.locator('main a[href="/insights/publications/?type=institutional_report"]').first.click()
+    page.locator("#industry").select_option("Power Sector")
+    if page.locator("#publication-power-sector-ai-changing-economics-electricity:visible").count()!=1: failures.append({"power_sector_research_discovery":"failed"})
+    page.goto(origin+"/insights/")
+    page.locator('main a[href="/insights/publications/?industry=Power%20Sector"]').first.click()
+    if page.locator("#industry").input_value()!="Power Sector" or page.locator("#publication-power-sector-ai-changing-economics-electricity:visible").count()!=1: failures.append({"power_sector_industry_discovery":"failed"})
+    page.locator("#q").fill("Changing Economics of Electricity")
+    if page.locator(".catalogue-record:visible").count()!=1 or page.locator("#publication-power-sector-ai-changing-economics-electricity:visible").count()!=1: failures.append({"power_sector_search":"failed"})
+    page.locator("#publication-power-sector-ai-changing-economics-electricity h2 a").click()
+    if urlsplit(page.url).path!="/insights/research/power-sector-ai-changing-economics-electricity/": failures.append({"power_sector_detail_journey":"failed"})
     page.goto(origin+"/insights/")
     page.locator("#hub-q").fill("Agentic SOC")
     page.locator(".hub-search button").click()
