@@ -10,7 +10,10 @@ export function reportLink(industry,scope){return "/insights/publications/?type=
 export function coverInfo(p,root){
  const artifact=p.editions?.[0]?.artifacts?.find(a=>a.standing==="current");
  if(!artifact)throw Error("Missing current report artifact: "+p.id);
- const relative=path.posix.join(path.posix.dirname(artifact.path),"cover.jpg");
+ const folder=path.posix.dirname(artifact.path);
+ // Optional website-only portfolio presentation; the approved cover.jpg remains the original artifact.
+ const display=path.posix.join(folder,"portfolio-cover.jpg");
+ const relative=fs.existsSync(path.join(root,display))?display:path.posix.join(folder,"cover.jpg");
  const b=fs.readFileSync(path.join(root,relative));
  if(b.readUInt16BE(0)!==0xffd8)throw Error("Expected approved JPEG cover: "+relative);
  for(let i=2;i<b.length;){

@@ -103,6 +103,8 @@ if not external_only:
         run("hosted industry PDF exact bytes",origin+base+slug+"/report.pdf",lambda s,f,h,b,r=record:s==200 and "application/pdf" in h.get("Content-Type",h.get("content-type","")).lower() and len(b)==r["pdf_bytes"] and hashlib.sha256(b).hexdigest()==r["pdf_sha256"])
         for name, digest in record["artwork"].items():
             run("hosted industry artwork exact bytes",origin+base+slug+"/"+name,lambda s,f,h,b,d=digest:s==200 and hashlib.sha256(b).hexdigest()==d)
+    for rel,record in json.loads((ROOT/"docs/portfolio-display-artwork.json").read_text()).items():
+        run("hosted portfolio presentation artwork",origin+"/"+rel,lambda s,f,h,b,r=record:s==200 and hashlib.sha256(b).hexdigest()==r["sha256"])
     for red in json.loads((ROOT/"vercel.json").read_text())["redirects"]:
         if red["source"].startswith("/blog"):
             run("hosted permanent redirect",origin+red["source"],lambda s,f,h,b,d=red["destination"]:s in (301,308) and urlsplit(h.get("Location",h.get("location",""))).path==d,False)

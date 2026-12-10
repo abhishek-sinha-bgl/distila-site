@@ -192,12 +192,25 @@ for report in research_reports:
     cover=next((a for a in report["editions"][0]["artifacts"] if a["standing"]=="current"),None)
     if not cover: continue
     cover_path=(ROOT/cover["path"]).parent/"cover.jpg"
+    display=cover_path.with_name("portfolio-cover.jpg")
+    if display.exists():
+        display_manifest=json.loads((ROOT/"docs/portfolio-display-artwork.json").read_text())
+        rel=display.relative_to(ROOT).as_posix()
+        record=display_manifest[rel]
+        check(hashlib.sha256(display.read_bytes()).hexdigest()==record["sha256"],"Portfolio artwork identity "+report["id"])
+        check(hashlib.sha256(cover_path.read_bytes()).hexdigest()==record["approved_cover_sha256"],"Original approved cover preserved "+report["id"])
+        check(hashlib.sha256(display.with_suffix(".svg").read_bytes()).hexdigest()==record["svg_sha256"],"Portfolio artwork source identity "+report["id"])
+        cover_path=display
     from PIL import Image
     with Image.open(cover_path) as im: width,height=im.size
+    if display.exists(): check((width,height)==(680,896),"Portfolio artwork format "+report["id"])
     cover_url="/"+cover_path.relative_to(ROOT).as_posix()
     for page,label in [(collection,"catalogue")]+([(catalog,"landing")] if report in latest_reports else []):
         imgs=[i for i in page.elements("img") if i.get("src")==cover_url]
         check(len(imgs)==1 and imgs[0].get("width")==str(width) and imgs[0].get("height")==str(height),"Approved cover dimensions "+label+": "+report["id"])
+about=Page(ROOT/"about.html")
+for url in ("https://www.linkedin.com/in/abhishek-sinha-bgl","https://orcid.org/0009-0006-1638-9614","https://www.thinkers360.com/tl/profiles/view/33650"):
+    check(sum(a.get("href")==url and a.get("rel")=="me" for a in about.elements("a"))==1,"Visible professional identity link: "+url)
 check("research-perspective" in catalog.ids and "appropriate attribution" in catalog_text,"Research perspective or reuse orientation missing")
 check("Free to read" not in catalog_text and "Available without charge" not in job.read_text(),"Transactional access labels remain")
 check(catalog_text.count('class="research-industry-motif"')==0,"Forthcoming editorial motifs mismatch")

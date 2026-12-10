@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="896" viewBox="0 0 680 896" role="img"><title>Banking and Financial Intermediation in the Age of AI</title><rect width="680" height="896" fill="#183D3E"/><g fill="#F5F3ED" font-family="Lato,Arial,sans-serif"><text x="27" y="90" font-size="19" font-weight="700">EPISTAMATE RESEARCH</text><g font-family="Noto Serif,Georgia,serif" font-size="42"><text x="27" y="207">Banking and Financial</text><text x="27" y="269">Intermediation in the Age</text><text x="27" y="331">of AI</text></g><g font-size="21" fill="#DDE7E1"><text x="27" y="397">Customer needs, financial services and</text><text x="27" y="426">the distribution of economic value</text></g><svg x="36" y="462" width="608" height="248" viewBox="0 0 1200 490">
+<defs>
+<linearGradient id="left" x1="0" y1=".1" x2="1" y2=".9" gradientUnits="objectBoundingBox"><stop stop-color="#527B73" stop-opacity=".42"/><stop offset="1" stop-color="#ADC2B9" stop-opacity=".82"/></linearGradient>
+<linearGradient id="right" x1="1" y1=".1" x2="0" y2=".9"><stop stop-color="#527B73" stop-opacity=".42"/><stop offset="1" stop-color="#ADC2B9" stop-opacity=".82"/></linearGradient>
+<radialGradient id="core"><stop stop-color="#B76F55"/><stop offset="1" stop-color="#82463D"/></radialGradient>
+</defs>
+<rect width="1200" height="490" fill="#183D3E"/>
+<g transform="translate(600 245)">
+<path d="M-560 -172 Q-290 -260 0 0 Q-270 260 -560 172 Q-406 0 -560 -172Z" fill="url(#left)" stroke="#ADC2B9" stroke-width="1.5"/>
+<path d="M560 -172 Q290 -260 0 0 Q270 260 560 172 Q406 0 560 -172Z" fill="url(#right)" stroke="#ADC2B9" stroke-width="1.5"/>
+<path d="M0 -228 Q200 -100 0 0 Q-200 -100 0 -228Z M0 228 Q-200 100 0 0 Q200 100 0 228Z" fill="#ADC2B9" opacity=".46"/>
+<path d="M-560 -172 Q-260 -185 0 0 Q260 185 560 172 M-560 172 Q-260 185 0 0 Q260 -185 560 -172 M-560 -85 Q-305 -105 0 0 Q305 105 560 85 M-560 85 Q-305 105 0 0 Q305 -105 560 -85" fill="none" stroke="#DDE7E1" stroke-opacity=".55" stroke-width="2"/>
+<path d="M0 -173 Q126 -97 233 0 Q126 97 0 173 Q-126 97 -233 0 Q-126 -97 0 -173Z" fill="url(#core)" stroke="#D6B6A0" stroke-width="1.4"/>
+<g fill="none" stroke="#F5F3ED" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-115 -55 L0 -116 L115 -55 Z M-102 -43 H102 M-87 -37 V65 M-29 -37 V65 M29 -37 V65 M87 -37 V65 M-105 73 H105 M-119 91 H119"/>
+</g></g></svg><g font-size="17"><text x="27" y="744">Abhishek Sinha</text><text x="27" y="776">10 December 2026</text><text x="27" y="808">Research report</text></g></g></svg>
