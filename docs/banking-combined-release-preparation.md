@@ -1,0 +1,8 @@
+# Banking Edition 1.0 and Research portfolio: release preparation evidence
+
+Prospective public release: 10 December 2026, author-authorised subject to positive assurance. Existing PR #84 portfolio base: 50ecd621bd6b57ea86fe878664435475b1421f85. Production base: 28a9ff579fb1db55fa7c03a42c809e69be48155b. No new design, editorial or functional scope.
+
+- Approved research revision: 5735899dab27df8133be8a0bb5f366e09deb7c18; standards v1.9 at 4da8f679980ab6a68afaf12fa18362e4fd6b13c1.
+- Uploaded exact private handoff extraction: research Actions run 48460682261, source revision a50c6f794f7ef070ef4b67cc8cebc1be6f896721. ZIP 657015 bytes SHA-256 6f3f380f5f224eca88093bfadddcffc8ee0fcbe9b8e1ab3d306a8a51b8a2fe1a. PDF and cover SHA-256 and exact Git blobs checked and preserved in manifest at 18d9b3bc92c2783d2c35557c3ea636e99e822c2e, archive/banking-release-manifest-20261210.
+- Combined actual generation and strict static acceptance: website Actions run 48460870244, generated revision a21d7f10d553dd2fdcb5085991febfec03d9857f. 39 works, 65 sitemap URLs, 9 detail pages, no errors or blockers. Research latest order Banking, Power Sector, Oil and Gas, Automotive; five industry links and separate Enterprise research route; Telecommunications accessible through overflow and full institutional collection. Banking first on Insights.
+- The bot-generated commit's automatic PR check 48460944294 reported action_required without any jobs. This evidence-only commit triggers the standard PR workflow through the connected GitHub account. Full exact-candidate browser, static and external checks must pass before merge. No automatic merging or intermediate deployment. Actual publication date and hosted results remain unconfirmed at this stage.
