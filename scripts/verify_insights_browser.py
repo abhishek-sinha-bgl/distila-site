@@ -3,17 +3,26 @@ from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
-from urllib.parse import urlsplit
-import hashlib,json,sys,os
+from urllib.parse import urlsplit,quote
+import hashlib,json,sys,os,subprocess
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"qa"; OUT.mkdir(exist_ok=True); (OUT/"screenshots").mkdir(exist_ok=True)
 BASE="/insights/research/"
-PAGES={"home":"/","about":"/about.html","insights":"/insights/","articles":"/insights/articles/","research":BASE,**{s:BASE+s+"/" for s in ("power-sector-ai-changing-economics-electricity","oil-and-gas-engineering-innovation-and-ai","ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")}}
+PAGES={"home":"/","about":"/about.html","insights":"/insights/","articles":"/insights/articles/","research":BASE,**{s:BASE+s+"/" for s in ("banking-financial-intermediation-age-of-ai","power-sector-ai-changing-economics-electricity","oil-and-gas-engineering-innovation-and-ai","ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")}}
 PAGES.update({"archive":"/insights/articles/archive.html","industry":"/insights/articles/industry-insights/","automotive":"/insights/articles/industry-insights/automotive/","telecom":"/insights/articles/industry-insights/telecommunications/","automotive-article":"/insights/articles/industry-insights/automotive/ai-automotive-manufacturing.html","telecom-article":"/insights/articles/industry-insights/telecommunications/ai-telecom-networks.html","older-article":"/insights/articles/ai-amplification-vs-corroboration.html","cross-published":"/insights/articles/when-ai-changes-world-around-enterprise.html"})
 PAGES["catalogue"]="/insights/publications/"
 REGISTRY=json.loads((ROOT/"data/publications.json").read_text())["publications"]
 EDITORIAL=json.loads((ROOT/"data/publication-editorial.json").read_text())
+REPORTS=sorted(sorted([p for p in REGISTRY if p["type"]=="institutional_report" and p["standing"]=="published"],key=lambda p:(p["title"],p["id"])),key=lambda p:p["date"],reverse=True)
+LATEST=REPORTS[:EDITORIAL["research_latest_limit"]]
+INDUSTRIES=sorted({i for p in REPORTS for i in p["industries"]})
+COLLECTIONS={("collection-"+i.lower().replace(" ","-")):("/insights/publications/?type=institutional_report&industry="+quote(i),i,[p for p in REPORTS if i in p["industries"]]) for i in INDUSTRIES}
+if any(not p["industries"] for p in REPORTS): COLLECTIONS["collection-enterprise"]=("/insights/publications/?type=institutional_report&scope=enterprise","Enterprise research",[p for p in REPORTS if not p["industries"]])
+PAGES.update({name:entry[0] for name,entry in COLLECTIONS.items()})
+def catalogue_ready(page):
+    page.locator('#catalogue-controls[data-ready="true"]').wait_for(state="visible",timeout=10000)
+
 SIZES={"desktop":(1440,1000),"tablet":(768,1024),"mobile":(390,844)}
 redirects={r["source"]:r["destination"] for r in json.loads((ROOT/"vercel.json").read_text())["redirects"]}
 class Handler(SimpleHTTPRequestHandler):
@@ -25,6 +34,9 @@ class Handler(SimpleHTTPRequestHandler):
 server=ThreadingHTTPServer(("127.0.0.1",0),partial(Handler,directory=str(ROOT)))
 Thread(target=server.serve_forever,daemon=True).start()
 origin=os.environ.get("INSIGHTS_ORIGIN",f"http://127.0.0.1:{server.server_port}").rstrip("/")
+if not os.environ.get("INSIGHTS_ORIGIN"):
+    subprocess.run(["node","scripts/generate_discovery_destinations.mjs","--qa-growth"],cwd=ROOT,check=True)
+
 results=[]; failures=[]; observations=[]
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True)
@@ -36,6 +48,7 @@ with sync_playwright() as p:
             page.on("pageerror",lambda e:errors.append(str(e)))
             try:
                 response=page.goto(origin+path,wait_until="domcontentloaded",timeout=30000)
+                if urlsplit(path).path=="/insights/publications/": catalogue_ready(page)
                 try: page.evaluate("Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,3500))])")
                 except Exception: pass
                 # Full-page capture must not race remote or lazy image decoding.
@@ -72,7 +85,12 @@ with sync_playwright() as p:
                 if name=="research":
                     result["featured_top"]=page.locator(".research-report-grid").bounding_box()["y"]
                     result["report_grid_columns"]=page.locator(".research-report-grid").evaluate("(el)=>getComputedStyle(el).gridTemplateColumns.split(' ').length")
-                    if result["report_grid_columns"]!={"desktop":4,"tablet":2,"mobile":1}[device] or page.locator(".research-report-grid .publication-feature").count()!=len(EDITORIAL["research_featured"]): failures.append({"report_grid":device,"columns":result["report_grid_columns"]})
+                    if result["report_grid_columns"]!={"desktop":4,"tablet":2,"mobile":1}[device] or page.locator(".research-report-grid .publication-feature").count()!=len(LATEST): failures.append({"report_grid":device,"columns":result["report_grid_columns"]})
+                    latest=page.locator(".research-report-grid .publication-cover-link").evaluate_all("(els)=>els.map(a=>a.getAttribute('href'))")
+                    if latest!=[p["discovery_url"] for p in LATEST]: failures.append({"latest_report_order":device,"actual":latest})
+                    industry_links=page.locator("#research-by-industry .research-discovery-link")
+                    if industry_links.count()!=len(INDUSTRIES)+int(any(not p["industries"] for p in REPORTS)): failures.append({"research_industry_coverage":device})
+                    if page.locator("#research-by-industry .research-discovery-links").first.locator(":scope > .research-discovery-link").count()>EDITORIAL["research_industry_inline_limit"]+1: failures.append({"research_navigation_bound":device})
                     if page.locator(".research-portfolio-motif").count()!=1: failures.append({"portfolio_motif":device})
                     if result["featured_top"]>=h: failures.append({"catalogue_feature_below_viewport":device,"y":result["featured_top"]})
                     result["forthcoming_cards"]=page.locator(".research-forthcoming-card").count()
@@ -80,6 +98,15 @@ with sync_playwright() as p:
                     if result["forthcoming_motifs"]!=0: failures.append({"industry_motifs":device})
                     result["commissioned_contact"]=page.locator('#commissioned-research a[href^="mailto:hello@epistamate.com"]').count()
                     if result["forthcoming_cards"]!=0 or result["commissioned_contact"]!=1: failures.append({"research_offering":device,"cards":result["forthcoming_cards"],"contacts":result["commissioned_contact"]})
+                if name in COLLECTIONS:
+                    _,label,expected=COLLECTIONS[name]
+                    expected_heading=label if name=="collection-enterprise" else label+" research"
+                    actual=page.locator(".catalogue-record:visible").evaluate_all("(els)=>els.map(a=>a.id)")
+                    result["collection_count"]=len(actual)
+                    if metrics["h1"]!=expected_heading or actual!=["publication-"+p["id"] for p in expected]: failures.append({"collection_identity":name,"device":device,"actual":actual,"heading":metrics["h1"]})
+                    if page.locator(".catalogue-record:visible .catalogue-cover img:visible").count()!=len(expected) or not page.locator("#catalogue-context").is_visible(): failures.append({"collection_presentation":name,"device":device})
+                    if page.locator("#catalogue-count").inner_text()!=f"{len(expected)} of {len(expected)} report"+("s" if len(expected)!=1 else ""): failures.append({"collection_count":name,"device":device})
+                    if errors: failures.append({"collection_errors":name,"device":device,"errors":errors})
                 if name in ("archive","industry","automotive","telecom","automotive-article","telecom-article","older-article","cross-published"):
                     actual=page.locator(".nav-links a").evaluate_all("(els)=>els.map(a=>a.getAttribute('href'))")
                     if actual!=["/possibilities.html","/workshop.html","/#applications","/engine.html","/insights/research/","/insights/","/about.html"]: failures.append({"primary_nav":name,"device":device,"actual":actual})
@@ -109,10 +136,25 @@ with sync_playwright() as p:
                 results.append(result)
             except Exception as e: failures.append({"page":name,"device":device,"error":str(e)})
             finally: page.close()
+        if not os.environ.get("INSIGHTS_ORIGIN"):
+            growth=context.new_page()
+            growth.goto(origin+"/qa/research-growth.html",wait_until="domcontentloaded")
+            growth.locator(".research-discovery-more summary").wait_for()
+            top=growth.locator(".research-report-grid").bounding_box()["y"]
+            inline=growth.locator(".research-discovery-links").first.locator(":scope > .research-discovery-link").count()
+            all_links=growth.locator(".research-discovery-link").count()
+            if top>=h or inline>EDITORIAL["research_industry_inline_limit"]+1 or all_links<36 or growth.locator(".research-discovery-more").get_attribute("open") is not None: failures.append({"growth_nav":device,"top":top,"inline":inline,"all":all_links})
+            growth.screenshot(path=str(OUT/"screenshots"/f"research-growth-collapsed-{device}.png"),full_page=False,animations="disabled")
+            growth.locator(".research-discovery-more summary").focus();growth.keyboard.press("Enter")
+            if not growth.locator(".research-discovery-more").get_attribute("open")=="" or growth.locator(".research-discovery-more .research-discovery-link:visible").count()<32: failures.append({"growth_keyboard":device})
+            growth.screenshot(path=str(OUT/"screenshots"/f"research-growth-expanded-{device}.png"),full_page=True,animations="disabled")
+            results.append({"page":"research-growth","device":device,"latest_top":top,"inline":inline,"all_links":all_links})
+            growth.close()
         context.close()
     ctx=browser.new_context(accept_downloads=True)
     page=ctx.new_page()
     page.goto(origin+"/insights/publications/")
+    catalogue_ready(page)
     registry=json.loads((ROOT/"data/publications.json").read_text())["publications"]
     expected_count=len(registry)
     auto_reports=sum(p["type"]=="institutional_report" and "Automotive" in p["industries"] for p in registry)
@@ -126,14 +168,17 @@ with sync_playwright() as p:
     page.locator("#industry").select_option("Automotive")
     if page.locator(".catalogue-record:visible").count()!=auto_reports: failures.append({"catalogue_intersection":"failed"})
     page.goto(origin+"/insights/publications/?industry=Telecommunications")
+    catalogue_ready(page)
     if page.locator("#industry").input_value()!="Telecommunications" or page.locator(".catalogue-record:visible").count()!=telecom_publications: failures.append({"catalogue_deep_link":"failed"})
     # Representative discovery paths, not just direct page requests.
     page.goto(origin+BASE)
     page.locator('main a[href="/insights/publications/?type=institutional_report"]').first.click()
+    catalogue_ready(page)
     page.locator("#industry").select_option("Power Sector")
     if page.locator("#publication-power-sector-ai-changing-economics-electricity:visible").count()!=1: failures.append({"power_sector_research_discovery":"failed"})
     page.goto(origin+"/insights/")
     page.locator('main a[href="/insights/publications/?industry=Power%20Sector"]').first.click()
+    catalogue_ready(page)
     if page.locator("#industry").input_value()!="Power Sector" or page.locator("#publication-power-sector-ai-changing-economics-electricity:visible").count()!=1: failures.append({"power_sector_industry_discovery":"failed"})
     page.locator("#q").fill("Changing Economics of Electricity")
     if page.locator(".catalogue-record:visible").count()!=1 or page.locator("#publication-power-sector-ai-changing-economics-electricity:visible").count()!=1: failures.append({"power_sector_search":"failed"})
@@ -142,22 +187,66 @@ with sync_playwright() as p:
     page.goto(origin+"/insights/")
     page.locator("#hub-q").fill("Agentic SOC")
     page.locator(".hub-search button").click()
+    catalogue_ready(page)
     if urlsplit(page.url).path!="/insights/publications/" or page.locator("#q").input_value()!="Agentic SOC" or page.locator("#publication-agentic-soc:visible").count()!=1: failures.append({"overview_search":"failed"})
     page.goto(origin+"/insights/")
     page.locator('main a[href="/insights/publications/"]').first.click()
+    catalogue_ready(page)
     if urlsplit(page.url).path!="/insights/publications/": failures.append({"insights_catalogue":"failed"})
     page.goto(origin+BASE)
     page.locator('main a[href="/insights/publications/?type=institutional_report"]').first.click()
+    catalogue_ready(page)
     if page.locator("#type").input_value()!="institutional_report" or page.locator(".catalogue-record:visible").count()!=sum(p["type"]=="institutional_report" for p in REGISTRY): failures.append({"research_catalogue":"failed"})
     page.goto(origin+"/insights/")
     page.locator('main a[href="/insights/publications/?theme=Organisational%20design"]').first.click()
+    catalogue_ready(page)
     if page.locator("#theme").input_value()!="Organisational design" or page.locator(".catalogue-record:visible").count()!=sum("Organisational design" in p["themes"] for p in REGISTRY): failures.append({"theme_catalogue":"failed"})
     page.goto(origin+"/insights/articles/industry-insights/automotive/")
     page.locator('main a[href="/insights/research/ai-automotive-engineering-manufacturing/"]').first.click()
     if urlsplit(page.url).path!="/insights/research/ai-automotive-engineering-manufacturing/": failures.append({"industry_report_journey":"failed"})
+    # Banking must be immediately visible as the latest report and lead to its own institutional collection.
+    page.goto(origin+BASE)
+    if page.locator(".research-report-grid .publication-cover-link").first.get_attribute("href")!="/insights/research/banking-financial-intermediation-age-of-ai/": failures.append({"banking_latest":"failed"})
+    page.locator('#research-by-industry a[href="/insights/publications/?type=institutional_report&industry=Banking"]').click()
+    catalogue_ready(page)
+    if page.locator("#catalogue-title").inner_text()!="Banking research" or page.locator("#publication-banking-financial-intermediation-age-of-ai:visible").count()!=1: failures.append({"banking_collection":"failed"})
+    page.locator("#publication-banking-financial-intermediation-age-of-ai h2 a").click()
+    if urlsplit(page.url).path!="/insights/research/banking-financial-intermediation-age-of-ai/" or page.locator('time[datetime="2026-12-10"]').count()!=1: failures.append({"banking_detail_date":"failed"})
+    # Actual Research-originated sector and provisional enterprise routes; all records, not just recent ones.
+    for name,(path,label,expected) in COLLECTIONS.items():
+        page.goto(origin+BASE)
+        link=page.locator(f'#research-by-industry a[href="{path}"]')
+        if not link.is_visible(): page.locator(".research-discovery-more summary").click()
+        link.click();catalogue_ready(page)
+        if page.locator(".catalogue-record:visible").count()!=len(expected) or page.locator("#type").input_value()!="institutional_report": failures.append({"research_collection_journey":name})
+        if page.locator("#catalogue-related").get_attribute("href")!=("/insights/publications/" if name=="collection-enterprise" else "/insights/publications/?industry="+quote(label)): failures.append({"related_route":name})
+        page.locator("#catalogue-related").click();catalogue_ready(page)
+        if page.locator("#type").input_value()!="": failures.append({"broader_collection":name})
+        page.goto(origin+path);catalogue_ready(page)
+        page.locator("#catalogue-context a").first.click()
+        if urlsplit(page.url).path!=BASE: failures.append({"research_back":name})
+    page.goto(origin+"/insights/publications/?type=institutional_report&scope=enterprise");catalogue_ready(page)
+    if page.locator("#scope").input_value()!="enterprise" or page.locator("#industry").input_value()!="": failures.append({"enterprise_scope":"failed"})
+    page.locator("#industry").select_option("Automotive")
+    if page.locator("#scope").input_value()!="" or page.locator(".catalogue-record:visible").count()!=auto_reports: failures.append({"scope_transition":"failed"})
+    page.locator("button[type=reset]").click()
+    page.wait_for_function("document.querySelectorAll('.catalogue-record:not([hidden])').length === "+str(expected_count))
+    if page.locator("#catalogue-title").inner_text()!="Explore the publications.": failures.append({"context_reset":"failed"})
     nojs=browser.new_context(java_script_enabled=False)
     nj=nojs.new_page();nj.goto(origin+"/insights/publications/")
     if nj.locator(".catalogue-record h2 a:visible").count()!=expected_count: failures.append({"catalogue_no_js":"failed"})
+    nj.goto(origin+"/insights/publications/?type=institutional_report&industry=Power%20Sector")
+    if nj.locator(".catalogue-fallback details").count()!=len(INDUSTRIES)+int(any(not p["industries"] for p in REPORTS)): failures.append({"nojs_directory":"failed"})
+    power=nj.locator(".catalogue-fallback details").filter(has_text="Power Sector")
+    power.locator("summary").click()
+    if power.locator('a[href="/insights/research/power-sector-ai-changing-economics-electricity/"]').count()!=1: failures.append({"nojs_sector":"failed"})
+    power.locator('a[href="/insights/research/power-sector-ai-changing-economics-electricity/"]').click()
+    if urlsplit(nj.url).path!="/insights/research/power-sector-ai-changing-economics-electricity/": failures.append({"nojs_reader_journey":"failed"})
+    nj.goto(origin+"/insights/publications/?type=institutional_report&industry=Banking")
+    banking=nj.locator(".catalogue-fallback details").filter(has_text="Banking")
+    banking.locator("summary").click()
+    banking.locator('a[href="/insights/research/banking-financial-intermediation-age-of-ai/"]').click()
+    if urlsplit(nj.url).path!="/insights/research/banking-financial-intermediation-age-of-ai/": failures.append({"banking_nojs_journey":"failed"})
     nojs.close()
     page.goto(origin+BASE)
     for name,path in PAGES.items():
@@ -166,6 +255,7 @@ with sync_playwright() as p:
         target=page.locator(f'main a[href="{path}"]')
         if target.count()==0:
             page.goto(origin+"/insights/publications/")
+            catalogue_ready(page)
             target=page.locator(f'.catalogue-record h2 a[href="{path}"]')
         target.first.click()
         if urlsplit(page.url).path!=path: failures.append({"publication_navigation":name})
