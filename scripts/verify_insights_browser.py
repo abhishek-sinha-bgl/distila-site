@@ -66,7 +66,8 @@ with sync_playwright() as p:
                 if nav_about.count()!=1: failures.append({"about_nav":name,"device":device,"count":nav_about.count()})
                 if name=="about":
                     if metrics["h1"]!="The enterprise is never quite finished" or metrics["canonical"]!="https://epistamate.com/about.html": failures.append({"about_identity":device})
-                    if page.locator("main article a").count()!=3 or page.locator('.nav-links a[aria-current="page"][href="/about.html"]').count()!=1: failures.append({"about_links":device})
+                    if page.locator("main article a").count()!=6 or page.locator('.nav-links a[aria-current="page"][href="/about.html"]').count()!=1: failures.append({"about_links":device})
+                    if page.locator(".professional-profiles a").evaluate_all("(els)=>els.map(a=>a.getAttribute('href'))")!=["https://www.linkedin.com/in/abhishek-sinha-bgl","https://orcid.org/0009-0006-1638-9614","https://www.thinkers360.com/tl/profiles/view/33650"]: failures.append({"professional_profiles":device})
                     if errors: failures.append({"about_page_errors":device,"errors":errors})
                 footer_links=page.locator('.footer-links a')
                 actual_footer=footer_links.evaluate_all("(els)=>els.map(a=>[a.getAttribute('href'),a.textContent.trim()])")
@@ -88,6 +89,12 @@ with sync_playwright() as p:
                     if result["report_grid_columns"]!={"desktop":4,"tablet":2,"mobile":1}[device] or page.locator(".research-report-grid .publication-feature").count()!=len(LATEST): failures.append({"report_grid":device,"columns":result["report_grid_columns"]})
                     latest=page.locator(".research-report-grid .publication-cover-link").evaluate_all("(els)=>els.map(a=>a.getAttribute('href'))")
                     if latest!=[p["discovery_url"] for p in LATEST]: failures.append({"latest_report_order":device,"actual":latest})
+                    for image in page.locator(".research-report-grid .publication-cover").all():
+                        image.scroll_into_view_if_needed()
+                        image.evaluate("(im)=>im.decode()")
+                        size=image.evaluate("(im)=>[im.naturalWidth,im.naturalHeight]")
+                        if size!=[680,896]: failures.append({"portfolio_cover_size":device,"size":size})
+                    page.evaluate("window.scrollTo(0,0)")
                     industry_links=page.locator("#research-by-industry .research-discovery-link")
                     if industry_links.count()!=len(INDUSTRIES)+int(any(not p["industries"] for p in REPORTS)): failures.append({"research_industry_coverage":device})
                     if page.locator("#research-by-industry .research-discovery-links").first.locator(":scope > .research-discovery-link").count()>EDITORIAL["research_industry_inline_limit"]+1: failures.append({"research_navigation_bound":device})
