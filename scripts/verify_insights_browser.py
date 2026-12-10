@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"qa"; OUT.mkdir(exist_ok=True); (OUT/"screenshots").mkdir(exist_ok=True)
 BASE="/insights/research/"
-PAGES={"home":"/","about":"/about.html","insights":"/insights/","articles":"/insights/articles/","research":BASE,**{s:BASE+s+"/" for s in ("power-sector-ai-changing-economics-electricity","oil-and-gas-engineering-innovation-and-ai","ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")}}
+PAGES={"home":"/","about":"/about.html","insights":"/insights/","articles":"/insights/articles/","research":BASE,**{s:BASE+s+"/" for s in ("banking-financial-intermediation-age-of-ai","power-sector-ai-changing-economics-electricity","oil-and-gas-engineering-innovation-and-ai","ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")}}
 PAGES.update({"archive":"/insights/articles/archive.html","industry":"/insights/articles/industry-insights/","automotive":"/insights/articles/industry-insights/automotive/","telecom":"/insights/articles/industry-insights/telecommunications/","automotive-article":"/insights/articles/industry-insights/automotive/ai-automotive-manufacturing.html","telecom-article":"/insights/articles/industry-insights/telecommunications/ai-telecom-networks.html","older-article":"/insights/articles/ai-amplification-vs-corroboration.html","cross-published":"/insights/articles/when-ai-changes-world-around-enterprise.html"})
 PAGES["catalogue"]="/insights/publications/"
 REGISTRY=json.loads((ROOT/"data/publications.json").read_text())["publications"]
@@ -204,6 +204,14 @@ with sync_playwright() as p:
     page.goto(origin+"/insights/articles/industry-insights/automotive/")
     page.locator('main a[href="/insights/research/ai-automotive-engineering-manufacturing/"]').first.click()
     if urlsplit(page.url).path!="/insights/research/ai-automotive-engineering-manufacturing/": failures.append({"industry_report_journey":"failed"})
+    # Banking must be immediately visible as the latest report and lead to its own institutional collection.
+    page.goto(origin+BASE)
+    if page.locator(".research-report-grid .publication-cover-link").first.get_attribute("href")!="/insights/research/banking-financial-intermediation-age-of-ai/": failures.append({"banking_latest":"failed"})
+    page.locator('#research-by-industry a[href="/insights/publications/?type=institutional_report&industry=Banking"]').click()
+    catalogue_ready(page)
+    if page.locator("#catalogue-title").inner_text()!="Banking research" or page.locator("#publication-banking-financial-intermediation-age-of-ai:visible").count()!=1: failures.append({"banking_collection":"failed"})
+    page.locator("#publication-banking-financial-intermediation-age-of-ai h2 a").click()
+    if urlsplit(page.url).path!="/insights/research/banking-financial-intermediation-age-of-ai/" or page.locator('time[datetime="2026-12-10"]').count()!=1: failures.append({"banking_detail_date":"failed"})
     # Actual Research-originated sector and provisional enterprise routes; all records, not just recent ones.
     for name,(path,label,expected) in COLLECTIONS.items():
         page.goto(origin+BASE)
@@ -234,6 +242,11 @@ with sync_playwright() as p:
     if power.locator('a[href="/insights/research/power-sector-ai-changing-economics-electricity/"]').count()!=1: failures.append({"nojs_sector":"failed"})
     power.locator('a[href="/insights/research/power-sector-ai-changing-economics-electricity/"]').click()
     if urlsplit(nj.url).path!="/insights/research/power-sector-ai-changing-economics-electricity/": failures.append({"nojs_reader_journey":"failed"})
+    nj.goto(origin+"/insights/publications/?type=institutional_report&industry=Banking")
+    banking=nj.locator(".catalogue-fallback details").filter(has_text="Banking")
+    banking.locator("summary").click()
+    banking.locator('a[href="/insights/research/banking-financial-intermediation-age-of-ai/"]').click()
+    if urlsplit(nj.url).path!="/insights/research/banking-financial-intermediation-age-of-ai/": failures.append({"banking_nojs_journey":"failed"})
     nojs.close()
     page.goto(origin+BASE)
     for name,path in PAGES.items():

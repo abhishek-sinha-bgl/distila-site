@@ -45,6 +45,10 @@
     {
       "id": "power-sector-electricity-economics",
       "label": "Power sector electricity economics"
+    },
+    {
+      "id": "banking-financial-intermediation",
+      "label": "Banking and financial intermediation"
     }
   ],
   "series": [
@@ -1299,6 +1303,55 @@
         }
       ],
       "subtitle": "Evolving technologies, customer requirements and industrial capabilities across generation, delivery and consumption"
+    },
+    {
+      "id": "banking-financial-intermediation-age-of-ai",
+      "type": "institutional_report",
+      "standing": "published",
+      "title": "Banking and Financial Intermediation in the Age of AI",
+      "subtitle": "Customer needs, financial services and the distribution of economic value",
+      "summary": "How AI changes customer requirements, the economics of banking relationships and the distribution of financial capabilities, from credit assessment and treasury services to deposits, funding, liquidity and risk-bearing.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-12-10",
+      "canonical_url": "https://epistamate.com/insights/research/banking-financial-intermediation-age-of-ai/",
+      "discovery_url": "/insights/research/banking-financial-intermediation-age-of-ai/",
+      "source": {
+        "path": "insights/research/banking-financial-intermediation-age-of-ai/index.html",
+        "metadata_basis": "Detail-page structured publication metadata"
+      },
+      "industries": [
+        "Banking"
+      ],
+      "themes": [
+        "Enterprise strategy",
+        "Industrial capabilities",
+        "Regulatory intelligence"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "banking-financial-intermediation"
+      ],
+      "series": [],
+      "editions": [
+        {
+          "id": "banking-financial-intermediation-age-of-ai-1.0",
+          "label": "1.0",
+          "date": "2026-12-10",
+          "artifacts": [
+            {
+              "id": "banking-financial-intermediation-age-of-ai-approved-web-pdf-20261210",
+              "standing": "current",
+              "manifest_revision": "18d9b3bc92c2783d2c35557c3ea636e99e822c2e",
+              "manifest": "docs/industry-report-release-manifest.json",
+              "key": "banking-financial-intermediation-age-of-ai",
+              "path": "insights/research/banking-financial-intermediation-age-of-ai/report.pdf"
+            }
+          ]
+        }
+      ]
     }
   ],
   "catalogue": {

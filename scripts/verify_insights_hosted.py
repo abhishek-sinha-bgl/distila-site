@@ -8,7 +8,7 @@ origin=sys.argv[1].rstrip("/")
 external_only="--external-only" in sys.argv
 expected="156d471cca0d20a3ae106aff2e2b73d83f2eb4a186405e97aadb782f492445bc"
 base="/insights/research/"
-paths=["/","/about.html","/insights/","/insights/articles/",base]+[base+s+"/" for s in ("power-sector-ai-changing-economics-electricity","oil-and-gas-engineering-innovation-and-ai","ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")]
+paths=["/","/about.html","/insights/","/insights/articles/",base]+[base+s+"/" for s in ("banking-financial-intermediation-age-of-ai","power-sector-ai-changing-economics-electricity","oil-and-gas-engineering-innovation-and-ai","ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")]
 paths.append("/insights/publications/")
 paths.extend(["/insights/articles/archive.html","/insights/articles/industry-insights/","/insights/articles/industry-insights/automotive/","/insights/articles/industry-insights/telecommunications/","/insights/articles/industry-insights/automotive/ai-automotive-manufacturing.html","/insights/articles/industry-insights/telecommunications/ai-telecom-networks.html","/insights/articles/ai-amplification-vs-corroboration.html","/insights/articles/when-ai-changes-world-around-enterprise.html"])
 results=[];failures=[]

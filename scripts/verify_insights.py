@@ -6,7 +6,7 @@ import hashlib, json, sys, re, xml.etree.ElementTree as ET
 from html import unescape
 ROOT=Path(__file__).resolve().parents[1]
 BASE="/insights/research/"
-SLUGS={"power-sector-ai-changing-economics-electricity":None,"oil-and-gas-engineering-innovation-and-ai":None,"ai-automotive-engineering-manufacturing":None,"ai-evolving-telecommunications-business":None,"reimagining-job-roles-and-families":None,"dcbr-engine":"10.5281/zenodo.19204972","regwatch":"10.5281/zenodo.19301680","governed-research-state":"10.5281/zenodo.23188285"}
+SLUGS={"banking-financial-intermediation-age-of-ai":None,"power-sector-ai-changing-economics-electricity":None,"oil-and-gas-engineering-innovation-and-ai":None,"ai-automotive-engineering-manufacturing":None,"ai-evolving-telecommunications-business":None,"reimagining-job-roles-and-families":None,"dcbr-engine":"10.5281/zenodo.19204972","regwatch":"10.5281/zenodo.19301680","governed-research-state":"10.5281/zenodo.23188285"}
 SITE="https://epistamate.com"
 EXPECTED="156d471cca0d20a3ae106aff2e2b73d83f2eb4a186405e97aadb782f492445bc"
 errors=[]; blockers=[]
@@ -79,6 +79,21 @@ for slug,doi in SLUGS.items():
             artwork=p.parent/filename
             check(artwork.is_file() and hashlib.sha256(artwork.read_bytes()).hexdigest()==digest,"Approved web artwork missing or changed: "+filename,blockers)
         check(any(a.get("src")==route+"cover.jpg" for a in page.elements("img")),"Exact raster cover not used")
+        if slug=="banking-financial-intermediation-age-of-ai":
+            from PIL import Image
+            with Image.open(p.parent/"cover.jpg") as im:
+                w,h=im.size
+            check(meta.get("citation_publication_date")=="2026/12/10" and meta.get("article:published_time")=="2026-12-10","Banking citation and social dates")
+            check(meta.get("og:image")==canonical+"cover.jpg" and meta.get("og:image:width")==str(w) and meta.get("og:image:height")==str(h),"Banking social cover identity/dimensions")
+            check(any(a.get("src")==route+"cover.jpg" and a.get("width")==str(w) and a.get("height")==str(h) for a in page.elements("img")),"Banking cover dimensions")
+            check(any(a.get("href")=="https://orcid.org/0009-0006-1638-9614" for a in page.elements("a")),"Banking ORCID missing")
+            check(any(a.get("href")=="https://creativecommons.org/licenses/by/4.0/" and a.get("rel")=="license" for a in page.elements("a")),"Banking scoped licence missing")
+            raw=p.read_text()
+            check(raw.count('class="publication-finding"')==5 and "54 references" in raw,"Banking findings/reference count")
+            check("third-party" in raw.lower() and "separately controlled data" in raw and "statutory exceptions" in raw,"Banking scoped rights notice")
+            check("AI assistance was used in research support" in raw,"Banking AI-assistance disclosure")
+            check('datetime="2026-12-10">10 December 2026</time>' in raw and "Epistamate Research. 10 December 2026." in raw,"Banking visible date/citation")
+            check("citation_doi" not in meta,"Unexpected Banking DOI")
         if slug=="power-sector-ai-changing-economics-electricity":
             from PIL import Image
             for name, size in (("cover.jpg",(679,960)),("social.jpg",(1200,630))):
@@ -213,6 +228,11 @@ for slug,record in manifest.items():
             formatted=date.fromisoformat(release_date).strftime("%-d %B %Y")
             check(formatted in " ".join(doc[0].get_text().split()),"Release date mismatch: "+slug)
             check(not re.search(r'(?i)\b(?:author-review copy|prepared for author review|private candidate)\b',doc[0].get_text()),"Private wording on cover: "+slug)
+            if slug=="banking-financial-intermediation-age-of-ai":
+                check(doc.metadata.get("author")=="Abhishek Sinha","Banking PDF author")
+                check(formatted in " ".join(doc[-1].get_text().split()),"Banking publication-information date")
+                check("CC BY 4.0" in doc[-1].get_text(),"Banking PDF reuse notice")
+                check("9 December 2026" not in " ".join(doc[0].get_text().split()) and "9 December 2026" not in " ".join(doc[-1].get_text().split()),"Superseded date in Banking publication information")
             if slug=="power-sector-ai-changing-economics-electricity":
                 check(doc.metadata.get("author")=="Abhishek Sinha","Power Sector PDF author")
                 check("CC BY 4.0" in doc[-1].get_text(),"Power Sector PDF reuse notice missing")
@@ -221,6 +241,15 @@ for slug,record in manifest.items():
                 check("cannot be assessed solely through its deployment" in " ".join(doc[1].get_text().split()),"Approved AI perspective missing from PDF summary")
     n=next(x for x in graph(p.read_text()) if x.get("@type")=="Report")
     check(n.get("datePublished")==record.get("date","2026-12-04") and n.get("version")=="1.0" and n.get("numberOfPages")==record["pages"],"Landing metadata mismatch: "+slug)
+    if slug=="banking-financial-intermediation-age-of-ai":
+        rp=registry_by_id[slug]
+        check(rp["date"]==rp["editions"][0]["date"]==n["datePublished"]=="2026-12-10","Banking work, edition and structured dates")
+        check(n.get("name")==rp["title"] and n.get("alternativeHeadline")==rp["subtitle"] and n.get("inLanguage")=="en-GB","Banking title, subtitle and language")
+        check(n.get("publisher",{}).get("name")=="Epistamate Research" and n.get("license")=="https://creativecommons.org/licenses/by/4.0/" and "third-party" in n.get("copyrightNotice","").lower() and n.get("usageInfo")==rp["canonical_url"]+"#reuse","Banking imprint/rights metadata")
+        check(n.get("encoding",{}).get("contentUrl")==rp["canonical_url"]+"report.pdf" and n.get("url")==rp["canonical_url"],"Banking canonical/PDF metadata")
+        check(rp["industries"]==["Banking"] and rp["investigations"]==["banking-financial-intermediation"],"Banking discovery association")
+        check(latest_reports[0]["id"]==slug,"Banking must be latest research report")
+        check(rp["canonical_url"] in urls,"Banking sitemap membership")
 
 # Public navigation and canonical consistency: distinct canonical pages only in sitemap.
 footer_expected = [["/possibilities.html","Possibilities"],["/workshop.html","Workshop"],["/strategy.html","Strategy"],["/epistamate_demo.html","Research Workspace"],["/advisory.html","Advisory"],["/assurance.html","Assurance"],["/engine.html","How it works"],["/insights/research/","Research"],["/insights/","Insights"],["/about.html","About"],["mailto:hello@epistamate.com","Get in touch"]]
