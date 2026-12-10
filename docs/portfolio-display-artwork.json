@@ -1,0 +1,18 @@
+{
+  "insights/research/banking-financial-intermediation-age-of-ai/portfolio-cover.jpg": {
+    "sha256": "1fa9103e661663f709a31887c976a9b92128edf51456dc09d136d876b72dddad",
+    "svg_sha256": "345c817c5041fe50f7239653bb1e6708c6348d548b2bfcc16d0daad738cbb372",
+    "approved_cover_sha256": "ba0830b4b39fa8af36ebc6edfecae2da007590a126be2560a7e403c03d174788",
+    "width": 680,
+    "height": 896,
+    "purpose": "website portfolio presentation only"
+  },
+  "insights/research/power-sector-ai-changing-economics-electricity/portfolio-cover.jpg": {
+    "sha256": "313aaaff1b731e0ee310282384a722a6dffa9b1eb06b806197d3448756904ec8",
+    "svg_sha256": "9214ce3db8db73b8ed13cc34308c3f4e0358f18619ce9b62dfbd2ad47376f450",
+    "approved_cover_sha256": "5e71957559f051816761598897ae79bca2e3ed416543206972c05d8818c84319",
+    "width": 680,
+    "height": 896,
+    "purpose": "website portfolio presentation only"
+  }
+}
