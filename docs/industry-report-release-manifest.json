@@ -218,5 +218,43 @@
       "internal_links": 95,
       "external_links": 120
     }
+  },
+  "banking-financial-intermediation-age-of-ai": {
+    "title": "Banking and Financial Intermediation in the Age of AI",
+    "pages": 30,
+    "date": "2026-12-10",
+    "source_revision": "5735899dab27df8133be8a0bb5f366e09deb7c18",
+    "approved_manuscript_revision": "5735899dab27df8133be8a0bb5f366e09deb7c18",
+    "source_pdf_sha256": "7b083d688eeced5ce002089df011eaa52a6ce96fe7747a769271dfeff4fdfb3e",
+    "original_pdf_sha256": "7b083d688eeced5ce002089df011eaa52a6ce96fe7747a769271dfeff4fdfb3e",
+    "pdf_sha256": "7b083d688eeced5ce002089df011eaa52a6ce96fe7747a769271dfeff4fdfb3e",
+    "pdf_bytes": 828220,
+    "artwork": {
+      "cover.jpg": "ba0830b4b39fa8af36ebc6edfecae2da007590a126be2560a7e403c03d174788"
+    },
+    "qa": {
+      "assurance_repository": "abhishek-sinha-bgl/epistamate-article-research",
+      "assurance_revision": "5735899dab27df8133be8a0bb5f366e09deb7c18",
+      "assurance_path": "bfsi/publication/edition-1.0/Banking-edition-1.0-date-adjustment-2026-12-09.md",
+      "bookmarks": 41,
+      "internal_links": 72,
+      "external_links": 87,
+      "cover_size": [
+        893,
+        1263
+      ]
+    },
+    "git_blobs": {
+      "report.pdf": "d503f6efb21376c9f190bb89276a8dfd4ff3ba44",
+      "cover.jpg": "da7a769d46f09c3676751be83ddbe7717151c4b8"
+    },
+    "handoff_package": {
+      "file": "Banking-edition-1.0-website-handoff.zip",
+      "size_bytes": 657015,
+      "sha256": "6f3f380f5f224eca88093bfadddcffc8ee0fcbe9b8e1ab3d306a8a51b8a2fe1a",
+      "repository": "abhishek-sinha-bgl/epistamate-article-research",
+      "revision": "a50c6f794f7ef070ef4b67cc8cebc1be6f896721",
+      "path": "bfsi/publication/website-preparation-20261210/Banking-edition-1.0-website-handoff.zip"
+    }
   }
 }
