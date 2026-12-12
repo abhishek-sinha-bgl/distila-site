@@ -189,6 +189,11 @@ def build():
     nodes=graph(research);coll=next(n for n in nodes if n["@type"]=="CollectionPage")
     coll["hasPart"]=[{"@id":r["canonical_url"]+("#report" if r["type"]=="institutional_report" else "#publication")} for r in records if r["type"] in ("institutional_report","technical_paper")]
     nodes=[n for n in nodes if n.get("@type") not in ("Report","ScholarlyArticle")]
+    # Preserve existing embedded technical bibliographic metadata, now generated
+    # directly from the canonical corrected detail pages rather than a second inventory.
+    for p in d["publications"]:
+        if p["standing"]=="published" and p["type"]=="technical_paper":
+            nodes.append(entity_node(graph(files[p["source"]["path"]]),p))
     for path,html,ns in [("insights/research/index.html",research,nodes),("workshop.html",workshop,graph(workshop)),("possibilities.html",poss,graph(poss)),*[(x,READ(x),graph(READ(x))) for x in ("advisory.html","assurance.html","epistamate_demo.html","strategy.html","genai-control-evidence-review.html")]]:
         here=[o for o in offers if o["source_url"].split("#")[0]==ORIGIN+("/insights/research/" if path.startswith("insights") else "/"+path)]
         ids={o["source_url"].split("#")[0]+"#offering-"+o["id"] for o in here}
