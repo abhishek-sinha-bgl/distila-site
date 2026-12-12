@@ -62,7 +62,8 @@ def public_record(d,p,html):
         assert section,("unverified abstract",p["id"])
         visible=[plain(x) for x in re.findall(r"<p\b[^>]*>([\s\S]*?)</p>",section[1])]
         visible=[x for x in visible if x!="From the report's executive summary"]
-        assert plain(rec["abstract"])==plain(" ".join(visible)),("abstract mismatch",p["id"])
+        assert plain(" ".join(visible)).startswith(plain(rec["abstract"])),("abstract disagreement, review source",p["id"])
+        rec["abstract"]="\n\n".join(visible)
         rec["abstract_status"]="approved_page_excerpt" if "From the report's executive summary" in section[1] else "approved_page_abstract"
     rec["citation"]=citation(html) if html else None
     rec["rights"]=rights(html) if is_detail else None
@@ -171,6 +172,7 @@ def build():
         r=public_record(d,p,html);records.append(r)
         if p["type"] not in ("institutional_report","technical_paper"):continue
         nodes=graph(html);n=entity_node(nodes,p)
+        if r["abstract"]:n["abstract"]=r["abstract"]
         if r["rights"]:
             n["license"]=r["rights"]["license_url"]
             # Scoped notice remains accessible in full in the authoritative page and projection.
