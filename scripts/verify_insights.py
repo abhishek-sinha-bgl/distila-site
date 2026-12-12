@@ -98,7 +98,7 @@ for slug,doi in SLUGS.items():
             from PIL import Image
             for name, size in (("cover.jpg",(679,960)),("social.jpg",(1200,630))):
                 with Image.open(p.parent/name) as im: check(im.size==size,"Power Sector artwork dimensions: "+name)
-            check(any(a.get("src")==route+"cover.jpg" and a.get("width")=="679" and a.get("height")=="960" for a in page.elements("img")),"Power Sector cover dimensions")
+            check(any(a.get("src")==route+"portfolio-cover.jpg" and a.get("width")=="680" and a.get("height")=="896" for a in page.elements("img")),"Power Sector cover dimensions")
             check(meta.get("citation_publication_date")=="2026/12/09","Power Sector citation date")
             check(any(a.get("href")=="https://orcid.org/0009-0006-1638-9614" for a in page.elements("a")),"Power Sector ORCID missing")
             check(any(a.get("href")=="https://creativecommons.org/licenses/by/4.0/" and a.get("rel")=="license" for a in page.elements("a")),"Power Sector scoped licence missing")
@@ -106,7 +106,7 @@ for slug,doi in SLUGS.items():
             from PIL import Image
             with Image.open(p.parent/"cover.jpg") as cover:
                 check(cover.size==(680,896),"Oil and Gas cover dimensions differ from portfolio")
-            check(any(a.get("src")==route+"cover.jpg" and a.get("width")=="680" and a.get("height")=="896" for a in page.elements("img")),"Oil and Gas cover HTML dimensions differ from portfolio")
+            check(any(a.get("src")==route+"portfolio-cover.jpg" and a.get("width")=="680" and a.get("height")=="896" for a in page.elements("img")),"Oil and Gas cover HTML dimensions differ from portfolio")
 for p in (ROOT/"insights").rglob("*.html"):
     page=Page(p)
     for tag,a in page.tags:
