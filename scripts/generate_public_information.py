@@ -1,0 +1,198 @@
+"""Experimental public projection. Standard library only; no models, network or private sources."""
+from pathlib import Path
+from urllib.parse import urljoin
+from html import unescape
+import argparse, copy, hashlib, json, re, xml.etree.ElementTree as ET
+
+ROOT=Path(__file__).resolve().parents[1]
+ORIGIN="https://epistamate.com"
+PREFIX="/insights/public-information/v1/"
+BASELINE="2026-12-12"
+READ=lambda p:(ROOT/p).read_text(encoding="utf-8")
+J=lambda p:json.loads(READ(p))
+sha=lambda b:hashlib.sha256(b).hexdigest()
+plain=lambda s:re.sub(r"\s+"," ",unescape(re.sub(r"<[^>]+>"," ",s))).strip()
+SCRIPT=re.compile(r'<script type="application/ld\+json">([\s\S]*?)</script>')
+def graph(html):
+    m=SCRIPT.search(html)
+    if not m:return []
+    v=json.loads(m[1]);return v.get("@graph",[v])
+def write_graph(html,nodes):
+    # One existing JSON-LD graph per page; preserve all human-facing markup.
+    value={"@context":"https://schema.org","@graph":[{k:v for k,v in n.items() if k!="@context"} for n in nodes]}
+    tag='<script type="application/ld+json">'+json.dumps(value,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")+"</script>"
+    return SCRIPT.sub(lambda _:tag,html,count=1) if SCRIPT.search(html) else html.replace("</head>",tag+"</head>",1)
+def paragraphs(html):
+    return [plain(m) for m in re.findall(r"<p\b[^>]*>([\s\S]*?)</p>",html)]
+def paragraph(html,needle):
+    hits=[x for x in paragraphs(html) if needle in x]
+    if not hits:raise ValueError("missing approved paragraph: "+needle)
+    return hits[0]
+def citation(html):
+    m=re.search(r"<dt>Suggested citation</dt>\s*<dd>([\s\S]*?)</dd>",html)
+    if m:return plain(m[1])
+    return next((p.removeprefix("Suggested citation:").strip() for p in paragraphs(html) if p.startswith("Suggested citation:")),None)
+def rights(html):
+    p=next((x for x in paragraphs(html) if x.startswith("Reuse:")),None)
+    if not p:return None
+    m=re.search(r'<a\b[^>]*rel="license"[^>]*href="([^"]+)"',html)
+    if not m:m=re.search(r'<a\b[^>]*href="([^"]+)"[^>]*rel="license"',html)
+    if not m:raise ValueError("visible reuse without explicit licence link")
+    return {"notice":p,"license_url":m[1]}
+def entity_node(nodes,p):
+    return next((n for n in nodes if n.get("@type") in ("Report","ScholarlyArticle","Article","BlogPosting") and (n.get("url")==p["canonical_url"] or n.get("@id","").split("#")[0]==p["canonical_url"])),None)
+def date_precision(d):return "day" if d and len(d)==10 else "month" if d else None
+def public_person(d,key):
+    v=d["people"][key];return {"name":v["name"],**({"orcid":v["orcid"]} if v.get("orcid") else {})}
+def public_record(d,p,html):
+    nodes=graph(html); n=entity_node(nodes,p) or {}
+    is_detail=p["type"] in ("institutional_report","technical_paper")
+    if is_detail:
+        assert n.get("name")==p["title"],p["id"]
+        assert n.get("datePublished")==p["date"],p["id"]
+    rec={k:copy.deepcopy(p[k]) for k in ("id","type","standing","title","summary","canonical_url","industries","themes","enterprises","investigations","series")}
+    rec["publication_date"]=p["date"];rec["date_precision"]=date_precision(p["date"])
+    rec["authors"]=[public_person(d,a) for a in p["authors"]]
+    rec["publisher"]=n.get("publisher",{}).get("name",d["publishers"][p["publisher"]]["name"]) if isinstance(n.get("publisher",{}),dict) else d["publishers"][p["publisher"]]["name"]
+    if p.get("subtitle"):rec["subtitle"]=p["subtitle"]
+    rec["abstract"]=n.get("abstract") if is_detail else None
+    rec["abstract_status"]="approved_page_metadata" if rec["abstract"] else "not_available_in_projection"
+    rec["citation"]=citation(html) if html else None
+    rec["rights"]=rights(html) if is_detail else None
+    rec["review_status"]=p.get("publication_status") or n.get("creativeWorkStatus")
+    rec["material_qualifications"]=[]  # Only verbatim public scope/findings notes; absence is not absence of limitations.
+    if is_detail:
+        for section in re.findall(r'<section\b[^>]*>[\s\S]*?</section>',html):
+            heading=re.search(r"<h2\b[^>]*>([\s\S]*?)</h2>",section)
+            if heading and re.search(r"scope|limitations|read the full analysis|what this.*establish",plain(heading[1]),re.I):
+                for para in paragraphs(section):
+                    if not re.search(r"^(Suggested citation:|Reuse:|Read or download|AI assistance|Research and editorial)",para):rec["material_qualifications"].append(para)
+        rec["material_qualifications"]=list(dict.fromkeys(rec["material_qualifications"]))
+    rec["editions"]=[]
+    for e in p.get("editions",[]):
+        edition={k:e[k] for k in ("id","label","date","doi","external_url") if k in e}
+        edition["date_precision"]=date_precision(e.get("date"))
+        edition["artifacts"]=[]
+        for a in e.get("artifacts",[]):
+            art={"id":a["id"],"standing":a["standing"]}
+            if a["standing"]=="current":
+                manifest=J(a["manifest"])[a["key"]];b=(ROOT/a["path"]).read_bytes()
+                assert sha(b)==manifest["pdf_sha256"],a["id"]
+                art.update(url=urljoin(ORIGIN,"/"+a["path"]),sha256=sha(b),bytes=len(b),media_type="application/pdf",pages=manifest["pages"])
+            edition["artifacts"].append(art)
+        rec["editions"].append(edition)
+    if rec["editions"]:rec["current_edition_id"]=rec["editions"][0]["id"]
+    if p["type"]=="institutional_report":
+        folder=(ROOT/p["source"]["path"]).parent
+        cover=folder/"portfolio-cover.jpg"
+        if not cover.exists():cover=folder/"cover.jpg"
+        rec["presentation"]={"cover_url":urljoin(ORIGIN,"/"+cover.relative_to(ROOT).as_posix()),"cover_sha256":sha(cover.read_bytes())}
+    return rec
+
+def offerings(research,workshop,possibilities):
+    src=ORIGIN+"/insights/research/#commissioned-research"
+    section=research[research.index('id="commissioned-research"'):research.index("</section>",research.index('id="commissioned-research"'))]
+    condition=paragraph(section,"Scope, deliverables, commercial terms")
+    items=[]
+    for slug,title in [("commissioned-research","Commissioned enterprise research"),("research-partnership","Enterprise research partnership")]:
+        m=re.search(r"<h3>"+re.escape(title)+r"</h3>([\s\S]*?)</article>",section)
+        assert m
+        pp=paragraphs(m[1])
+        items.append(dict(id=slug,name=title,status="offered_subject_to_agreement",description=pp[0],indicative_arrangements=pp[1],conditions=condition,source_url=src,enquiry_email="hello@epistamate.com",enquiry_subject="Commissioned enterprise research"))
+    items.append(dict(id="workshop",name="Organisational Intelligence Workshop",status="pilot_enquire",description=paragraph(workshop,"five-day, facilitator-led workshop"),indicative_arrangements=paragraph(workshop,"Group and individual learning reports"),conditions="Enquire to confirm availability and arrangements; no booking or price commitment.",source_url=ORIGIN+"/workshop.html",enquiry_email="hello@epistamate.com",enquiry_subject="Organisational Intelligence Workshop"))
+    items.append(dict(id="reasoning-view",name="Reasoning View",status="evolving_approach_enquire",description=paragraph(possibilities,"What if your next report carried its reasoning"),indicative_arrangements=paragraph(possibilities,"One useful companion."),conditions="An exploratory professional conversation, not an available automated document processing service.",source_url=ORIGIN+"/possibilities.html",enquiry_email="hello@epistamate.com",enquiry_subject="Exploring a Reasoning View"))
+    return items
+
+def compare(old,new):
+    """Comparison of observed snapshots, not reconstruction of unknown historic releases."""
+    o={p["id"]:p for p in old["publications"]};n={p["id"]:p for p in new["publications"]};out=[]
+    for id,p in n.items():
+        q=o.get(id)
+        if not q:out.append((id,"new_publication"));continue
+        if p.get("current_edition_id")!=q.get("current_edition_id"):
+            out.append((id,"edition_changed_review_substance"))
+        elif p["editions"]!=q["editions"]:out.append((id,"artifact_or_edition_metadata_changed_review_reason"))
+        if p.get("presentation")!=q.get("presentation"):out.append((id,"presentation_changed"))
+        excluded={"editions","current_edition_id","presentation"}
+        if {k:v for k,v in p.items() if k not in excluded}!={k:v for k,v in q.items() if k not in excluded}:
+            out.append((id,"public_metadata_changed"))
+    for id in o.keys()-n.keys():out.append((id,"no_longer_listed_review_standing"))
+    if old["relationships"]!=new["relationships"]:out.append(("collection","relationships_changed"))
+    return sorted(out)
+
+def atom(snapshot,previous=None):
+    # Baseline inventory notices explicitly not dated historical publication events.
+    ns="http://www.w3.org/2005/Atom";ET.register_namespace("",ns)
+    f=ET.Element("{"+ns+"}feed")
+    def put(parent,key,value,**attrs):
+        e=ET.SubElement(parent,"{"+ns+"}"+key,attrs);e.text=value;return e
+    observed=snapshot["observed_on"]+"T00:00:00Z"
+    put(f,"id",ORIGIN+PREFIX+"updates.atom");put(f,"title","Epistamate published research: observed changes")
+    put(f,"updated",observed);put(f,"subtitle","Snapshot observation date, day precision; not exact publication time. Baseline entries are inventory, not newly published events.")
+    put(f,"link",None,rel="self",href=ORIGIN+PREFIX+"updates.atom")
+    put(f,"link",None,rel="alternate",href=ORIGIN+"/insights/research/")
+    author=put(f,"author",None);put(author,"name","Epistamate Research")
+    by={x["id"]:x for x in snapshot["publications"]}
+    events=compare(previous,snapshot) if previous else [(id,"baseline_inventory") for id in by]
+    for id,kind in events:
+        p=by.get(id);e=put(f,"entry",None)
+        key=sha(json.dumps([id,kind,p or None,snapshot["observed_on"]],sort_keys=True).encode())[:24]
+        put(e,"id",ORIGIN+PREFIX+"updates.atom#"+key)
+        put(e,"title",kind.replace("_"," ")+": "+(p["title"] if p else id))
+        put(e,"updated",observed);put(e,"category",None,term=kind)
+        put(e,"link",None,rel="alternate",href=p["canonical_url"] if p else ORIGIN+"/insights/publications/")
+        put(e,"summary",("Registered publication date: "+p["publication_date"]+". "+p["summary"]) if p else "Check authoritative collection and standing.")
+    return ET.tostring(f,encoding="unicode",xml_declaration=True)+"\n"
+
+def build():
+    d=J("data/publications.json")
+    files={};records=[]
+    for p in sorted(d["publications"],key=lambda x:x["id"]):
+        if p["standing"]!="published":continue
+        html=READ(p["source"]["path"]) if not p["source"].get("repository") else ""
+        r=public_record(d,p,html);records.append(r)
+        if p["type"] not in ("institutional_report","technical_paper"):continue
+        nodes=graph(html);n=entity_node(nodes,p)
+        if r["rights"]:
+            n["license"]=r["rights"]["license_url"]
+            # Scoped notice remains accessible in full in the authoritative page and projection.
+            if "copyrightNotice" not in n:n["copyrightNotice"]=r["rights"]["notice"]
+        if r["review_status"]:n["creativeWorkStatus"]=r["review_status"]
+        # Link explicit relationship targets via WebPage.relatedLink, not citation/corroboration.
+        peers=[next(x["canonical_url"] for x in d["publications"] if x["id"]==(rel["to"] if rel["from"]==p["id"] else rel["from"])) for rel in d["relationships"] if p["id"] in (rel["from"],rel["to"])]
+        pid=p["canonical_url"]+"#page"
+        nodes=[x for x in nodes if x.get("@id")!=pid]
+        nodes.append({"@type":"WebPage","@id":pid,"url":p["canonical_url"],"mainEntity":{"@id":n["@id"]},**({"relatedLink":peers} if peers else {})})
+        files[p["source"]["path"]]=write_graph(html,nodes)
+    research=READ("insights/research/index.html");workshop=READ("workshop.html");poss=READ("possibilities.html")
+    offers=offerings(research,workshop,poss)
+    nodes=graph(research);coll=next(n for n in nodes if n["@type"]=="CollectionPage")
+    coll["hasPart"]=[{"@id":r["canonical_url"]+("#report" if r["type"]=="institutional_report" else "#publication")} for r in records if r["type"] in ("institutional_report","technical_paper")]
+    for path,html,ns in [("insights/research/index.html",research,nodes),("workshop.html",workshop,graph(workshop)),("possibilities.html",poss,graph(poss))]:
+        here=[o for o in offers if o["source_url"].split("#")[0]==ORIGIN+("/insights/research/" if path.startswith("insights") else "/"+path)]
+        ids={o["source_url"].split("#")[0]+"#offering-"+o["id"] for o in here}
+        ns=[n for n in ns if n.get("@id") not in ids]
+        for o in here:
+            # Describe an evolving concept as WebPage, not an offered transactional Service.
+            ns.append({"@type":"WebPage" if o["status"]=="evolving_approach_enquire" else "Service","@id":o["source_url"].split("#")[0]+"#offering-"+o["id"],"name":o["name"],"url":o["source_url"],"description":" ".join([o["description"],o["indicative_arrangements"],o["conditions"]]),**({"provider":{"@id":ORIGIN+"/#organization"}} if o["status"]!="evolving_approach_enquire" else {})})
+        files[path]=write_graph(html,ns)
+    ids={r["id"] for r in records}
+    inv={x for r in records for x in r["investigations"]};ser={x for r in records for x in r["series"]}
+    snapshot={"schema_version":"1.0-experimental","observed_on":BASELINE,"scope":d["scope"],"publications":records,"investigations":[{"id":x["id"],"label":x["label"]} for x in d["investigations"] if x["id"] in inv],"series":[{"id":x["id"],"label":x["label"]} for x in d["series"] if x["id"] in ser],"relationships":[{k:r[k] for k in ("from","to","type","reason") if k in r} for r in d["relationships"] if r["from"] in ids and r["to"] in ids]}
+    return files,snapshot,offers
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument("--check",action="store_true");parser.add_argument("--previous");parser.add_argument("--observed-on",default=BASELINE);a=parser.parse_args()
+    files,snapshot,offers=build();snapshot["observed_on"]=a.observed_on
+    assert re.fullmatch(r"\d{4}-\d\d-\d\d",a.observed_on)
+    folder=PREFIX.lstrip("/")
+    files[folder+"publications.json"]=json.dumps(snapshot,ensure_ascii=False,indent=2)+"\n"
+    files[folder+"offerings.json"]=json.dumps({"schema_version":"1.0-experimental","offerings":offers},ensure_ascii=False,indent=2)+"\n"
+    files[folder+"updates.atom"]=atom(snapshot,json.loads(Path(a.previous).read_text()) if a.previous else None)
+    files["llms.txt"]="# Epistamate\n\n> Independent evidence-led research and professional exploration. Published information only; authoritative editorial representations remain the linked pages.\n\n## Research\n- [Research](https://epistamate.com/insights/research/)\n- [Catalogue](https://epistamate.com/insights/publications/)\n- [Public information](https://epistamate.com"+PREFIX+"publications.json)\n- [Observed publication changes](https://epistamate.com"+PREFIX+"updates.atom)\n\n## Professional offerings\n- [Offering information](https://epistamate.com"+PREFIX+"offerings.json)\n- [Workshop](https://epistamate.com/workshop.html)\n- [How it works](https://epistamate.com/engine.html)\n- [About](https://epistamate.com/about.html)\n"
+    for path,content in files.items():
+        dest=ROOT/path
+        if a.check:assert dest.read_text()==content,"stale "+path
+        else:dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(content,encoding="utf-8")
+    print("PASS" if a.check else "GENERATED",len(snapshot["publications"]),"works;",len(offers),"offerings;",len(files),"outputs")
+if __name__=="__main__":main()
