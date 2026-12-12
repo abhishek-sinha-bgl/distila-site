@@ -71,7 +71,10 @@ with sync_playwright() as p:
                 if nav_about.count()!=1: failures.append({"about_nav":name,"device":device,"count":nav_about.count()})
                 if name=="about":
                     if metrics["h1"]!="The enterprise is never quite finished" or metrics["canonical"]!="https://epistamate.com/about.html": failures.append({"about_identity":device})
-                    if page.locator("main article a").count()!=6 or page.locator('.nav-links a[aria-current="page"][href="/about.html"]').count()!=1: failures.append({"about_links":device})
+                    expected_about_links=["https://abhishek-sinha-bgl.github.io/about.html","https://www.linkedin.com/in/abhishek-sinha-bgl","https://orcid.org/0009-0006-1638-9614","https://www.thinkers360.com/tl/profiles/view/33650","/insights/research/"]
+                    actual_about_links=page.locator("main article a").evaluate_all("(els)=>els.map(a=>a.getAttribute('href'))")
+                    if actual_about_links!=expected_about_links or page.locator('.nav-links a[aria-current="page"][href="/about.html"]').count()!=1: failures.append({"about_links":device,"actual":actual_about_links})
+                    if "My professional experience shapes the inquiry, while AI helps me explore unfamiliar possibilities, challenge interpretations and reconsider my own understanding." not in page.locator("main article").inner_text(): failures.append({"about_accepted_text":device})
                     if page.locator(".professional-profiles a").evaluate_all("(els)=>els.map(a=>a.getAttribute('href'))")!=["https://www.linkedin.com/in/abhishek-sinha-bgl","https://orcid.org/0009-0006-1638-9614","https://www.thinkers360.com/tl/profiles/view/33650"]: failures.append({"professional_profiles":device})
                     if errors: failures.append({"about_page_errors":device,"errors":errors})
                 footer_links=page.locator('.footer-links a')
