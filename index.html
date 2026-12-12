@@ -4,207 +4,16 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>Epistamate — Explore, Judge and Reconsider as the Enterprise Changes</title>
-<meta name="description" content="Explore how AI changes an industry's capabilities and economics, and what that means for your organisation. Epistamate connects outside-in research, facilitated exploration and decision continuity.">
-<meta name="keywords" content="organisational intelligence, AI enterprise adaptation, executive workshop, decision continuity, research workspace, AI assurance, professional reasoning">
+<meta name="description" content="Independent enterprise research and commissioned investigations into changing economic possibilities, capabilities and strategic choices.">
+
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://epistamate.com/">
-<meta property="og:title" content="Epistamate — Explore, Judge and Reconsider as the Enterprise Changes"><meta property="og:description" content="Explore how AI changes an industry's capabilities and economics, and what that means for your organisation. Epistamate connects outside-in research, facilitated exploration and decision continuity."><meta property="og:type" content="website"><meta property="og:url" content="https://epistamate.com/"><meta property="og:image" content="https://epistamate.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://epistamate.com/og-image.jpg">
+<meta property="og:title" content="Epistamate — Explore, Judge and Reconsider as the Enterprise Changes"><meta property="og:description" content="Independent enterprise research and commissioned investigations into changing economic possibilities, capabilities and strategic choices."><meta property="og:type" content="website"><meta property="og:url" content="https://epistamate.com/"><meta property="og:image" content="https://epistamate.com/og-image.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://epistamate.com/og-image.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/distilapp.css">
-<style>
-  .hero-proof,.app-grid,.diff-grid,.proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-m)}
-  .home-proof-detail{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .home-persona-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .home-product-shot{margin:var(--space-l) 0 0;border:1px solid var(--border);border-radius:var(--radius-m);background:var(--paper);overflow:hidden;box-shadow:0 12px 32px rgba(15,15,15,.045)}
-  .home-product-shot img{display:block;width:100%;height:auto}
-  .home-product-shot figcaption{padding:.85rem 1rem;border-top:1px solid var(--border);font-size:.82rem;line-height:1.55;color:var(--ink-3)}
-  .home-product-shot figcaption strong{color:var(--ink)}
-  .hero-proof{max-width:980px;margin:var(--space-xl) auto 0}
-  .hero-proof>div,.app-card,.diff-card,.proof-card{border:1px solid var(--border);border-radius:var(--radius-m);padding:var(--space-l);background:var(--paper-2)}
-  .hero-proof>div{border-top:3px solid var(--accent)}
-  .hero-proof strong{display:block;font-family:var(--font-display);font-size:1.2rem;margin-bottom:5px}
-  .hero-proof span,.app-card p,.diff-card p,.proof-card p{font-size:.9rem;color:var(--ink-3);line-height:1.65}
-  .app-card{display:flex;flex-direction:column;min-height:310px}
-  .offer-strip .app-card{min-height:0;padding:1.15rem 1.25rem}
-  .offer-strip .app-card p{font-size:.84rem;line-height:1.5}
-  .offer-strip .app-card h3{font-size:1.15rem;margin-bottom:.45rem}
-  .offer-strip .app-card .label{margin-bottom:.45rem}
-  .offer-strip .app-links{padding-top:.7rem}
-  .faq-list{max-width:900px;margin-top:var(--space-xl);border-top:1px solid var(--border)}
-  .faq-list details{border-bottom:1px solid var(--border);padding:.9rem 0}
-  .faq-list summary{cursor:pointer;font-weight:600;color:var(--ink);list-style:none;padding-right:2rem;position:relative}
-  .faq-list summary::-webkit-details-marker{display:none}
-  .faq-list summary::after{content:"+";position:absolute;right:0;top:-.1rem;font:400 1.3rem var(--font-mono);color:var(--ink-4)}
-  .faq-list details[open] summary::after{content:"–"}
-  .faq-list details p{max-width:760px;margin-top:.55rem;font-size:.9rem;line-height:1.65;color:var(--ink-3)}
-  .app-card .label,.diff-card .label,.proof-card .label{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:var(--space-s)}
-  .app-card h3,.diff-card h3,.proof-card h3{margin-bottom:var(--space-s)}
-  .app-card .app-links{margin-top:auto;padding-top:var(--space-m);display:flex;gap:12px;flex-wrap:wrap}
-  .app-card .app-links a{font-size:.86rem;color:var(--accent);border-bottom:1px solid rgba(200,67,47,.25)}
-  .diff-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .continuity-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--space-s);margin-top:var(--space-xl)}
-  .continuity-flow>div{min-width:0;border:1px solid var(--border);border-radius:var(--radius-m);background:var(--paper);padding:var(--space-m)}
-  .continuity-flow .label{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:var(--space-s)}
-  .continuity-flow strong{display:block;font-family:var(--font-display);font-size:1.05rem;margin-bottom:5px}
-  .continuity-flow span{font-size:.8rem;line-height:1.55;color:var(--ink-3)}
-  .continuity-note{margin-top:var(--space-l);border-left:3px solid var(--accent);padding:var(--space-s) var(--space-m);color:var(--ink-3);line-height:1.7}
-  .control-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-top:var(--space-xl)}
-  .source-flow{display:grid;grid-template-columns:1.25fr .95fr .95fr 1.1fr .9fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:var(--space-xl)}
-  .source-flow>div{background:var(--paper);padding:var(--space-m);min-width:0}
-  .source-flow strong{display:block;font-family:var(--font-display);font-size:1.02rem;margin-bottom:6px}
-  .source-flow span{font-size:.79rem;color:var(--ink-3);line-height:1.5}
-  .source-flow .flow-arrow{display:block;font:500 .68rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-  .control-strip>div{background:var(--paper);padding:var(--space-m)}
-  .control-strip strong{display:block;font-family:var(--font-display);font-size:1rem;margin-bottom:6px}
-  .control-strip span{font-size:.78rem;color:var(--ink-3);line-height:1.5}
-  @media(max-width:980px){.diff-grid,.control-strip,.source-flow,.continuity-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  .home-page .hero{padding-top:1.45rem;padding-bottom:1.25rem}
-  .home-page #applications .section-inner{padding-top:3.25rem}
-  .home-page .hero .hero-eyebrow{margin-bottom:.45rem}
-  .home-page .hero .hero-h1{font-size:clamp(2.8rem,4.45vw,3.65rem);line-height:1.02;margin-bottom:.7rem}
-  .home-page .hero .stakes-block{margin-bottom:.35rem;padding:.7rem 1.1rem}
-  .home-page .hero .stakes-block p{font-size:.9rem;line-height:1.32}
-  .home-page .hero .stakes-block p+p{margin-top:.6rem}
-  .home-page .hero .hero-proof{margin-top:.35rem}
-  .home-page .hero .hero-proof>div{padding:.9rem 1rem}
-  .home-page .hero .hero-proof strong{font-size:1.08rem;margin-bottom:3px}
-  .home-page .hero .hero-proof span{font-size:.84rem;line-height:1.5}
-  .home-page .hero .hero-ctas{margin-top:.7rem!important}
-  .engagement-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-m)}
-  @media(max-width:720px){
-    .engagement-paths{grid-template-columns:1fr}
-    .hero-proof,.app-grid,.proof-grid,.diff-grid,.control-strip,.source-flow,.home-proof-detail,.home-persona-grid,.continuity-flow{grid-template-columns:1fr}.app-card{min-height:0}
-    .home-page .hero{padding-top:2.4rem;padding-bottom:2.5rem}
-    .home-page .nav-logo>span:last-child{display:none}
-    .home-page .nav-cta{padding:7px 10px;font-size:.76rem}
-    .home-page .nav-toggle{margin-left:.5rem}
-    .home-page .hero,.home-page .stakes-block,.home-page .hero-proof{width:100%;max-width:100%}
-    .home-page .hero-proof>div{min-width:0}
-  }
-  .possibility-stories{display:grid;gap:1.25rem;margin-top:2rem}
-  .possibility-story{border:1px solid var(--border);border-radius:var(--radius-m);background:var(--paper-2);padding:clamp(1rem,3vw,2rem)}
-  .possibility-heading{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.2rem}
-  .possibility-heading .label{font:500 .68rem var(--font-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:.45rem}
-  .possibility-heading h3{font-family:var(--font-display);font-size:clamp(1.35rem,2.6vw,1.9rem);margin-bottom:.35rem}
-  .possibility-heading p,.story-payoff{color:var(--ink-3);line-height:1.65}
-  .possibility-number{font:500 .75rem var(--font-mono);color:var(--accent);border:1px solid var(--border);border-radius:50%;width:2rem;height:2rem;flex-shrink:0;display:grid;place-items:center}
-  .possibility-visual{display:grid;gap:.75rem;margin:1rem 0}
-  .possibility-visual.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .signal-card,.report-card{border:1px solid var(--border);background:var(--paper);border-radius:var(--radius-m);padding:1rem;display:flex;flex-direction:column;gap:.5rem;min-width:0}
-  .signal-card strong,.report-card strong{font-size:.95rem}
-  .signal-card span,.report-card>span{font-size:.84rem;color:var(--ink-3);line-height:1.5}
-  .signal-icon{font-size:1.3rem!important;color:var(--accent)!important}
-  .possibility-convergence{text-align:center;color:var(--ink-3);font:.75rem var(--font-mono);padding:.35rem}
-  .possibility-convergence span{color:var(--accent)}
-  .possibility-question{border-left:3px solid var(--accent);padding:1rem 1.25rem;background:var(--paper)}
-  .possibility-question p{margin:.4rem 0;line-height:1.55}
-  .possibility-question small{color:var(--ink-3)}
-  .reporting-visual{max-width:750px;margin:1.25rem auto}
-  .report-card strong{display:flex;justify-content:space-between;gap:1rem;align-items:center}
-  .status-good{color:#20754b;font:.72rem var(--font-mono)}
-  .report-bridge{text-align:center;font:.75rem var(--font-mono);color:var(--ink-3);padding:.3rem}
-  .warning-card{border-left:3px solid var(--accent)}
-  .learning-visual{grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:stretch}
-  .loop-arrow{align-self:center;color:var(--accent);font-size:1.25rem}
-  .next-deal{border-color:var(--accent)}
-  .story-payoff{margin-top:1rem}
-  .story-payoff strong{color:var(--ink)}
-  .possibility-invitation{margin-top:2.5rem;padding:clamp(1.25rem,3vw,2.5rem);border:1px solid var(--border);border-radius:var(--radius-m);background:var(--paper)}
-  .possibility-invitation p{max-width:850px;line-height:1.7;margin:.8rem 0}
-  @media(max-width:800px){.learning-visual{grid-template-columns:1fr 1fr}.loop-arrow{display:none}}
-  @media(max-width:600px){.possibility-visual.three{grid-template-columns:1fr}.learning-visual{grid-template-columns:1fr 1fr}.possibility-heading{gap:.65rem}.report-card strong{flex-wrap:wrap}}
-  .story-art{margin:1.3rem 0;border-radius:16px;overflow:hidden;padding:clamp(.35rem,1.5vw,1rem);border:1px solid var(--border)}
-  .story-art svg{display:block;width:100%;height:auto}
-  .art-connections{background:#f5e9df}.art-depth{background:#e8f0eb}.art-loop{background:#e7f0f3}
-  .possibility-story:nth-child(1){border-top:5px solid #b96348}
-  .possibility-story:nth-child(2){border-top:5px solid #3a926e}
-  .possibility-story:nth-child(3){border-top:5px solid #4d8d9a}
-  .possibility-story:nth-child(2) .possibility-number,.possibility-story:nth-child(2) .label{color:#317c60}
-  .possibility-story:nth-child(3) .possibility-number,.possibility-story:nth-child(3) .label{color:#356e7d}
-  @media(max-width:600px){.story-art{margin:1rem -.2rem;padding:.15rem}.story-art svg{min-height:145px}.possibility-story{padding:1.05rem}}
 
-  .pattern-intro{margin:2.4rem 0 3.2rem;padding:clamp(1.4rem,4vw,3rem);border:1px solid var(--border);border-radius:18px;background:var(--paper-2)}
-  .pattern-intro h3{font-family:var(--font-display);font-size:clamp(1.8rem,3.3vw,3rem);line-height:1.15;font-weight:400;max-width:800px;margin:.7rem 0 1rem}
-  .pattern-intro p{max-width:820px;color:var(--ink-3);line-height:1.7}
-  .pattern-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:1.6rem 0}
-  .pattern-flow>div{padding:1.15rem .8rem;border-radius:10px;background:var(--paper);border-top:3px solid var(--accent)}
-  .pattern-flow strong{display:block;font-size:.94rem}.pattern-flow span{display:block;font-size:.78rem;color:var(--ink-3);margin-top:.4rem}
-  .reasoning-routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:1.5rem 0}
-  .reasoning-route{min-width:0;background:var(--paper);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
-  .reasoning-route .label{display:block;font:500 .67rem var(--font-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:.65rem}
-  .reasoning-route h4{font-family:var(--font-display);font-size:1.35rem;font-weight:400;line-height:1.24;margin:0 0 .65rem}
-  .reasoning-route p{font-size:.9rem;line-height:1.6;margin:0}
-  .pattern-intro .reasoning-outcome{border-left:3px solid var(--accent);padding:.2rem 0 .2rem 1rem;margin:1.4rem 0}
-  .pattern-intro .reasoning-action{margin:1rem 0 0;font-size:.93rem}
-  .reasoning-action a{color:var(--accent);text-decoration:underline;text-underline-offset:4px;font-weight:600}
-  @media(max-width:700px){.reasoning-routes{grid-template-columns:1fr}.reasoning-route{padding:1rem}}
-  .editorial-feature{margin:3.3rem 0;padding:clamp(1.4rem,4vw,2.8rem);border-radius:16px;border:1px solid var(--border);background:#e7eee8}
-  .editorial-feature h3{font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,4vw,3.3rem);margin:.5rem 0 1rem}
-  .editorial-feature p{max-width:740px;line-height:1.7;color:#35544b}.editorial-feature a{display:inline-block;margin-top:.6rem;font-weight:600;color:#24594b}
-  .proof-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:2.2rem 0}
-  .proof-routes a{display:block;text-decoration:none;border:1px solid var(--border);border-radius:12px;padding:1.2rem;background:var(--paper-2)}
-  .proof-routes strong{display:block;margin-bottom:.4rem}.proof-routes span{font-size:.85rem;color:var(--ink-3);line-height:1.5}
-  @media(max-width:700px){.pattern-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.proof-routes{grid-template-columns:1fr}}
-
-  .enterprise-context{max-width:990px;margin:var(--space-l) 0;padding:1rem 1.3rem;border-left:3px solid var(--accent);background:var(--paper-2)}
-  .enterprise-context p{max-width:880px;color:var(--ink-3);line-height:1.65;font-size:.94rem}
-  .enterprise-context-links{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.75rem;font-size:.86rem}
-  .enterprise-context-links a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-  .back-to-top{position:fixed;right:1.2rem;bottom:1.2rem;z-index:20;padding:.65rem .85rem;border:1px solid var(--border);border-radius:999px;background:var(--paper);color:var(--ink);box-shadow:0 6px 22px rgba(0,0,0,.09);font:500 .8rem var(--font-mono);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
-  .back-to-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
-  .back-to-top:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-  @media(max-width:720px){.enterprise-context{padding:.85rem 1rem}.back-to-top{right:.7rem;bottom:.7rem}}
-  @media(prefers-reduced-motion:reduce){.back-to-top{transition:none}}
-
-.decision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.4rem 0}.decision-cell{background:var(--paper);border:1px solid var(--border);border-radius:12px;padding:1.5rem}.decision-cell h3{font-family:var(--font-display);font-size:1.65rem;font-weight:400;line-height:1.2;margin:.4rem 0 .6rem}.decision-cell p{font-size:.93rem;color:var(--ink-3);line-height:1.65}.decision-emphasis{padding:1.4rem 1.6rem;border-left:4px solid var(--accent);background:var(--paper-2);margin:1.4rem 0;line-height:1.7}.decision-hero{padding-bottom:2.5rem}.decision-hero .hero-h1{max-width:1060px;font-size:clamp(2.8rem,5vw,4.6rem);line-height:1.05}.decision-hero .hero-h1 em{color:var(--accent)}.decision-text{max-width:920px;line-height:1.7;font-size:1.07rem;color:var(--ink-3)}.decision-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.5rem 0}.decision-flow>div{padding:1.3rem;border:1px solid var(--border);background:var(--paper);border-radius:12px}.decision-flow strong{display:block;margin-bottom:.5rem}.decision-flow p{color:var(--ink-3);font-size:.87rem;line-height:1.6}.decision-badge{font:500 .7rem var(--font-mono);color:var(--accent);letter-spacing:.07em;text-transform:uppercase}.decision-cta{margin:2rem 0;padding:2rem;background:var(--ink);color:var(--paper);border-radius:14px}.decision-cta h2{color:var(--paper)}.decision-cta p{color:#e0e2e3;line-height:1.65;margin:1rem 0}.decision-inline a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}.decision-note{font-size:.8rem;color:var(--ink-3)}@media(max-width:780px){.decision-grid,.decision-flow{grid-template-columns:1fr}.decision-cell{padding:1.15rem}.decision-hero .hero-h1{font-size:clamp(2.3rem,9vw,3.3rem)}}
-.home-page .hero.decision-hero .hero-h1{font-size:1rem;max-width:1120px;line-height:1.12}.home-page .hero.decision-hero .decision-context-line{display:block;font-size:clamp(1.75rem,2.9vw,2.75rem);font-weight:400;line-height:1.16}.home-page .hero.decision-hero .decision-question-line{display:block;margin-top:.4em;font-size:clamp(2.25rem,4.5vw,4.15rem);line-height:1.07}.home-page .hero.decision-hero{padding-top:clamp(2.25rem,4vw,3.6rem);padding-bottom:2.35rem}.home-page .hero .decision-text{font-size:1.1rem;line-height:1.65;max-width:960px}.home-page .hero .hero-ctas{margin-top:1.2rem!important}.home-page .section-inner{padding-top:2.6rem;padding-bottom:2.6rem}
-@media(max-width:720px){.home-page .hero.decision-hero .hero-h1{font-size:1rem}.home-page .hero.decision-hero .decision-context-line{font-size:clamp(1.6rem,6.2vw,2.15rem)}.home-page .hero.decision-hero .decision-question-line{font-size:clamp(2rem,7.2vw,2.65rem)}}
-
-/* Expression-led homepage: 25 October 2026 */
-.home-page .hero.expression-hero{padding-top:clamp(2rem,4vw,3.4rem);padding-bottom:2rem}
-.expression-hero .hero-h1{max-width:1060px;margin-bottom:1.25rem}
-.expression-hero .decision-text{max-width:960px}
-.expression-hero .hero-ctas{margin-top:1.5rem!important}
-.expression-status{margin:1rem 0 0;font-size:.8rem;color:var(--ink-3);line-height:1.6}
-.expression-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-m);margin-top:var(--space-xl)}
-.expression-card{display:flex;flex-direction:column;gap:.6rem;border:1px solid var(--border);border-top:4px solid var(--accent);border-radius:var(--radius-m);padding:clamp(1.2rem,2vw,1.8rem);background:var(--paper-2);min-width:0}
-.expression-card:nth-child(2){border-top-color:#3a926e}
-.expression-card:nth-child(3){border-top-color:#4d8d9a}
-.expression-card .label,.foundation-steps .label,.review-label{font:500 .68rem var(--font-mono);text-transform:uppercase;letter-spacing:.07em;color:var(--accent)}
-.expression-card h3{font-family:var(--font-display);font-size:clamp(1.45rem,2vw,1.85rem);font-weight:400;line-height:1.2;margin:0 0 .2rem}
-.expression-card p{font-size:.9rem;line-height:1.65;color:var(--ink-3);margin:0}
-.expression-card .app-links{margin-top:auto;padding-top:.8rem;font-size:.88rem;line-height:1.6}
-.expression-card a,.expression-link a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.foundation-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-s);margin:1.5rem 0}
-.foundation-steps>div{min-width:0;border:1px solid var(--border);border-radius:var(--radius-m);background:var(--paper-2);padding:1.05rem}
-.foundation-steps strong{display:block;margin:.6rem 0 .3rem;font-size:.92rem}
-.foundation-steps span{display:block;color:var(--ink-3);font-size:.8rem;line-height:1.55}
-.expression-link{margin:1.1rem 0;font-size:.93rem}
-.review-demo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:var(--space-m);margin-top:1.6rem}
-.review-demo>div{border:1px solid var(--border);border-radius:var(--radius-m);padding:clamp(1.15rem,2vw,1.7rem);background:var(--paper-2);min-width:0}
-.review-demo h3{font-family:var(--font-display);font-size:clamp(1.45rem,2.4vw,2.05rem);font-weight:400;line-height:1.24;margin:.6rem 0}
-.review-demo p{color:var(--ink-3);font-size:.91rem;line-height:1.67}
-.review-demo .review-question{border-left:3px solid var(--accent);padding-left:1rem;margin:1.1rem 0}
-.review-demo .review-question strong{font-size:1.02rem;line-height:1.45}
-.review-demo .review-head{display:flex;justify-content:space-between;gap:1rem;padding-bottom:.9rem;border-bottom:1px solid var(--border);font-size:.79rem}
-.review-demo .review-footnote{font-size:.78rem;color:var(--ink-3);line-height:1.6}
-@media(max-width:980px){.foundation-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:800px){.expression-grid,.review-demo{grid-template-columns:1fr}}
-@media(max-width:540px){.foundation-steps{grid-template-columns:1fr}}
-
-
-.home-entry-lead{max-width:920px;margin:1rem 0 0;font-size:1.04rem;line-height:1.7;color:var(--ink-3);text-align:left}
-.home-entry-actions{display:flex;gap:.85rem;flex-wrap:wrap;justify-content:flex-start;margin:1.35rem 0 .8rem}
-.home-entry-evidence{max-width:920px;margin:.85rem 0 0;font-size:.84rem;color:var(--ink-3);line-height:1.6;text-align:left}
-.home-entry-evidence a,.home-founder a,.home-response-foot a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-.home-founder{border-top:1px solid var(--border)}.home-founder .section-inner{max-width:900px}
-.home-founder p{max-width:800px;line-height:1.7;color:var(--ink-3)}
-.home-route-primary{border-top:3px solid var(--accent)}
-@media(max-width:760px){.home-entry-lead{max-width:100%;font-size:.97rem}}
-@media(max-width:540px){.home-entry-actions{flex-direction:column;align-items:stretch;gap:.65rem}.home-entry-actions a{width:100%;justify-content:center;text-align:center}}
-</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://epistamate.com/#organization","name":"Epistamate","url":"https://epistamate.com/","logo":"https://epistamate.com/epistamate-icon.svg","email":"hello@epistamate.com","description":"Epistamate develops adaptable ways to explore organisational possibilities and support research, strategy, advisory and assurance reasoning, with a guided executive workshop in pilot development."},{"@type":"WebSite","url":"https://epistamate.com/","name":"Epistamate","publisher":{"@id":"https://epistamate.com/#organization"},"creator":{"@id":"https://abhishek-sinha-bgl.github.io/about.html#person"}},{"@type":"SoftwareApplication","name":"Epistamate Governed Research Workspace","applicationCategory":"BusinessApplication","description":"A local-first, single-user current build for question-led and document-led research with provenance, unresolved state, iteration lineage and human review.","url":"https://epistamate.com/epistamate_demo.html"},{"@type":"WebPage","name":"GenAI Workflow Assurance","description":"A bounded evidence review of consequential GenAI workflows using the same governance architecture with assurance-specific method semantics.","url":"https://epistamate.com/genai-control-evidence-review.html"},{"@type":"WebPage","name":"Epistamate Consulting & Advisory","description":"A method-aware adaptation of the same governance architecture to existing consulting and advisory workflows.","url":"https://epistamate.com/advisory.html"},{"@type":"Person","@id":"https://abhishek-sinha-bgl.github.io/about.html#person","name":"Abhishek Sinha","url":"https://abhishek-sinha-bgl.github.io/about.html","sameAs":["https://www.linkedin.com/in/abhishek-sinha-bgl","https://orcid.org/0009-0006-1638-9614"],"identifier":"https://orcid.org/0009-0006-1638-9614"},{"@type":"ScholarlyArticle","@id":"https://doi.org/10.5281/zenodo.23188285","name":"Governed Research State","identifier":"10.5281/zenodo.23188285","url":"https://doi.org/10.5281/zenodo.23188285","author":{"@id":"https://abhishek-sinha-bgl.github.io/about.html#person"},"about":{"@id":"https://epistamate.com/#organization"}},{"@type":"WebPage","name":"Epistamate Organisational Intelligence Workshop","url":"https://epistamate.com/workshop.html","description":"Pilot guided cross-functional executive learning workshop for exploring possibilities and practising continuing reasoning."}]}</script>
 <!-- build:2026-09-06-site-convergence-final-density -->
 <style>
@@ -255,48 +64,28 @@
 
 </style>
 
+<link rel="stylesheet" href="/research-led.css">
 </head>
-<body id="top" class="home-page">
-<nav class="nav"><div class="nav-inner"><a href="/" class="nav-logo" aria-label="Epistamate home"><span class="logo-badge" aria-hidden="true">E</span><span>Epistamate</span></a><div class="nav-links"><a href="/possibilities.html">Possibilities</a><a href="/workshop.html">Workshop</a><a href="/#applications">Applications</a><a href="/engine.html">How it works</a><a href="/insights/research/">Research</a><a href="/insights/">Insights</a><a href="/about.html">About</a></div><button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="const m=document.querySelector('.nav-links');m.classList.toggle('open');this.setAttribute('aria-expanded',m.classList.contains('open'))">&#9776;</button><a href="mailto:hello@epistamate.com?subject=Explore%20Epistamate" class="nav-cta">Get in touch</a></div></nav>
-<main class="home-concise">
-<section class="hero decision-hero expression-hero">
-  <div class="hero-eyebrow">EPISTAMATE · DECISION CONTINUITY</div>
-  <h1 class="hero-h1">The enterprise is changing.<br><em>So is the world around it.</em></h1>
-  <p class="decision-text">AI is changing what businesses can develop, produce and deliver. Its significance depends on the industry, the capabilities an enterprise already has and the choices it faces. New possibilities among suppliers, competitors and customers can also change the case for earlier commitments.</p>
-  <p class="home-entry-lead">Epistamate brings research-informed outside-in perspectives into structured exploration. Begin with a facilitated workshop, commission a detailed investigation into your enterprise, or revisit an existing report as evidence and circumstances change.</p>
-  <div class="home-entry-actions"><a class="btn-primary" href="/workshop.html">Explore the workshop →</a><a class="btn-secondary" href="/possibilities.html">Explore a Reasoning View →</a><a class="btn-secondary" href="/insights/research/">Epistamate Research →</a></div>
-  <p class="home-entry-evidence">See how we investigate change across sectors: <a href="/insights/articles/industry-insights/">Explore Industry Insights →</a> · <a href="/insights/research/">Explore Epistamate Research →</a> · <a href="/insights/research/#commissioned-research">Commission enterprise research →</a></p>
-</section>
-<section class="diff-section home-response" id="response"><div class="section-inner">
-  <div class="section-tag">How Epistamate helps you respond</div>
-  <h2>Explore a consequential question.<br><em>Keep the reasoning useful.</em></h2>
-  <p class="home-response-lead">Every enterprise must assess emerging possibilities against its own business, priorities and commitments. The Organisational Intelligence workshop connects participants’ ideas with outside-in research to examine where value could emerge, who might capture it, and how new products or competitors could challenge existing assumptions. A Reasoning View offers another starting point: revisiting the evidence and reasoning behind an existing conclusion as circumstances change.</p>
-  <div class="home-response-routes" id="applications">
-    <article class="home-route home-route-primary"><div class="section-tag">Explore your organisation’s possibilities</div><h3>The Organisational Intelligence workshop</h3><p>Five one-hour sessions across a working week for 5–8 cross-functional leaders. Explore the group’s own ideas alongside outside-in research, management priorities and the economic or competitive consequences that could make them matter.</p><a href="/workshop.html">Explore the workshop format →</a></article>
-    <article class="home-route"><div class="section-tag">Another place to begin</div><h3>Bring an existing report</h3><p>Examine the evidence, assumptions and alternatives behind an existing conclusion. Explore what remains well supported, what has changed and which questions deserve another look.</p><a href="/possibilities.html">See the Reasoning View idea →</a><div class="home-route-links"><a href="mailto:hello@epistamate.com?subject=Reasoning%20View%20for%20an%20existing%20report">Discuss a report →</a></div></article>
-  </div>
-  <div class="home-mechanisms">
-    <div><span>01 · Explore</span><h3>Begin with the question</h3><p>Imagine new opportunities or investigate a specific decision, research problem or professional workflow.</p></div>
-    <div><span>02 · Examine</span><h3>Make the relationships visible</h3><p>Connect contributions, evidence, assumptions and alternative perspectives without inventing agreement or certainty.</p></div>
-    <div><span>03 · Reconsider</span><h3>Carry thinking forward</h3><p>Preserve reviewed interpretations and changes, and focus attention when new information matters.</p></div>
-  </div>
-  <div class="home-response-ctas"><a href="/engine.html" class="btn-secondary">Understand Decision Continuity →</a></div>
-  <p class="home-response-foot">The underlying approach is also being explored in <a href="/strategy.html">strategy</a>, <a href="/epistamate_demo.html">research</a>, <a href="/advisory.html">advisory</a> and <a href="/assurance.html">assurance</a>.</p>
-</div></section>
-<section class="diff-section home-editorial" id="perspective"><div class="section-inner">
-  <div class="section-tag">The thinking behind the approach</div>
-  <h2>Two essays. <em>One continuing challenge.</em></h2>
-  <p class="section-sub">What remains unfinished inside the enterprise, and what is changing beyond it? These two essays establish why organisations need to keep exploring and reconsidering, even when programmes are delivered successfully.</p>
-  <div class="home-essay-grid">
-    <article class="home-essay"><div class="section-tag">01 · Within the enterprise</div><h3>The Unfinished AI Enterprise</h3><p>Completing a programme does not exhaust the products, services or organisational possibilities that new AI capabilities might enable.</p><a href="https://abhishek-sinha-bgl.github.io/articles/unfinished-ai-enterprise.html">Read the essay ↗</a></article>
-    <article class="home-essay"><div class="section-tag">02 · Around the enterprise</div><h3>When AI Changes the World Around the Enterprise</h3><p>Markets, customers, competitors, policy and social expectations may change while earlier decisions are still being implemented.</p><a href="/insights/articles/when-ai-changes-world-around-enterprise.html">Read the essay →</a></article>
-  </div>
-</div></section>
-</main>
+<body id="top" class="research-led-page"><a class="rl-skip" href="#main-content">Skip to main content</a>
+<nav class="nav"><div class="nav-inner"><a href="/" class="nav-logo" aria-label="Epistamate home"><span class="logo-badge" aria-hidden="true">E</span><span>Epistamate</span></a><div class="nav-links"><a href="/commissioned-research.html">Commissioned research</a><a href="/possibilities.html">Possibilities</a><a href="/#applications">Offerings</a><a href="/engine.html">How it works</a><a href="/insights/research/">Research</a><a href="/insights/">Insights</a><a href="/about.html">About</a></div><button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="const m=document.querySelector('.nav-links');m.classList.toggle('open');this.setAttribute('aria-expanded',m.classList.contains('open'))">&#9776;</button><a href="/commissioned-research.html#enquiry" class="nav-cta">Get in touch</a></div></nav>
+<main id="main-content" class="rl-home">
+<section class="hero rl-hero"><p class="hero-eyebrow">Imagine the possibilities</p><h1 class="hero-h1">The enterprise is changing.<br><em>So is the world around it.</em></h1>
+<p>The foundations of enterprise growth and competitiveness are continually evolving. Changing customer requirements, technologies, industrial capabilities and economic relationships can alter the value of existing investments and create opportunities that were previously beyond consideration.</p>
+<p>As enterprises develop and exercise new capabilities, their understanding of what is possible and economically worthwhile can itself change.</p>
+<p>Epistamate investigates these changing circumstances and what they could mean for an enterprise, bringing professional experience, evolving AI capabilities and accumulated understanding together to augment consequential judgement.</p>
+<div class="home-entry-actions rl-actions"><a class="btn-primary" href="/insights/research/">Explore our research</a><a class="btn-secondary" href="/commissioned-research.html#enquiry">Discuss an enterprise question</a></div></section>
+<section class="diff-section"><div class="section-inner"><div class="section-tag">Independent research</div><h2>Understanding the changing possibilities of enterprises</h2><p class="section-sub">Our independent research examines how customer activities, industrial capabilities, technologies and economic relationships affect the choices available to enterprises.</p><div class="rl-reports"><article class="rl-report"><a href="/insights/research/ai-automotive-engineering-manufacturing/"><img src="/insights/research/ai-automotive-engineering-manufacturing/cover.jpg" width="680" height="896" alt="Cover of AI and the Economics of Automotive Engineering and Manufacturing" loading="lazy"></a><div><h3><a href="/insights/research/ai-automotive-engineering-manufacturing/">AI and the Economics of Automotive Engineering and Manufacturing</a></h3><p>Could changing engineering and production economics make a different product or industrial arrangement worthwhile?</p></div></article><article class="rl-report"><a href="/insights/research/power-sector-ai-changing-economics-electricity/"><img src="/insights/research/power-sector-ai-changing-economics-electricity/portfolio-cover.jpg" width="680" height="896" alt="Cover of Power Sector: AI and the Changing Economics of Electricity" loading="lazy"></a><div><h3><a href="/insights/research/power-sector-ai-changing-economics-electricity/">Power Sector: AI and the Changing Economics of Electricity</a></h3><p>How do changing customer requirements, engineering constraints and commercial commitments affect the value of infrastructure and investment?</p></div></article><article class="rl-report"><a href="/insights/research/banking-financial-intermediation-age-of-ai/"><img src="/insights/research/banking-financial-intermediation-age-of-ai/portfolio-cover.jpg" width="680" height="896" alt="Cover of Banking and Financial Intermediation in the Age of AI" loading="lazy"></a><div><h3><a href="/insights/research/banking-financial-intermediation-age-of-ai/">Banking and Financial Intermediation in the Age of AI</a></h3><p>How might changing customer activities and financial knowledge alter the value of banking relationships?</p></div></article><article class="rl-report"><a href="/insights/research/reimagining-job-roles-and-families/"><img src="/insights/research/reimagining-job-roles-and-families/cover.jpg" width="680" height="896" alt="Cover of Reimagining job roles and families in the AI age" loading="lazy"></a><div><h3><a href="/insights/research/reimagining-job-roles-and-families/">Reimagining job roles and families in the AI age</a></h3><p>How do changing enterprise possibilities affect professional contribution, expertise and the organisation of work?</p></div></article></div><div class="rl-actions"><a class="btn-secondary" href="/insights/research/">Explore Epistamate Research</a><a href="/insights/publications/">Browse all publications →</a></div></div></section>
+<section class="rl-feature"><div class="section-inner"><div class="section-tag">Commissioned enterprise research</div><h2>What could these developments mean for your enterprise?</h2><p>Where might future growth come from? Could accumulated capabilities serve new economic purposes? Which opportunities or commitments warrant reconsideration?</p><p>Bring a question worth investigating. A focused investigation can draw upon understanding developed across our continuing research and extend it through examination of your enterprise's particular circumstances.</p><div class="rl-actions"><a class="btn-primary" href="/commissioned-research.html">Explore commissioned research</a><a href="/commissioned-research.html#enquiry">Discuss a question →</a></div></div></section>
+<section class="diff-section" id="applications"><div class="section-inner"><div class="section-tag">Professional contributions</div><h2>Different ways to develop and exercise understanding</h2><p class="section-sub">Research may inform executive deliberation or further investigation. Other needs may call for collective exploration, focused advisory work or assurance.</p><div class="rl-offerings">
+<article><h3><a href="/strategy.html">Strategic deliberation</a></h3><p>Examine enterprise choices and commitments as circumstances change.</p></article>
+<article><h3><a href="/workshop.html">Organisational Intelligence Workshop</a></h3><p>Explore a consequential organisational question with a group of leaders.</p></article>
+<article><h3><a href="/advisory.html">Advisory</a> and <a href="/assurance.html">assurance</a></h3><p>Develop or reconsider recommendations and examine the basis of consequential work.</p></article>
+<article><h3><a href="/epistamate_demo.html">Professional applications</a></h3><p>Explore evolving capabilities for research and continuing intellectual work.</p></article></div><p><a href="/possibilities.html">Explore further possibilities →</a></p></div></section>
+<section class="diff-section"><div class="section-inner"><h2>Cumulative Intelligence. Augmented Judgement.</h2><p class="section-sub">Professional experience shapes the questions we pursue. AI helps us explore unfamiliar possibilities, investigate relationships and challenge interpretations. Earlier understanding can contribute to new inquiry. Epistamate is being developed to support this way of working.</p><div class="rl-offerings"><article><div class="section-tag">Within the enterprise</div><h3><a href="https://abhishek-sinha-bgl.github.io/articles/unfinished-ai-enterprise.html">The Unfinished AI Enterprise</a></h3><p>Completing a transformation programme does not exhaust the possibilities available to the enterprise.</p></article><article><div class="section-tag">Around the enterprise</div><h3><a href="/insights/articles/when-ai-changes-world-around-enterprise.html">When AI Changes the World Around the Enterprise</a></h3><p>Changing markets, customers and institutions can alter the circumstances in which earlier decisions must succeed.</p></article></div><div class="rl-actions"><a href="/about.html">About Epistamate →</a><a href="/engine.html">How it works →</a></div></div></section></main>
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-brand"><strong>Epistamate</strong><p>Cumulative Intelligence. Augmented Judgement.</p></div>
-    <div class="footer-links"><a href="/possibilities.html">Possibilities</a><a href="/workshop.html">Workshop</a><a href="/strategy.html">Strategy</a><a href="/epistamate_demo.html">Research Workspace</a><a href="/advisory.html">Advisory</a><a href="/assurance.html">Assurance</a><a href="/engine.html">How it works</a><a href="/insights/research/">Research</a><a href="/insights/">Insights</a><a href="/about.html">About</a><a href="mailto:hello@epistamate.com">Get in touch</a></div>
+    <div class="footer-links"><a href="/commissioned-research.html">Commissioned research</a><a href="/possibilities.html">Possibilities</a><a href="/workshop.html">Workshop</a><a href="/strategy.html">Strategy</a><a href="/epistamate_demo.html">Research Workspace</a><a href="/advisory.html">Advisory</a><a href="/assurance.html">Assurance</a><a href="/engine.html">How it works</a><a href="/insights/research/">Research</a><a href="/insights/">Insights</a><a href="/about.html">About</a><a href="/commissioned-research.html#enquiry">Get in touch</a></div>
     <div class="footer-refs">
       <a href="/insights/research/governed-research-state/">Governed Research State Version 2 →</a>
       <a href="/insights/research/dcbr-engine/">DCBR Engine paper →</a>

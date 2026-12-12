@@ -7,6 +7,7 @@
     "account-management-intelligence.html",
     "advisory.html",
     "assurance.html",
+    "commissioned-research.html",
     "contact-success.html",
     "engine.html",
     "epistamate_demo.html",
@@ -34,10 +35,12 @@
   "root_assets": [
     "architecture-diagrams.js",
     "distilapp.css",
+    "enquiry-preview.js",
     "epistamate-icon.svg",
     "favicon.svg",
     "og-image.jpg",
     "og-image.png",
+    "research-led.css",
     "robots.txt",
     "sitemap.xml"
   ],

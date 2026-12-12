@@ -1,0 +1,33 @@
+/* Research-led composition. Existing site typography, spacing and palette remain authoritative. */
+.rl-skip{position:absolute;left:1rem;top:-6rem;z-index:1000;background:var(--paper);padding:.8rem}.rl-skip:focus{top:1rem}
+.research-led-page .rl-hero{max-width:var(--max-w);margin:auto;padding:clamp(2rem,5vw,4rem) var(--space-l) 2.25rem;text-align:left;align-items:flex-start}
+.rl-hero .hero-h1{max-width:1050px;font-size:clamp(2.6rem,5vw,4.4rem);line-height:1.05;margin-bottom:1.25rem}
+.rl-hero>p:not(.hero-eyebrow){max-width:900px;font-size:1.05rem;line-height:1.68;color:var(--ink-3);margin:.65rem 0}
+.rl-hero .hero-eyebrow{font-size:.82rem;letter-spacing:.10em;color:var(--accent)}
+.rl-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:1.4rem 0 .25rem}
+.rl-home .section-inner,.rl-commission .section-inner{padding-top:2.4rem;padding-bottom:2.4rem}
+.rl-home h2,.rl-commission h2{font-family:var(--font-display);font-weight:400;font-size:clamp(1.8rem,3vw,2.65rem);line-height:1.16;margin-bottom:1rem}
+.rl-home .section-inner>p,.rl-commission .section-inner>p{max-width:900px;line-height:1.72;color:var(--ink-3);margin:.8rem 0}
+.rl-reports{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem;margin:1.6rem 0}
+.rl-report{min-width:0;display:flex;flex-direction:column;gap:.85rem;border:1px solid var(--border);border-radius:var(--radius-m);padding:.85rem;background:var(--paper)}
+.rl-report img{display:block;width:100%;height:auto;aspect-ratio:680/896;object-fit:contain;background:#183d3e}
+.rl-report h3,.rl-offerings h3{font-family:var(--font-display);font-weight:400;font-size:1.35rem;line-height:1.22;margin:.1rem 0 .5rem}
+.rl-report p,.rl-offerings p{font-size:.9rem;line-height:1.55;color:var(--ink-3)}
+.rl-feature{background:var(--paper-2);border-block:1px solid var(--border)}
+.rl-offerings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.2rem 0}
+.rl-offerings article{padding:1.1rem;border:1px solid var(--border);border-radius:var(--radius-m);background:var(--paper);min-width:0}
+.rl-commission .rl-offerings a,.rl-home .rl-actions>a:not([class]),.rl-enquiry a{text-decoration:underline;text-underline-offset:3px}
+.rl-enquiry{max-width:850px;padding:clamp(1rem,3vw,2rem);background:var(--paper);border:1px solid var(--border);border-radius:var(--radius-m);margin-top:1.5rem}
+.rl-notice{border-left:3px solid var(--accent);padding:.7rem 1rem;background:var(--paper-2);font-size:.9rem;line-height:1.5}
+.rl-enquiry fieldset{border:0;padding:0;min-width:0;margin:1.2rem 0 0}.rl-enquiry legend{font-weight:600;margin-bottom:.7rem}
+.rl-fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.rl-enquiry label{display:block;font-size:.9rem;font-weight:600;margin:.6rem 0 .35rem}
+.rl-enquiry input:not([type=checkbox]),.rl-enquiry textarea{display:block;width:100%;font:inherit;border:1px solid var(--border);padding:.65rem;border-radius:5px;background:var(--paper);color:var(--ink)}
+.rl-enquiry textarea{resize:vertical}.rl-enquiry input:focus,.rl-enquiry textarea:focus,.rl-enquiry button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rl-enquiry .rl-check{display:flex;gap:.6rem;align-items:flex-start;margin:1rem 0;font-weight:400}.rl-enquiry .rl-check input{flex:none;margin-top:.35rem}
+.rl-enquiry #enquiry-privacy,.rl-enquiry #enquiry-status{font-size:.9rem;line-height:1.55;margin:1rem 0}
+.rl-enquiry pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;border:1px solid var(--border);padding:1rem;background:var(--paper-2)}
+.rl-enquiry button{cursor:pointer}.rl-enquiry button[disabled]{opacity:.55;cursor:not-allowed}
+#enquiry{scroll-margin-top:75px} [hidden]{display:none!important}
+@media(max-width:1000px){.rl-reports{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.rl-reports{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.rl-report{padding:.55rem}.rl-report h3{font-size:1.12rem}.rl-report p{font-size:.84rem}.rl-offerings,.rl-fields{grid-template-columns:1fr}.rl-actions{gap:.7rem}.rl-hero .hero-h1{font-size:2.55rem}.rl-hero>p:not(.hero-eyebrow){font-size:.97rem}}
