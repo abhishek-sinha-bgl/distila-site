@@ -201,7 +201,13 @@
           ]
         }
       ],
-      "subtitle": "From exploration and field development to production and refining"
+      "subtitle": "From exploration and field development to production and refining",
+      "website_presentation": {
+        "artwork": "insights/research/oil-and-gas-engineering-innovation-and-ai/portfolio-cover.jpg",
+        "manifest": "docs/portfolio-display-artwork.json",
+        "publication_month": "2026-12",
+        "purpose": "Website presentation only; original approved publication artifacts and edition identities unchanged"
+      }
     },
     {
       "id": "ai-automotive-engineering-manufacturing",
@@ -249,7 +255,13 @@
             }
           ]
         }
-      ]
+      ],
+      "website_presentation": {
+        "artwork": "insights/research/ai-automotive-engineering-manufacturing/portfolio-cover.jpg",
+        "manifest": "docs/portfolio-display-artwork.json",
+        "publication_month": "2026-12",
+        "purpose": "Website presentation only; original approved publication artifacts and edition identities unchanged"
+      }
     },
     {
       "id": "ai-evolving-telecommunications-business",
@@ -297,7 +309,13 @@
             }
           ]
         }
-      ]
+      ],
+      "website_presentation": {
+        "artwork": "insights/research/ai-evolving-telecommunications-business/portfolio-cover.jpg",
+        "manifest": "docs/portfolio-display-artwork.json",
+        "publication_month": "2026-12",
+        "purpose": "Website presentation only; original approved publication artifacts and edition identities unchanged"
+      }
     },
     {
       "id": "reimagining-job-roles-and-families",
@@ -344,7 +362,13 @@
           ]
         }
       ],
-      "subtitle": "Enterprise possibilities, professional capability and the economics of contribution"
+      "subtitle": "Enterprise possibilities, professional capability and the economics of contribution",
+      "website_presentation": {
+        "artwork": "insights/research/reimagining-job-roles-and-families/portfolio-cover.jpg",
+        "manifest": "docs/portfolio-display-artwork.json",
+        "publication_month": "2026-12",
+        "purpose": "Website presentation only; original approved publication artifacts and edition identities unchanged"
+      }
     },
     {
       "id": "ai-telecom-networks",
@@ -1302,7 +1326,13 @@
           ]
         }
       ],
-      "subtitle": "Evolving technologies, customer requirements and industrial capabilities across generation, delivery and consumption"
+      "subtitle": "Evolving technologies, customer requirements and industrial capabilities across generation, delivery and consumption",
+      "website_presentation": {
+        "artwork": "insights/research/power-sector-ai-changing-economics-electricity/portfolio-cover.jpg",
+        "manifest": "docs/portfolio-display-artwork.json",
+        "publication_month": "2026-12",
+        "purpose": "Website presentation only; original approved publication artifacts and edition identities unchanged"
+      }
     },
     {
       "id": "banking-financial-intermediation-age-of-ai",
@@ -1351,7 +1381,13 @@
             }
           ]
         }
-      ]
+      ],
+      "website_presentation": {
+        "artwork": "insights/research/banking-financial-intermediation-age-of-ai/portfolio-cover.jpg",
+        "manifest": "docs/portfolio-display-artwork.json",
+        "publication_month": "2026-12",
+        "purpose": "Website presentation only; original approved publication artifacts and edition identities unchanged"
+      }
     }
   ],
   "catalogue": {
