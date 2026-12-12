@@ -1,0 +1,711 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Epistamate public information v1",
+  "description": "Publisher-derived current snapshot, enquiry routes and discovery index; not a complete scholarly bibliography or service availability contract.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/snapshot"
+    },
+    {
+      "$ref": "#/$defs/offerings"
+    },
+    {
+      "$ref": "#/$defs/index"
+    }
+  ],
+  "$defs": {
+    "association": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "author": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "orcid": {
+          "type": "string",
+          "pattern": "^https://"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "standing": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pages": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "media_type": {
+          "const": "application/pdf"
+        }
+      },
+      "required": [
+        "id",
+        "standing"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "standing": {
+                "const": "current"
+              }
+            },
+            "required": [
+              "standing"
+            ]
+          },
+          "then": {
+            "required": [
+              "url",
+              "sha256",
+              "bytes",
+              "pages",
+              "media_type"
+            ]
+          }
+        }
+      ]
+    },
+    "edition": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])(-([012][0-9]|3[01]))?$"
+        },
+        "date_precision": {
+          "enum": [
+            "day",
+            "month",
+            null
+          ]
+        },
+        "doi": {
+          "type": "string"
+        },
+        "external_url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifact"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "date_precision",
+        "artifacts"
+      ],
+      "additionalProperties": false
+    },
+    "rights": {
+      "type": "object",
+      "properties": {
+        "notice": {
+          "type": "string"
+        },
+        "license_url": {
+          "type": "string",
+          "pattern": "^https://"
+        }
+      },
+      "required": [
+        "notice",
+        "license_url"
+      ],
+      "additionalProperties": false
+    },
+    "availability": {
+      "type": "object",
+      "properties": {
+        "abstract": {
+          "enum": [
+            "approved_page_abstract",
+            "approved_page_excerpt",
+            "not_available_in_projection"
+          ]
+        },
+        "citation": {
+          "enum": [
+            "publisher_supplied",
+            "not_available_in_projection"
+          ]
+        },
+        "rights": {
+          "enum": [
+            "scoped_public_notice",
+            "not_available_in_projection"
+          ]
+        },
+        "review_status": {
+          "enum": [
+            "explicitly_reported",
+            "not_reported_in_projection"
+          ]
+        },
+        "edition": {
+          "enum": [
+            "represented",
+            "not_reported_in_projection"
+          ]
+        },
+        "qualifications": {
+          "enum": [
+            "approved_scope_extracts",
+            "not_separately_extracted_check_abstract_and_full_work"
+          ]
+        },
+        "doi": {
+          "enum": [
+            "represented",
+            "not_reported_in_projection"
+          ]
+        },
+        "relationships": {
+          "enum": [
+            "recorded_relationships_only_not_exhaustive",
+            "none_recorded_in_this_collection"
+          ]
+        },
+        "artifact_identity": {
+          "enum": [
+            "verified_local_rendition",
+            "not_reported_in_projection"
+          ]
+        }
+      },
+      "required": [
+        "abstract",
+        "citation",
+        "rights",
+        "review_status",
+        "edition",
+        "qualifications",
+        "doi",
+        "relationships",
+        "artifact_identity"
+      ],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "identity_and_associations": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "abstract": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "citation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rights": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "qualifications": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "artifact_identity": {
+          "type": "string"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "review_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "edition_identity": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "identity_and_associations",
+        "summary",
+        "abstract",
+        "citation",
+        "rights",
+        "qualifications",
+        "artifact_identity",
+        "publisher",
+        "review_status",
+        "edition_identity"
+      ],
+      "additionalProperties": false
+    },
+    "work": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "institutional_report",
+            "article",
+            "essay",
+            "technical_paper"
+          ]
+        },
+        "standing": {
+          "const": "published"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "canonical_url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "publication_date": {
+          "type": "string",
+          "pattern": "^\\d{4}-(0[1-9]|1[0-2])(-([012][0-9]|3[01]))?$"
+        },
+        "date_precision": {
+          "enum": [
+            "day",
+            "month"
+          ]
+        },
+        "authors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/author"
+          }
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "industries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "themes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "enterprises": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "investigations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "abstract": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "abstract_status": {
+          "enum": [
+            "approved_page_abstract",
+            "approved_page_excerpt",
+            "not_available_in_projection"
+          ]
+        },
+        "citation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rights": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/rights"
+            }
+          ]
+        },
+        "review_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "material_qualifications": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "editions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edition"
+          }
+        },
+        "current_edition_id": {
+          "type": "string"
+        },
+        "availability": {
+          "$ref": "#/$defs/availability"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "presentation": {
+          "type": "object",
+          "properties": {
+            "cover_url": {
+              "type": "string",
+              "pattern": "^https://"
+            },
+            "cover_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          },
+          "required": [
+            "cover_url",
+            "cover_sha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "standing",
+        "title",
+        "summary",
+        "canonical_url",
+        "publication_date",
+        "date_precision",
+        "authors",
+        "publisher",
+        "industries",
+        "themes",
+        "enterprises",
+        "investigations",
+        "series",
+        "abstract",
+        "abstract_status",
+        "citation",
+        "rights",
+        "review_status",
+        "material_qualifications",
+        "editions",
+        "availability",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "relationship": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "snapshot": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "publications": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/work"
+          }
+        },
+        "investigations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/association"
+          }
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/association"
+          }
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relationship"
+          }
+        },
+        "snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "schema_version",
+        "scope",
+        "publications",
+        "investigations",
+        "series",
+        "relationships",
+        "snapshot_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "offering": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "offered_subject_to_agreement",
+            "pilot_enquire",
+            "evolving_approach_enquire",
+            "exploratory_application_enquire",
+            "working_local_first_single_user_early_access"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "indicative_arrangements": {
+          "type": "string"
+        },
+        "conditions": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "enquiry_email": {
+          "type": "string"
+        },
+        "enquiry_subject": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "enquiry_url": {
+          "type": "string",
+          "pattern": "^mailto:"
+        },
+        "status_basis": {
+          "type": "string"
+        },
+        "availability": {
+          "const": "confirm_by_enquiry"
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string",
+              "pattern": "^https://"
+            },
+            "indicative_arrangements": {
+              "type": "string",
+              "pattern": "^https://"
+            },
+            "status": {
+              "type": "string"
+            },
+            "enquiry_url": {
+              "type": "string",
+              "pattern": "^https://"
+            }
+          },
+          "required": [
+            "description",
+            "indicative_arrangements",
+            "status",
+            "enquiry_url"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "status",
+        "description",
+        "indicative_arrangements",
+        "conditions",
+        "source_url",
+        "enquiry_email",
+        "enquiry_subject",
+        "enquiry_url",
+        "status_basis",
+        "availability",
+        "provenance"
+      ],
+      "additionalProperties": false
+    },
+    "offerings": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "offerings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/offering"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "offerings"
+      ],
+      "additionalProperties": false
+    },
+    "index": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "publications": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "offerings": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "schema": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "change_semantics": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "schema_version",
+        "scope",
+        "publications",
+        "offerings",
+        "schema",
+        "snapshot_sha256",
+        "change_semantics"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

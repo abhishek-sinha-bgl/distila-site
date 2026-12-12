@@ -1,0 +1,2531 @@
+{
+  "schema_version": "1.0",
+  "scope": "Published works represented in Epistamate's Research and Articles & Essays destinations, including canonical external essays and technical paper landing pages. Not an exhaustive personal-site bibliography.",
+  "publications": [
+    {
+      "id": "agentic-ai-limits-of-what-we-know-today",
+      "type": "article",
+      "standing": "published",
+      "title": "Agentic AI and the Limits of What We Know Today",
+      "summary": "As agentic systems become more capable and carefully engineered, recent investigations reveal what their safeguards establish, and what remains uncertain.",
+      "canonical_url": "https://epistamate.com/insights/articles/agentic-ai-limits-of-what-we-know-today.html",
+      "industries": [],
+      "themes": [
+        "AI assurance and governance"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-10-16",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "agentic-soc",
+      "type": "article",
+      "standing": "published",
+      "title": "Agentic SOC: Is Machine-Speed Response Enough to Keep Pace with AI-Enabled Threats?",
+      "summary": "Why faster investigation and response are only part of keeping pace, and how enterprises can develop and exercise more dependable protection.",
+      "canonical_url": "https://epistamate.com/insights/articles/agentic-soc.html",
+      "industries": [],
+      "themes": [
+        "Cybersecurity",
+        "Enterprise strategy",
+        "AI assurance and governance",
+        "Human oversight"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "agentic-soc"
+      ],
+      "series": [],
+      "publication_date": "2026-12-07",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "https://epistamate.com/insights/articles/agentic-soc.html",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "ai-amplification-vs-corroboration",
+      "type": "article",
+      "standing": "published",
+      "title": "Forty sources, one claim: corroboration vs amplification",
+      "summary": "Source count can disguise one underlying evidence path. Independence is an evidence-lineage problem.",
+      "canonical_url": "https://epistamate.com/insights/articles/ai-amplification-vs-corroboration.html",
+      "industries": [],
+      "themes": [
+        "Evidence and judgement"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-05-26",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "ai-assurance-halo-validation-passed",
+      "type": "essay",
+      "standing": "published",
+      "title": "The AI Assurance Halo: What “Validation Passed” Does and Doesn’t Do",
+      "summary": "The AI assurance halo: why validated AI assessments can hide missing evidence, dependent controls and changing human oversight—and six actions CIOs can take.",
+      "canonical_url": "https://abhishek-sinha-bgl.github.io/articles/ai-assurance-halo-validation-passed.html",
+      "industries": [],
+      "themes": [
+        "AI assurance and governance",
+        "Human oversight",
+        "Evidence and judgement"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-10-09",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Abhishek Sinha",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "ai-automotive-engineering-manufacturing",
+      "type": "institutional_report",
+      "standing": "published",
+      "title": "AI and the Economics of Automotive Engineering and Manufacturing",
+      "summary": "Earlier engineering evidence, the economics of successive vehicle programmes, product and production choices, and the commercial value of manufacturing flexibility.",
+      "canonical_url": "https://epistamate.com/insights/research/ai-automotive-engineering-manufacturing/",
+      "industries": [
+        "Automotive"
+      ],
+      "themes": [
+        "Engineering economics",
+        "Industrial capabilities",
+        "Enterprise strategy"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "automotive-engineering-manufacturing"
+      ],
+      "series": [],
+      "publication_date": "2026-12-04",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": "Consider a manufacturer deciding whether to develop another derivative of an existing vehicle. Demand may be credible, yet the engineering expenditure, validation, production changes and expected volume may make the investment unattractive. AI is changing some of the costs and constraints that inform this decision. It can improve the economics of work already planned and, in some circumstances, make a different product or production arrangement worth considering.\n\nThe strongest evidence concerns improvements within established engineering and production arrangements. The evidence for systematic AI-induced changes in realised vehicle portfolios and commercial returns remains limited. The economic contribution of AI can be substantial in either improving existing activities or making a different industrial choice worthwhile. The relevant comparison is between the credible arrangements available to the enterprise, in light of required quality, cost and expected demand.",
+      "abstract_status": "approved_page_excerpt",
+      "citation": "Abhishek Sinha (2026). AI and the Economics of Automotive Engineering and Manufacturing. Epistamate Research.",
+      "rights": {
+        "notice": "Reuse: The original material in this report, where Epistamate or its author holds the relevant rights, is available under the Creative Commons Attribution 4.0 International licence (CC BY 4.0) . Readers are welcome to share, adapt and build upon it with appropriate attribution, a link to the licence and an indication of changes. Third-party material remains subject to its own rights and permissions.",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "review_status": null,
+      "material_qualifications": [
+        "This focused comparative investigation examines how AI changes the economics of automotive research and development, engineering and manufacturing. It draws on engineering experiments, technical reports, industrial operating accounts, commercial disclosures and established industrial research. Cases illuminate particular mechanisms and contrasting results, including competent conventional methods. It is not a representative adoption survey or an estimate of industry-wide returns."
+      ],
+      "editions": [
+        {
+          "id": "ai-automotive-engineering-manufacturing-1.0",
+          "label": "1.0",
+          "date": "2026-12-04",
+          "date_precision": "day",
+          "artifacts": [
+            {
+              "id": "ai-automotive-engineering-manufacturing-approved-web-pdf-20261205",
+              "standing": "current",
+              "url": "https://epistamate.com/insights/research/ai-automotive-engineering-manufacturing/report.pdf",
+              "sha256": "5db8342cba4f133e39126b7f418f42a812373d4a4a47939c768302d14a1410d1",
+              "bytes": 1299686,
+              "media_type": "application/pdf",
+              "pages": 26
+            }
+          ]
+        }
+      ],
+      "current_edition_id": "ai-automotive-engineering-manufacturing-1.0",
+      "availability": {
+        "abstract": "approved_page_excerpt",
+        "citation": "publisher_supplied",
+        "rights": "scoped_public_notice",
+        "review_status": "not_reported_in_projection",
+        "edition": "represented",
+        "qualifications": "approved_scope_extracts",
+        "doi": "not_reported_in_projection",
+        "relationships": "recorded_relationships_only_not_exhaustive",
+        "artifact_identity": "verified_local_rendition"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": "https://epistamate.com/insights/research/ai-automotive-engineering-manufacturing/#abstract-title",
+        "citation": "https://epistamate.com/insights/research/ai-automotive-engineering-manufacturing/",
+        "rights": "https://epistamate.com/insights/research/ai-automotive-engineering-manufacturing/",
+        "qualifications": "https://epistamate.com/insights/research/ai-automotive-engineering-manufacturing/",
+        "artifact_identity": "approved_public_release_bytes_verified_against_release_record",
+        "publisher": "https://epistamate.com/insights/research/ai-automotive-engineering-manufacturing/",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      },
+      "presentation": {
+        "cover_url": "https://epistamate.com/insights/research/ai-automotive-engineering-manufacturing/cover.jpg",
+        "cover_sha256": "49560732c606767187f66e788cf6790459e4b5f9e4ec0648bd0a47270b68068c"
+      }
+    },
+    {
+      "id": "ai-automotive-manufacturing",
+      "type": "article",
+      "standing": "published",
+      "title": "AI in Automotive Manufacturing: What the Evidence Shows",
+      "summary": "A source-grounded examination of where AI contributes to automotive production and what newer robotics may add to established factory operations.",
+      "canonical_url": "https://epistamate.com/insights/articles/industry-insights/automotive/ai-automotive-manufacturing.html",
+      "industries": [
+        "Automotive"
+      ],
+      "themes": [
+        "Engineering economics",
+        "Industrial capabilities"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "automotive-engineering-manufacturing"
+      ],
+      "series": [
+        "automotive-article-series"
+      ],
+      "publication_date": "2026-11-13",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "recorded_relationships_only_not_exhaustive",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "ai-automotive-rd-engineering",
+      "type": "article",
+      "standing": "published",
+      "title": "AI in Automotive R&D and Engineering: What the Evidence Shows",
+      "summary": "An evidence-led account of AI in established engineering, new technical possibilities and research across manufacturers and their partners.",
+      "canonical_url": "https://epistamate.com/insights/articles/industry-insights/automotive/ai-automotive-rd-engineering.html",
+      "industries": [
+        "Automotive"
+      ],
+      "themes": [
+        "Engineering economics",
+        "Industrial capabilities"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "automotive-engineering-manufacturing"
+      ],
+      "series": [
+        "automotive-article-series"
+      ],
+      "publication_date": "2026-11-11",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "recorded_relationships_only_not_exhaustive",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "ai-consulting-output-confidence-checking",
+      "type": "article",
+      "standing": "published",
+      "title": "In AI-assisted consulting work, the output that looks most confident is sometimes the work that most needs checking",
+      "summary": "When AI moves outside its capability frontier, surface confidence is a poor guide to correctness.",
+      "canonical_url": "https://epistamate.com/insights/articles/ai-consulting-output-confidence-checking.html",
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "Professional work"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-06-30",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "ai-enterprise-organisational-design",
+      "type": "essay",
+      "standing": "published",
+      "title": "AI and Enterprise Organisational Design",
+      "summary": "How AI changes the economics of expertise, work, decision authority and accountability. An evidence-informed management perspective and seven questions for enterprise leaders.",
+      "canonical_url": "https://abhishek-sinha-bgl.github.io/articles/ai-enterprise-organisational-design.html",
+      "industries": [],
+      "themes": [
+        "Organisational design",
+        "Enterprise strategy",
+        "Professional work"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-11-25",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Abhishek Sinha",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "recorded_relationships_only_not_exhaustive",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "ai-evolving-telecommunications-business",
+      "type": "institutional_report",
+      "standing": "published",
+      "title": "AI and the Evolving Telecommunications Business",
+      "summary": "Changing customer requirements, network capabilities, viable service commitments, investment choices and the economics of developing further capabilities.",
+      "canonical_url": "https://epistamate.com/insights/research/ai-evolving-telecommunications-business/",
+      "industries": [
+        "Telecommunications"
+      ],
+      "themes": [
+        "Engineering economics",
+        "Industrial capabilities",
+        "Enterprise strategy"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "telecommunications-business-networks"
+      ],
+      "series": [],
+      "publication_date": "2026-12-04",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": "Advances in AI can increase demand for telecommunications networks while changing the amount, location and quality of connectivity required by a particular activity. In parallel, new computational methods can change where, when and how precisely an operator can manage its network. These developments interact. A service that becomes valuable to a customer may remain costly to provide reliably, while better engineering may make a previously impracticable commitment feasible or create substantial value within an established service. The economic opportunity depends on what the customer can accomplish, the alternatives available to both parties and the capabilities the enterprise can exercise.\n\nThe strongest evidence concerns changes in practicable engineering work and implemented service arrangements. Their incremental AI-specific profitability is less well established. Telecommunications enterprises need not choose between improving connectivity and becoming different businesses. Their economic choices change when customer activities, engineering possibilities and the arrangements for delivering services change together.",
+      "abstract_status": "approved_page_excerpt",
+      "citation": "Abhishek Sinha (2026). AI and the Evolving Telecommunications Business. Epistamate Research.",
+      "rights": {
+        "notice": "Reuse: The original material in this report, where Epistamate or its author holds the relevant rights, is available under the Creative Commons Attribution 4.0 International licence (CC BY 4.0) . Readers are welcome to share, adapt and build upon it with appropriate attribution, a link to the licence and an indication of changes. Third-party material remains subject to its own rights and permissions.",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "review_status": null,
+      "material_qualifications": [
+        "This independent research report investigates the relationship between changing customer requirements, network engineering capabilities and the economics of providing telecommunications services and investing in complementary capabilities. It builds on two earlier Industry Insights articles but focuses on how those relationships operate and what they imply for enterprise choices, rather than surveying all telecommunications technologies or markets."
+      ],
+      "editions": [
+        {
+          "id": "ai-evolving-telecommunications-business-1.0",
+          "label": "1.0",
+          "date": "2026-12-04",
+          "date_precision": "day",
+          "artifacts": [
+            {
+              "id": "ai-evolving-telecommunications-business-approved-web-pdf-20261205",
+              "standing": "current",
+              "url": "https://epistamate.com/insights/research/ai-evolving-telecommunications-business/report.pdf",
+              "sha256": "6d09e191eec3cd671e381451669779d985835888454b58f0f30f92329396183b",
+              "bytes": 1058314,
+              "media_type": "application/pdf",
+              "pages": 27
+            }
+          ]
+        }
+      ],
+      "current_edition_id": "ai-evolving-telecommunications-business-1.0",
+      "availability": {
+        "abstract": "approved_page_excerpt",
+        "citation": "publisher_supplied",
+        "rights": "scoped_public_notice",
+        "review_status": "not_reported_in_projection",
+        "edition": "represented",
+        "qualifications": "approved_scope_extracts",
+        "doi": "not_reported_in_projection",
+        "relationships": "recorded_relationships_only_not_exhaustive",
+        "artifact_identity": "verified_local_rendition"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": "https://epistamate.com/insights/research/ai-evolving-telecommunications-business/#abstract-title",
+        "citation": "https://epistamate.com/insights/research/ai-evolving-telecommunications-business/",
+        "rights": "https://epistamate.com/insights/research/ai-evolving-telecommunications-business/",
+        "qualifications": "https://epistamate.com/insights/research/ai-evolving-telecommunications-business/",
+        "artifact_identity": "approved_public_release_bytes_verified_against_release_record",
+        "publisher": "https://epistamate.com/insights/research/ai-evolving-telecommunications-business/",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      },
+      "presentation": {
+        "cover_url": "https://epistamate.com/insights/research/ai-evolving-telecommunications-business/cover.jpg",
+        "cover_sha256": "2bfb46d4fcbb12f6200e66c496781280e269c4eceef8e349644617e2aac455a0"
+      }
+    },
+    {
+      "id": "ai-fabricated-citations-reference-integrity",
+      "type": "article",
+      "standing": "published",
+      "title": "A citation used to be evidence. It isn't anymore.",
+      "summary": "Fabricated and misbound references make source identity and claim support separate verification problems.",
+      "canonical_url": "https://epistamate.com/insights/articles/ai-fabricated-citations-reference-integrity.html",
+      "industries": [],
+      "themes": [
+        "Evidence and judgement"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-05-29",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "ai-judging-ai-reliability-problem",
+      "type": "article",
+      "standing": "published",
+      "title": "AI judging AI has a reliability problem. Recent research measured exactly how unreliable.",
+      "summary": "Repeated judge trials reveal why evaluator output is useful process evidence but not authority by itself.",
+      "canonical_url": "https://epistamate.com/insights/articles/ai-judging-ai-reliability-problem.html",
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "AI assurance and governance"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-07-09",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "ai-research-verification-mainframe-case-study",
+      "type": "article",
+      "standing": "published",
+      "title": "A careful AI research process still missed the story that mattered most",
+      "summary": "A structured research process can still flatten evidence tiers and miss a market-moving fact.",
+      "canonical_url": "https://epistamate.com/insights/articles/ai-research-verification-mainframe-case-study.html",
+      "industries": [],
+      "themes": [
+        "Evidence and judgement"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-07-16",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "ai-telecom-networks",
+      "type": "article",
+      "standing": "published",
+      "title": "AI in Telecom Networks: What the Evidence Shows",
+      "summary": "What the evidence shows about AI-RAN, network optimisation, neural receivers, edge computing, sensing and autonomous telecommunications networks.",
+      "canonical_url": "https://epistamate.com/insights/articles/industry-insights/telecommunications/ai-telecom-networks.html",
+      "industries": [
+        "Telecommunications"
+      ],
+      "themes": [
+        "Industrial capabilities",
+        "Engineering economics"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "telecommunications-business-networks"
+      ],
+      "series": [
+        "telecommunications-article-series"
+      ],
+      "publication_date": "2026-11-26",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "recorded_relationships_only_not_exhaustive",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "ai-telecommunications-business",
+      "type": "article",
+      "standing": "published",
+      "title": "AI in Telecommunications: Changing Markets, Services and Strategy",
+      "summary": "How AI infrastructure demand, new competitors and emerging services are changing telecommunications markets, operator strategy and investment choices.",
+      "canonical_url": "https://epistamate.com/insights/articles/industry-insights/telecommunications/ai-telecommunications-business.html",
+      "industries": [
+        "Telecommunications"
+      ],
+      "themes": [
+        "Engineering economics",
+        "Industrial capabilities",
+        "Enterprise strategy"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "telecommunications-business-networks"
+      ],
+      "series": [
+        "telecommunications-article-series"
+      ],
+      "publication_date": "2026-11-26",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "recorded_relationships_only_not_exhaustive",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "banking-financial-intermediation-age-of-ai",
+      "type": "institutional_report",
+      "standing": "published",
+      "title": "Banking and Financial Intermediation in the Age of AI",
+      "summary": "How AI changes customer requirements, the economics of banking relationships and the distribution of financial capabilities, from credit assessment and treasury services to deposits, funding, liquidity and risk-bearing.",
+      "canonical_url": "https://epistamate.com/insights/research/banking-financial-intermediation-age-of-ai/",
+      "industries": [
+        "Banking"
+      ],
+      "themes": [
+        "Enterprise strategy",
+        "Industrial capabilities",
+        "Regulatory intelligence"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "banking-financial-intermediation"
+      ],
+      "series": [],
+      "publication_date": "2026-12-10",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate Research",
+      "subtitle": "Customer needs, financial services and the distribution of economic value",
+      "abstract": "Artificial intelligence can change the cost and quality of banking services while also changing the businesses and households that use them. This report examines how those developments affect customer requirements, the economics of financial relationships and the distribution of financial capabilities across institutions. Drawing on established financial economics, empirical research, institutional disclosures and actual financing and service arrangements, it considers credit assessment, transaction and treasury services, deposits, funding, liquidity and risk-bearing. The analysis distinguishes productivity from economic contribution, explores how previously uneconomic services may become viable, and examines the implications of more accessible financial knowledge and dependence on shared technology suppliers. The opportunities differ across business orientations; useful knowledge, financial capacity, appropriate authority and dependable execution remain complementary. The report develops a perspective on which combinations of services may be commercially worthwhile rather than prescribing a universal AI adoption strategy.",
+      "abstract_status": "approved_page_abstract",
+      "citation": "Sinha, A. (2026). Banking and Financial Intermediation in the Age of AI: Customer needs, financial services and the distribution of economic value. Edition 1.0. Epistamate Research. 10 December 2026. https://epistamate.com/insights/research/banking-financial-intermediation-age-of-ai/",
+      "rights": {
+        "notice": "Reuse: Copyright © 2026 Abhishek Sinha. The original intellectual contribution and material over which the author holds the relevant rights are licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0) . You may share and adapt the licensed material, including commercially, with appropriate attribution, a licence link and an indication of changes. Third-party material, separately controlled data and other rights not held by the author are excluded and remain subject to their own rights and permissions. No source endorsement is implied. The licence does not limit applicable statutory exceptions.",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "review_status": null,
+      "material_qualifications": [
+        "The report examines commercial, small-business and retail banking, including credit, assessment, transaction and treasury services, deposits, funding, liquidity, and the allocation of financial capacity and risk. Nonbank finance, investment banking, capital markets, risk transfer and payment technology are included selectively where they illuminate these activities. Wealth management and insurance are not examined in comparable depth.",
+        "Evidence is strongest for actual financing and service arrangements, reported operating changes, credit assessment and established funding and relationship economics. The effects specifically attributable to AI on recurring demand, aggregate operating expenditure, risk-adjusted profitability, deposit behaviour and scaled autonomous activity remain less established. Professional interpretations of those possibilities are distinguished from observed outcomes. The exhibits and conceptual graphics are original analytical illustrations, not estimates of institutional performance."
+      ],
+      "editions": [
+        {
+          "id": "banking-financial-intermediation-age-of-ai-1.0",
+          "label": "1.0",
+          "date": "2026-12-10",
+          "date_precision": "day",
+          "artifacts": [
+            {
+              "id": "banking-financial-intermediation-age-of-ai-approved-web-pdf-20261210",
+              "standing": "current",
+              "url": "https://epistamate.com/insights/research/banking-financial-intermediation-age-of-ai/report.pdf",
+              "sha256": "7b083d688eeced5ce002089df011eaa52a6ce96fe7747a769271dfeff4fdfb3e",
+              "bytes": 828220,
+              "media_type": "application/pdf",
+              "pages": 30
+            }
+          ]
+        }
+      ],
+      "current_edition_id": "banking-financial-intermediation-age-of-ai-1.0",
+      "availability": {
+        "abstract": "approved_page_abstract",
+        "citation": "publisher_supplied",
+        "rights": "scoped_public_notice",
+        "review_status": "not_reported_in_projection",
+        "edition": "represented",
+        "qualifications": "approved_scope_extracts",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "verified_local_rendition"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": "https://epistamate.com/insights/research/banking-financial-intermediation-age-of-ai/#abstract-title",
+        "citation": "https://epistamate.com/insights/research/banking-financial-intermediation-age-of-ai/",
+        "rights": "https://epistamate.com/insights/research/banking-financial-intermediation-age-of-ai/",
+        "qualifications": "https://epistamate.com/insights/research/banking-financial-intermediation-age-of-ai/",
+        "artifact_identity": "approved_public_release_bytes_verified_against_release_record",
+        "publisher": "https://epistamate.com/insights/research/banking-financial-intermediation-age-of-ai/",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      },
+      "presentation": {
+        "cover_url": "https://epistamate.com/insights/research/banking-financial-intermediation-age-of-ai/portfolio-cover.jpg",
+        "cover_sha256": "1fa9103e661663f709a31887c976a9b92128edf51456dc09d136d876b72dddad"
+      }
+    },
+    {
+      "id": "binding-law-vs-non-binding-guidance",
+      "type": "article",
+      "standing": "published",
+      "title": "Binding law vs non-binding guidance: a distinction AI research tools collapse, with compliance consequences",
+      "summary": "For compliance work, source authority and legal status cannot be flattened into topical relevance.",
+      "canonical_url": "https://epistamate.com/insights/articles/binding-law-vs-non-binding-guidance.html",
+      "industries": [],
+      "themes": [
+        "Regulatory intelligence"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-06-21",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "cited-source-vs-supporting-source",
+      "type": "article",
+      "standing": "published",
+      "title": "A cited source and a supporting source are not the same thing. AI research tools treat them as if they are.",
+      "summary": "A citation resolving correctly does not establish that the cited material supports the proposition attached to it.",
+      "canonical_url": "https://epistamate.com/insights/articles/cited-source-vs-supporting-source.html",
+      "industries": [],
+      "themes": [
+        "Evidence and judgement"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-06-23",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "claim-correct-not-current",
+      "type": "article",
+      "standing": "published",
+      "title": "A claim can be correct, well-sourced, and no longer true",
+      "summary": "Citation accuracy and corroboration are not the same property as currency. A taxonomy for how claims expire.",
+      "canonical_url": "https://epistamate.com/insights/articles/claim-correct-not-current.html",
+      "industries": [],
+      "themes": [
+        "Evidence and judgement"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-08-03",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "recorded_relationships_only_not_exhaustive",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "compounding-evidence-problem-agentic-pipelines",
+      "type": "article",
+      "standing": "published",
+      "title": "The compounding evidence problem: why agentic research pipelines fail quietly",
+      "summary": "Dynamic pipelines inherit, transform and propagate evidence errors across stages.",
+      "canonical_url": "https://epistamate.com/insights/articles/compounding-evidence-problem-agentic-pipelines.html",
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "AI assurance and governance"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-06-24",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "confident-and-wrong",
+      "type": "article",
+      "standing": "published",
+      "title": "Confident and wrong: why AI can't tell you when it doesn't know",
+      "summary": "Output confidence is a property of generation, not an inspectable measure of the underlying evidence.",
+      "canonical_url": "https://epistamate.com/insights/articles/confident-and-wrong.html",
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "Research methods"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-06-10",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "dcbr-engine",
+      "type": "technical_paper",
+      "standing": "published",
+      "title": "A Domain-Configurable Bidirectional Reasoning Engine for Evidence-Grounded Decision Making: Architecture and Design",
+      "summary": "An architecture and design paper describing a domain-configurable reasoning engine for evidence-grounded knowledge outputs, its demonstrated variants and limitations.",
+      "canonical_url": "https://epistamate.com/insights/research/dcbr-engine/",
+      "industries": [],
+      "themes": [
+        "Research methods",
+        "Evidence and judgement",
+        "Cumulative intelligence"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-03-24",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Zenodo",
+      "abstract": "We describe the architecture of a domain-configurable reasoning engine that produces evidence-grounded knowledge outputs from natural language research questions and structured document inputs. The system is distinguished from the existing literature in claim verification and factuality evaluation by six properties that co-exist by design: (1) typed claim extraction, (2) multi-factor evidence-quality confidence scoring, (3) adversarial challenge as a first-class pipeline stage, (4) gap tracking as a typed persistent output, (5) cross-session compounding of evidential state, and (6) bidirectional operation over a shared persistent knowledge graph. A seventh design property — domain configurability of the complete apparatus — is not a property of the output but of the architecture itself: the source trust hierarchy, claim type vocabulary, scoring weights, and output format are runtime parameters, enabling the same binary to serve materially different domains without modification. We describe two deployed domain variants to demonstrate this claim. We discuss the prior art landscape, honest limitations of the current implementation, and four improvement paths that arise naturally from the architecture.",
+      "abstract_status": "approved_page_abstract",
+      "citation": "Sinha, A. (2026). A Domain-Configurable Bidirectional Reasoning Engine for Evidence-Grounded Decision Making: Architecture and Design. Zenodo. 10.5281/zenodo.19204972 .",
+      "rights": null,
+      "review_status": "Preprint",
+      "material_qualifications": [],
+      "editions": [
+        {
+          "id": "dcbr-engine-Version-1",
+          "label": "Version 1",
+          "date": "2026-03-24",
+          "doi": "10.5281/zenodo.19204972",
+          "external_url": "https://doi.org/10.5281/zenodo.19204972",
+          "date_precision": "day",
+          "artifacts": []
+        }
+      ],
+      "current_edition_id": "dcbr-engine-Version-1",
+      "availability": {
+        "abstract": "approved_page_abstract",
+        "citation": "publisher_supplied",
+        "rights": "not_available_in_projection",
+        "review_status": "explicitly_reported",
+        "edition": "represented",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "represented",
+        "relationships": "recorded_relationships_only_not_exhaustive",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": "https://epistamate.com/insights/research/dcbr-engine/#abstract-title",
+        "citation": "https://epistamate.com/insights/research/dcbr-engine/",
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "https://epistamate.com/insights/research/dcbr-engine/",
+        "review_status": "publication_registry_or_authoritative_page",
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "enterprise-ai-strategy-evidence-decisions",
+      "type": "article",
+      "standing": "published",
+      "title": "Enterprise AI Strategy: Good Advice, Uneven Evidence, Hard Decisions",
+      "summary": "What the emerging enterprise AI consensus gets right, what wider evidence changes, and what leaders must decide for themselves.",
+      "canonical_url": "https://epistamate.com/insights/articles/enterprise-ai-strategy-evidence-decisions.html",
+      "industries": [],
+      "themes": [
+        "Enterprise strategy",
+        "Evidence and judgement"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-11-07",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "recorded_relationships_only_not_exhaustive",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "https://epistamate.com/insights/articles/enterprise-ai-strategy-evidence-decisions.html",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "fragility-is-not-falsehood",
+      "type": "article",
+      "standing": "published",
+      "title": "Fragility is not falsehood. That's the harder problem.",
+      "summary": "A claim can be true and correctly cited while resting on an evidential base too fragile for the decision being made.",
+      "canonical_url": "https://epistamate.com/insights/articles/fragility-is-not-falsehood.html",
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "Research methods"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-05-30",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "governed-research-state",
+      "type": "technical_paper",
+      "standing": "published",
+      "title": "Governed Research State for AI-Assisted Analytical Work: An Implemented Reference Architecture for Evidence-Bearing State Around Frontier Models",
+      "summary": "An implemented reference architecture for persistent, inspectable analytical state around frontier model operations. The paper describes bounded author-run cases and does not establish improved research quality or productivity.",
+      "canonical_url": "https://epistamate.com/insights/research/governed-research-state/",
+      "industries": [],
+      "themes": [
+        "Cumulative intelligence",
+        "Research methods",
+        "Evidence and judgement",
+        "Human and AI collaboration"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-10-06",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Zenodo",
+      "abstract": "AI-assisted research is often described as a sequence of search, reading, synthesis, and writing. Evidence-sensitive analytical work is less linear. Information arrives unevenly, questions narrow, and later evidence can change the relevance or standing of earlier work. Model capacity is growing, but human attention and judgement remain scarce. These conditions recur in consulting, advisory, policy, regulatory, and diligence work, where an analysis may need to survive reopening, handover, or challenge after much of its rationale has been compressed into a final artefact.\n\nThis paper describes the Epistamate Research Workspace, a local-first prototype that keeps evidence-bearing analytical state outside individual frontier-model operations. The architecture separates source identity from representation, preserved evidence from model-facing attention, model proposals from researcher-authorised state, and analytical state from reader-facing outputs. It also records required consideration, review priority, admission, synthesis accounting, unresolved work, and researcher judgements of sufficiency for a stated use. None of these mechanisms is claimed as individually novel.\n\nTwo author-run cases exercise the current build. In a regulatory case, a contractual 48-hour incident-notification term missed by an earlier selective analysis was surfaced in a fresh run that used a later build, a different structural representation, and full represented-unit processing, and it survived into synthesis. This is one known-positive recovery, not a recall measure. In an automotive case, researcher-owned evidence was required for consideration without gaining elevated authority, and later context led the researcher to reject an earlier model proposal that had become stale.\n\nThe claim is bounded. The paper describes one implementation of persistent, inspectable analytical state around replaceable model operations. It does not establish improved research quality, retrieval quality, productivity, or human judgement, and handover between researchers was not tested. Even with effectively unlimited model context, a system can preserve evidence, rationale, and unresolved state and order items for review; it cannot make expertise and judgement uniform across people.",
+      "abstract_status": "approved_page_abstract",
+      "citation": "Sinha, A. (2026). Governed Research State for AI-Assisted Analytical Work: An Implemented Reference Architecture for Evidence-Bearing State Around Frontier Models. Zenodo. 10.5281/zenodo.23188285 .",
+      "rights": null,
+      "review_status": "Unreviewed technical paper",
+      "material_qualifications": [],
+      "editions": [
+        {
+          "id": "governed-research-state-2.0",
+          "label": "2.0",
+          "date": "2026-10-06",
+          "doi": "10.5281/zenodo.23188285",
+          "external_url": "https://doi.org/10.5281/zenodo.23188285",
+          "date_precision": "day",
+          "artifacts": []
+        },
+        {
+          "id": "governed-research-state-1",
+          "label": "1.0",
+          "doi": "10.5281/zenodo.23100100",
+          "external_url": "https://doi.org/10.5281/zenodo.23100100",
+          "date_precision": null,
+          "artifacts": []
+        }
+      ],
+      "current_edition_id": "governed-research-state-2.0",
+      "availability": {
+        "abstract": "approved_page_abstract",
+        "citation": "publisher_supplied",
+        "rights": "not_available_in_projection",
+        "review_status": "explicitly_reported",
+        "edition": "represented",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "represented",
+        "relationships": "recorded_relationships_only_not_exhaustive",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": "https://epistamate.com/insights/research/governed-research-state/#abstract-title",
+        "citation": "https://epistamate.com/insights/research/governed-research-state/",
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "https://epistamate.com/insights/research/governed-research-state/",
+        "review_status": "publication_registry_or_authoritative_page",
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "human-ai-collaboration-evidence",
+      "type": "article",
+      "standing": "published",
+      "title": "When humans and AI work together, what the evidence actually shows",
+      "summary": "A human reviewer being present is not the same as oversight working. What controlled research says about the combination.",
+      "canonical_url": "https://epistamate.com/insights/articles/human-ai-collaboration-evidence.html",
+      "industries": [],
+      "themes": [
+        "Human and AI collaboration",
+        "Human oversight"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-07",
+      "date_precision": "month",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "recorded_relationships_only_not_exhaustive",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "human-reviewer-not-one-variable",
+      "type": "article",
+      "standing": "published",
+      "title": "A human reviewer is not one variable. AI oversight requirements treat it like one.",
+      "summary": "Availability, competence and state fail independently. Oversight needs a more precise model of the human reviewer.",
+      "canonical_url": "https://epistamate.com/insights/articles/human-reviewer-not-one-variable.html",
+      "industries": [],
+      "themes": [
+        "Human and AI collaboration",
+        "Human oversight",
+        "AI assurance and governance"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-07-19",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "recorded_relationships_only_not_exhaustive",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "model-agreement-is-not-verification",
+      "type": "article",
+      "standing": "published",
+      "title": "A model agreeing with another model is not the same as a claim being verified.",
+      "summary": "Cross-model agreement can improve robustness without becoming independent corroboration.",
+      "canonical_url": "https://epistamate.com/insights/articles/model-agreement-is-not-verification.html",
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "Research methods"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-07-05",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "model-collapse-evidence-base",
+      "type": "article",
+      "standing": "published",
+      "title": "The internet is eating itself: model collapse and what it means for the evidence base",
+      "summary": "Synthetic content changes the evidence environment that future models and researchers depend on.",
+      "canonical_url": "https://epistamate.com/insights/articles/model-collapse-evidence-base.html",
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "Research methods"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-06-23",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "oil-and-gas-engineering-innovation-and-ai",
+      "type": "institutional_report",
+      "standing": "published",
+      "title": "Oil and Gas: How Engineering Innovation and AI Are Changing the Economics of the Industry",
+      "summary": "How AI-assisted engineering inquiry, dependable knowledge, commercial arrangements and operating capabilities change the economics of exploration, field development, production and refining.",
+      "canonical_url": "https://epistamate.com/insights/research/oil-and-gas-engineering-innovation-and-ai/",
+      "industries": [
+        "Oil and Gas"
+      ],
+      "themes": [
+        "Engineering economics",
+        "Industrial capabilities",
+        "Enterprise strategy"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "oil-gas-engineering-economics"
+      ],
+      "series": [],
+      "publication_date": "2026-12-05",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate Research",
+      "subtitle": "From exploration and field development to production and refining",
+      "abstract": "Improving the economics of an existing activity and making a previously unattractive activity worth pursuing are two distinct sources of economic value. Both matter when assessing what artificial intelligence (AI) is changing in oil and gas. A well that becomes cheaper to monitor, a discovery that can be developed through shared facilities, and a refinery that can evaluate a previously unattractive feedstock illustrate the underlying economic possibilities. Their value depends on the resource, engineering costs, infrastructure and commercial arrangements.\n\nThe investigation finds that AI is extending particular forms of engineering inquiry and operation within established industrial systems. Reported advances include wider seismic interpretation, design exploration, well-response estimation and specialised process control. Established engineering methods, better instrumentation and connectivity, optimisation and changes in field work also offer substantial opportunities for improvement. In many cases the technologies and working arrangements develop together. The evidence supports the economic importance of the integrated arrangements but seldom isolates the incremental financial contribution of AI.\n\nThe contribution of AI to the industry cannot be assessed solely through its deployment in operating systems. AI-assisted investigation may identify a better development design, reveal a commercial opportunity or contribute to engineering knowledge that can subsequently be embodied in equipment or established procedures. Other benefits depend on continuing AI-enabled analysis or control. These forms of contribution have different implications for investment, operational assurance and continuing technological dependencies.\n\nThe strongest evidence concerns particular advances in investigative capacity, engineering representations and recurring operating work. Sustained net returns attributable to AI, its effect on exploration investment returns, the cost of transferring capabilities and lasting competitive advantage remain much less well established. These limitations do not establish that either conventional engineering or AI generally contributes more economic value than the other.\n\nThere is a continuing case for industrial innovation using established engineering practices. AI-enabled approaches merit selective attention where they offer a relevant analytical or operating capability. Developments with credible potential but little relevant validation may warrant monitoring; a plausible improvement in a specific industrial problem may justify bounded experimentation. Operational deployment requires evidence of fitness for the intended conditions and an economic case for the complete arrangement. For operators, suppliers and investors, the significance of these choices lies in their effects on both existing activities and the opportunities that become worthwhile.",
+      "abstract_status": "approved_page_excerpt",
+      "citation": "Abhishek Sinha (2026). Oil and Gas: How Engineering Innovation and AI Are Changing the Economics of the Industry. Epistamate Research.",
+      "rights": {
+        "notice": "Reuse: Copyright © 2026 Abhishek Sinha. The original material in this report, where Epistamate or its author holds the relevant rights, is available under the Creative Commons Attribution 4.0 International licence (CC BY 4.0) . Readers are welcome to share, adapt and build upon it with appropriate attribution, a link to the licence and an indication of changes. Third-party material remains subject to its own rights and permissions.",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "review_status": null,
+      "material_qualifications": [
+        "This qualitative, comparative investigation examines public evidence concerning exploration and subsurface work, producing wells, and refining and processing. Selected known-field development and infrastructure relationships explain the interdependence of these activities. Its scope excludes a comprehensive survey of oil and gas, energy transition, all drilling operations, midstream and LNG markets, and enterprise-wide generative AI adoption.",
+        "The selected cases illuminate industrial mechanisms rather than represent adoption rates or industry-wide returns. The evidence rarely isolates sustained net financial returns specifically attributable to AI."
+      ],
+      "editions": [
+        {
+          "id": "oil-and-gas-engineering-innovation-and-ai-1.0",
+          "label": "1.0",
+          "date": "2026-12-05",
+          "date_precision": "day",
+          "artifacts": [
+            {
+              "id": "oil-and-gas-engineering-innovation-and-ai-approved-web-pdf-20261205",
+              "standing": "current",
+              "url": "https://epistamate.com/insights/research/oil-and-gas-engineering-innovation-and-ai/report.pdf",
+              "sha256": "ef5f0c43a79a288176bb70c9ece2cbc8633e99a44ff132660619d4c23a0ff6a3",
+              "bytes": 1460589,
+              "media_type": "application/pdf",
+              "pages": 33
+            }
+          ]
+        }
+      ],
+      "current_edition_id": "oil-and-gas-engineering-innovation-and-ai-1.0",
+      "availability": {
+        "abstract": "approved_page_excerpt",
+        "citation": "publisher_supplied",
+        "rights": "scoped_public_notice",
+        "review_status": "not_reported_in_projection",
+        "edition": "represented",
+        "qualifications": "approved_scope_extracts",
+        "doi": "not_reported_in_projection",
+        "relationships": "recorded_relationships_only_not_exhaustive",
+        "artifact_identity": "verified_local_rendition"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": "https://epistamate.com/insights/research/oil-and-gas-engineering-innovation-and-ai/#abstract-title",
+        "citation": "https://epistamate.com/insights/research/oil-and-gas-engineering-innovation-and-ai/",
+        "rights": "https://epistamate.com/insights/research/oil-and-gas-engineering-innovation-and-ai/",
+        "qualifications": "https://epistamate.com/insights/research/oil-and-gas-engineering-innovation-and-ai/",
+        "artifact_identity": "approved_public_release_bytes_verified_against_release_record",
+        "publisher": "https://epistamate.com/insights/research/oil-and-gas-engineering-innovation-and-ai/",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      },
+      "presentation": {
+        "cover_url": "https://epistamate.com/insights/research/oil-and-gas-engineering-innovation-and-ai/cover.jpg",
+        "cover_sha256": "7697e66113407764a417e17d06452df7f84cbf409a869f0e39881a7016aea50e"
+      }
+    },
+    {
+      "id": "peer-review-loop-breaking",
+      "type": "article",
+      "standing": "published",
+      "title": "The peer review loop is breaking",
+      "summary": "When AI participates in both production and review, the provenance of the evidence base matters more.",
+      "canonical_url": "https://epistamate.com/insights/articles/peer-review-loop-breaking.html",
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "Research methods"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-06-03",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "power-sector-ai-changing-economics-electricity",
+      "type": "institutional_report",
+      "standing": "published",
+      "title": "Power Sector: AI and the Changing Economics of Electricity",
+      "summary": "How AI changes the economics of electricity generation, delivery and consumption through engineering inquiry, customer requirements, dependable industrial capabilities and commercial and institutional arrangements.",
+      "canonical_url": "https://epistamate.com/insights/research/power-sector-ai-changing-economics-electricity/",
+      "industries": [
+        "Power Sector"
+      ],
+      "themes": [
+        "Engineering economics",
+        "Industrial capabilities",
+        "Enterprise strategy"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "power-sector-electricity-economics"
+      ],
+      "series": [],
+      "publication_date": "2026-12-09",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate Research",
+      "subtitle": "Evolving technologies, customer requirements and industrial capabilities across generation, delivery and consumption",
+      "abstract": "The economics of electricity are changing through developments on both sides of the industry. Artificial intelligence extends the scientific, engineering and operating possibilities of electricity enterprises, while the activities of their customers change the value of generating assets, networks and commercial commitments. Renewed demand growth in systems with long asset-development periods is an important part of the explanation. Some of the most consequential responses to AI-related demand involve established technologies and familiar industrial arrangements.\n\nElectricity is valuable when it can be delivered at the place, time and level of reliability required. An investment opportunity must therefore be distinguished from the capability to fulfil it, and the economic benefit to the electricity system from the return to the enterprise undertaking the investment. These relationships become particularly important when equipment and engineering resources are scarce, when commitments precede physical demand, or when the benefits of an alternative arrangement accrue to participants other than those developing it.\n\nThe industry’s opportunities lie in combinations of physical assets, scientific and engineering knowledge, customer capabilities and commercial and institutional arrangements. AI matters when it changes the economics of developing or exercising those combinations, or changes the activities that electricity customers undertake. The evidence is selective: recent investment examples are predominantly American, while technical and institutional evidence extends across several countries. The findings explain mechanisms and enterprise choices, rather than forecasting sector-wide prices, investment or AI returns.",
+      "abstract_status": "approved_page_excerpt",
+      "citation": "Sinha, A. (2026). Power Sector: AI and the Changing Economics of Electricity. Edition 1.0. Epistamate Research.",
+      "rights": {
+        "notice": "Reuse: Copyright © 2026 Abhishek Sinha. Original report content is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0) . Sharing and adaptation require appropriate attribution, licence identification and indication of changes. Third-party source material is excluded and remains subject to its own rights and permissions. No endorsement implied.",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "review_status": null,
+      "material_qualifications": [
+        "This report is a selective analytical investigation of electricity generation, storage, networks, consumption, industrial capabilities, commercial arrangements and related institutional conditions. It examines historical and contemporary engineering research, public technical records, company filings, regulatory decisions, operator and supplier accounts, and relevant economic studies. Cases were selected for their explanatory value and contrasting results, rather than as a statistically representative sample of electricity enterprises.",
+        "Evidence of physical experimentation, operational performance, numerical evaluation, commercial commitments and realised economic outcomes is interpreted according to the accomplishment actually examined. Conventional and adverse evidence is retained where it changes the comparison. Company estimates and reported savings are attributed, and specific market counterfactuals are not treated as independently observed general causal effects. Some studies are available only through their abstracts or selected originating accounts. Quantitative claims drawn from such sources are limited to those descriptions.",
+        "The report uses conceptual comparison across heterogeneous evidence. It does not provide a sector-wide return-on-investment estimate, a systematic adoption survey, an aggregate demand or price forecast, or a comprehensive engineering assessment of generation technologies. The investment decisions examined are predominantly US cases. The economic mechanisms may be relevant elsewhere, but their actual consequences depend on physical, commercial and regulatory conditions.",
+        "The interpretation distinguishes the development of a physical or industrial capability from its subsequent exercise, and treats shared operational decision capabilities, contractual commitments and institutional remuneration as economically consequential relationships. These are analytical interpretations of the cases and comparisons presented in the report, rather than independently measured sector-wide effects."
+      ],
+      "editions": [
+        {
+          "id": "power-sector-ai-changing-economics-electricity-1.0",
+          "label": "1.0",
+          "date": "2026-12-09",
+          "date_precision": "day",
+          "artifacts": [
+            {
+              "id": "power-sector-ai-changing-economics-electricity-approved-web-pdf-20261209",
+              "standing": "current",
+              "url": "https://epistamate.com/insights/research/power-sector-ai-changing-economics-electricity/report.pdf",
+              "sha256": "8e5e6782113d0a88a541243c97580f11be8304ac4b8ba9c85cb8b29bcc046a9d",
+              "bytes": 720892,
+              "media_type": "application/pdf",
+              "pages": 35
+            }
+          ]
+        }
+      ],
+      "current_edition_id": "power-sector-ai-changing-economics-electricity-1.0",
+      "availability": {
+        "abstract": "approved_page_excerpt",
+        "citation": "publisher_supplied",
+        "rights": "scoped_public_notice",
+        "review_status": "not_reported_in_projection",
+        "edition": "represented",
+        "qualifications": "approved_scope_extracts",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "verified_local_rendition"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": "https://epistamate.com/insights/research/power-sector-ai-changing-economics-electricity/#abstract-title",
+        "citation": "https://epistamate.com/insights/research/power-sector-ai-changing-economics-electricity/",
+        "rights": "https://epistamate.com/insights/research/power-sector-ai-changing-economics-electricity/",
+        "qualifications": "https://epistamate.com/insights/research/power-sector-ai-changing-economics-electricity/",
+        "artifact_identity": "approved_public_release_bytes_verified_against_release_record",
+        "publisher": "https://epistamate.com/insights/research/power-sector-ai-changing-economics-electricity/",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      },
+      "presentation": {
+        "cover_url": "https://epistamate.com/insights/research/power-sector-ai-changing-economics-electricity/portfolio-cover.jpg",
+        "cover_sha256": "313aaaff1b731e0ee310282384a722a6dffa9b1eb06b806197d3448756904ec8"
+      }
+    },
+    {
+      "id": "regwatch",
+      "type": "technical_paper",
+      "standing": "published",
+      "title": "RegWatch: Domain-Configurable Bidirectional Reasoning as Epistemic Infrastructure for Regulatory Intelligence",
+      "summary": "A technical paper describing a regulatory intelligence configuration of the DCBR engine, operational research sessions, a baseline comparison and limitations.",
+      "canonical_url": "https://epistamate.com/insights/research/regwatch/",
+      "industries": [],
+      "themes": [
+        "Regulatory intelligence",
+        "Research methods",
+        "Evidence and judgement",
+        "Cumulative intelligence"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-03-29",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Zenodo",
+      "abstract": "We present RegWatch, a domain-specific configuration of the domain-configurable bidirectional reasoning engine (DCBR) [Sinha 2026a], instantiated as regulatory compliance intelligence infrastructure. We argue that the six co-present architectural properties of DCBR — typed claim extraction, multi-factor evidence-quality confidence scoring, adversarial challenge as a pipeline stage, gap tracking as a typed persistent output, cross-session compounding of evidential state, and bidirectional operation — constitute, when deployed in a high-stakes multi-source compliance domain, a proposed set of jointly necessary architectural properties for an epistemic infrastructure layer: a shared, provenance-tracked, audit-ready knowledge substrate upon which compliant human decision-making can be grounded. We present seven operational research sessions spanning the EU regulatory triad (AI Act, GDPR, DORA) and pharmaceutical/life sciences regulatory frameworks, demonstrating that the system reliably extracts and structures multi-jurisdictional obligations, identifies and maps inter-regime conflicts, quantifies knowledge gaps with typed persistence, and produces point-in-time auditability consistent with EU AI Act Article 12 requirements. We present a novel baseline comparison: the identical compliance question answered by a live general-purpose LLM baseline versus RegWatch, demonstrating six structural output differences. We perform a systematic prior art comparison against the decompose-then-verify family (FActScore, SAFE, VeriScore, VeriFastScore), ClaimVer, GraphRAG, and MemGPT, and a structured self-critique of the architecture’s limitations. We propose a research agenda for evaluation methodology appropriate to this class of system, including a benchmark design for epistemic infrastructure evaluation.",
+      "abstract_status": "approved_page_abstract",
+      "citation": "Sinha, A. (2026). RegWatch: Domain-Configurable Bidirectional Reasoning as Epistemic Infrastructure for Regulatory Intelligence. Zenodo. 10.5281/zenodo.19301680 .",
+      "rights": null,
+      "review_status": "Preprint",
+      "material_qualifications": [],
+      "editions": [
+        {
+          "id": "regwatch-Version-1",
+          "label": "Version 1",
+          "date": "2026-03-29",
+          "doi": "10.5281/zenodo.19301680",
+          "external_url": "https://doi.org/10.5281/zenodo.19301680",
+          "date_precision": "day",
+          "artifacts": []
+        }
+      ],
+      "current_edition_id": "regwatch-Version-1",
+      "availability": {
+        "abstract": "approved_page_abstract",
+        "citation": "publisher_supplied",
+        "rights": "not_available_in_projection",
+        "review_status": "explicitly_reported",
+        "edition": "represented",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "represented",
+        "relationships": "recorded_relationships_only_not_exhaustive",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": "https://epistamate.com/insights/research/regwatch/#abstract-title",
+        "citation": "https://epistamate.com/insights/research/regwatch/",
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "https://epistamate.com/insights/research/regwatch/",
+        "review_status": "publication_registry_or_authoritative_page",
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "reimagining-job-roles-and-families",
+      "type": "institutional_report",
+      "standing": "published",
+      "title": "Reimagining job roles and families in the AI age",
+      "summary": "AI changes the economics of existing activities and can alter both the contribution a professional makes and the business an enterprise pursues. The research connects these possibilities with the structures that organise work, sustain expertise and determine professional value.",
+      "canonical_url": "https://epistamate.com/insights/research/reimagining-job-roles-and-families/",
+      "industries": [],
+      "themes": [
+        "Organisational design",
+        "Professional work",
+        "Enterprise strategy"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "job-roles-families"
+      ],
+      "series": [],
+      "publication_date": "2026-12-01",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "subtitle": "Enterprise possibilities, professional capability and the economics of contribution",
+      "abstract": "AI changes the economics of existing activities and can alter both the contribution a professional makes and the business an enterprise pursues. The research connects these possibilities with the structures that organise work, sustain expertise and determine professional value.\n\nThe selected evidence documents changes in work allocation and mobility more clearly than enduring changes in grades, pay and families. The practical response is to preserve arrangements that continue to serve the enterprise and adapt those whose economic, professional or institutional rationale has changed.",
+      "abstract_status": "approved_page_excerpt",
+      "citation": "Abhishek Sinha (2026). Reimagining job roles and families in the AI age. Epistamate Research & Insights.",
+      "rights": {
+        "notice": "Reuse: The original material in this report, where Epistamate or its author holds the relevant rights, is available under the Creative Commons Attribution 4.0 International licence (CC BY 4.0) . Readers are welcome to share, adapt and build upon it with appropriate attribution, a link to the licence and an indication of changes. Third-party material remains subject to its own rights and permissions.",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "review_status": null,
+      "material_qualifications": [
+        "The report examines enterprise possibilities, professional families, responsibility, career and remuneration arrangements. It draws on enterprise examples, professional methods and management research, with references and methodological qualifications in the full report."
+      ],
+      "editions": [
+        {
+          "id": "reimagining-job-roles-and-families-1.0",
+          "label": "1.0",
+          "date": "2026-12-01",
+          "date_precision": "day",
+          "artifacts": [
+            {
+              "id": "reimagining-job-roles-and-families-approved-web-pdf-20261205",
+              "standing": "current",
+              "url": "https://epistamate.com/insights/research/reimagining-job-roles-and-families/report.pdf",
+              "sha256": "156d471cca0d20a3ae106aff2e2b73d83f2eb4a186405e97aadb782f492445bc",
+              "bytes": 1867723,
+              "media_type": "application/pdf",
+              "pages": 29
+            }
+          ]
+        }
+      ],
+      "current_edition_id": "reimagining-job-roles-and-families-1.0",
+      "availability": {
+        "abstract": "approved_page_excerpt",
+        "citation": "publisher_supplied",
+        "rights": "scoped_public_notice",
+        "review_status": "not_reported_in_projection",
+        "edition": "represented",
+        "qualifications": "approved_scope_extracts",
+        "doi": "not_reported_in_projection",
+        "relationships": "recorded_relationships_only_not_exhaustive",
+        "artifact_identity": "verified_local_rendition"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": "https://epistamate.com/insights/research/reimagining-job-roles-and-families/#abstract-title",
+        "citation": "https://epistamate.com/insights/research/reimagining-job-roles-and-families/",
+        "rights": "https://epistamate.com/insights/research/reimagining-job-roles-and-families/",
+        "qualifications": "https://epistamate.com/insights/research/reimagining-job-roles-and-families/",
+        "artifact_identity": "approved_public_release_bytes_verified_against_release_record",
+        "publisher": "https://epistamate.com/insights/research/reimagining-job-roles-and-families/",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      },
+      "presentation": {
+        "cover_url": "https://epistamate.com/insights/research/reimagining-job-roles-and-families/cover.jpg",
+        "cover_sha256": "5942d2dbbdd62398f65686b89bf42b0faa993ef08a0ccf3fb7196aedb33a5a0c"
+      }
+    },
+    {
+      "id": "scarce-resource-is-attention",
+      "type": "article",
+      "standing": "published",
+      "title": "The Scarce Resource Isn't Information. It's Attention.",
+      "summary": "Different professions run on different sources and different assurance standards, but they share one increasingly scarce resource: human attention.",
+      "canonical_url": "https://epistamate.com/insights/articles/scarce-resource-is-attention.html",
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "Research methods",
+        "Professional work"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-09-16",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "unfinished-ai-enterprise",
+      "type": "essay",
+      "standing": "published",
+      "title": "The Unfinished AI Enterprise",
+      "summary": "A successful AI programme can meet its objectives while changing the organisation's understanding of its work, decisions, capabilities and future opportunities.",
+      "canonical_url": "https://abhishek-sinha-bgl.github.io/articles/unfinished-ai-enterprise.html",
+      "industries": [],
+      "themes": [
+        "Enterprise strategy",
+        "Organisational design"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-10-16",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Abhishek Sinha",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "verification-trap-expertise-atrophy",
+      "type": "article",
+      "standing": "published",
+      "title": "AI research tools erode the one expertise that can catch what they get wrong",
+      "summary": "The verification capacity of the reviewer can decline as the tool substitutes for the work that built it.",
+      "canonical_url": "https://epistamate.com/insights/articles/verification-trap-expertise-atrophy.html",
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "Human and AI collaboration",
+        "Professional work"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-06-23",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "none_recorded_in_this_collection",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "when-ai-changes-world-around-enterprise",
+      "type": "essay",
+      "standing": "published",
+      "title": "When AI Changes the World Around the Enterprise",
+      "summary": "AI is changing not only what enterprises can do, but the competitive, social and regulatory environment in which their decisions must succeed.",
+      "canonical_url": "https://abhishek-sinha-bgl.github.io/articles/when-ai-changes-world-around-enterprise.html",
+      "industries": [],
+      "themes": [
+        "Enterprise strategy"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-10-31",
+      "date_precision": "day",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Abhishek Sinha",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "recorded_relationships_only_not_exhaustive",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    },
+    {
+      "id": "when-evidence-does-not-converge",
+      "type": "article",
+      "standing": "published",
+      "title": "When Evidence Does Not Converge",
+      "summary": "A synthesized answer can read smoothly while credible evidence still points in different directions. How to diagnose disagreement before resolving it.",
+      "canonical_url": "https://epistamate.com/insights/articles/when-evidence-does-not-converge.html",
+      "industries": [],
+      "themes": [
+        "Evidence and judgement",
+        "Research methods"
+      ],
+      "enterprises": [],
+      "investigations": [],
+      "series": [],
+      "publication_date": "2026-08",
+      "date_precision": "month",
+      "authors": [
+        {
+          "name": "Abhishek Sinha",
+          "orcid": "https://orcid.org/0009-0006-1638-9614"
+        }
+      ],
+      "publisher": "Epistamate",
+      "abstract": null,
+      "abstract_status": "not_available_in_projection",
+      "citation": null,
+      "rights": null,
+      "review_status": null,
+      "material_qualifications": [],
+      "editions": [],
+      "availability": {
+        "abstract": "not_available_in_projection",
+        "citation": "not_available_in_projection",
+        "rights": "not_available_in_projection",
+        "review_status": "not_reported_in_projection",
+        "edition": "not_reported_in_projection",
+        "qualifications": "not_separately_extracted_check_abstract_and_full_work",
+        "doi": "not_reported_in_projection",
+        "relationships": "recorded_relationships_only_not_exhaustive",
+        "artifact_identity": "not_reported_in_projection"
+      },
+      "provenance": {
+        "identity_and_associations": "publication_registry",
+        "summary": "approved_catalogue_description",
+        "abstract": null,
+        "citation": null,
+        "rights": null,
+        "qualifications": null,
+        "artifact_identity": "not_reported_in_projection",
+        "publisher": "publication_registry",
+        "review_status": null,
+        "edition_identity": "publication_registry"
+      }
+    }
+  ],
+  "investigations": [
+    {
+      "id": "automotive-engineering-manufacturing",
+      "label": "Automotive engineering and manufacturing"
+    },
+    {
+      "id": "telecommunications-business-networks",
+      "label": "Telecommunications business and networks"
+    },
+    {
+      "id": "oil-gas-engineering-economics",
+      "label": "Oil and Gas engineering economics"
+    },
+    {
+      "id": "job-roles-families",
+      "label": "Job roles and families"
+    },
+    {
+      "id": "agentic-soc",
+      "label": "Agentic SOC"
+    },
+    {
+      "id": "power-sector-electricity-economics",
+      "label": "Power sector electricity economics"
+    },
+    {
+      "id": "banking-financial-intermediation",
+      "label": "Banking and financial intermediation"
+    }
+  ],
+  "series": [
+    {
+      "id": "automotive-article-series",
+      "label": "AI and the Automotive Industry"
+    },
+    {
+      "id": "telecommunications-article-series",
+      "label": "AI and the Telecommunications Industry"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "ai-automotive-engineering-manufacturing",
+      "to": "ai-automotive-rd-engineering",
+      "type": "companion_article"
+    },
+    {
+      "from": "ai-automotive-engineering-manufacturing",
+      "to": "ai-automotive-manufacturing",
+      "type": "companion_article"
+    },
+    {
+      "from": "ai-evolving-telecommunications-business",
+      "to": "ai-telecommunications-business",
+      "type": "companion_article"
+    },
+    {
+      "from": "ai-evolving-telecommunications-business",
+      "to": "ai-telecom-networks",
+      "type": "companion_article"
+    },
+    {
+      "from": "reimagining-job-roles-and-families",
+      "to": "ai-enterprise-organisational-design",
+      "type": "related_reading"
+    },
+    {
+      "from": "reimagining-job-roles-and-families",
+      "to": "when-ai-changes-world-around-enterprise",
+      "type": "related_reading"
+    },
+    {
+      "from": "regwatch",
+      "to": "dcbr-engine",
+      "type": "derived_configuration",
+      "reason": "RegWatch explicitly instantiates the DCBR architecture for regulatory compliance intelligence."
+    },
+    {
+      "from": "when-evidence-does-not-converge",
+      "to": "claim-correct-not-current",
+      "type": "related_reading",
+      "reason": "The article explicitly distinguishes temporal validity from disagreement between comparable claims and refers to the earlier article."
+    },
+    {
+      "from": "human-ai-collaboration-evidence",
+      "to": "human-reviewer-not-one-variable",
+      "type": "related_reading",
+      "reason": "The later article explicitly develops the earlier distinction between reviewer availability, competence and state in the context of human-AI collaboration."
+    },
+    {
+      "from": "governed-research-state",
+      "to": "when-evidence-does-not-converge",
+      "type": "related_reading",
+      "reason": "The article examines how credible disagreement can disappear in synthesis; the paper describes preserving evidence, unresolved work and researcher judgement in analytical state. This is complementary reading, not evidence that the architecture resolves disagreement."
+    },
+    {
+      "from": "oil-and-gas-engineering-innovation-and-ai",
+      "to": "enterprise-ai-strategy-evidence-decisions",
+      "type": "related_reading",
+      "reason": "The report distinguishes improving existing activities from making alternative activities viable and qualifies AI-specific financial attribution; the article distinguishes task gains, enterprise value and competitive advantage and asks which constraints and costs govern an investment."
+    }
+  ],
+  "snapshot_sha256": "1ae910cdc87c57309a3ce4932357074a0a914f1f6dbfdc01b4f8236bb69ecc43"
+}

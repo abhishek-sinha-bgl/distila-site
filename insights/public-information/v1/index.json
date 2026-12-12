@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "scope": "Published works represented in Epistamate's Research and Articles & Essays destinations, including canonical external essays and technical paper landing pages. Not an exhaustive personal-site bibliography.",
+  "publications": "https://epistamate.com/insights/public-information/v1/publications.json",
+  "offerings": "https://epistamate.com/insights/public-information/v1/offerings.json",
+  "schema": "https://epistamate.com/insights/public-information/v1/schema.json",
+  "snapshot_sha256": "1ae910cdc87c57309a3ce4932357074a0a914f1f6dbfdc01b4f8236bb69ecc43",
+  "change_semantics": "Current snapshot only. Differences do not establish substantive change or correction; consult approved edition and release information."
+}
