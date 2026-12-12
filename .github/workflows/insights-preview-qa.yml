@@ -4,7 +4,7 @@ on:
     branches: [main]
   push:
     branches: [main]
-    paths: ['insights/**', 'vercel.json', 'sitemap.xml', 'scripts/verify_insights*.py', 'scripts/generate_*.mjs', 'scripts/diagnose_doi_registration.py', 'data/publication*.json', '.github/workflows/insights-preview-qa.yml']
+    paths: ['insights/**', 'vercel.json', 'sitemap.xml', 'scripts/verify_insights*.py', 'scripts/generate_*.mjs', 'scripts/generate_public_information.py', 'scripts/build_public_site.mjs', 'scripts/verify_public_boundary.py', 'scripts/verify_public_information_contract.py', 'data/public-boundary.json', 'data/public-information-schema.json', '*.html', 'assets/**', 'api/**', 'scripts/diagnose_doi_registration.py', 'data/publication*.json', '.github/workflows/insights-preview-qa.yml']
 permissions:
   contents: read
 jobs:
@@ -19,10 +19,18 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install pymupdf pillow playwright
+      - run: pip install jsonschema
       - run: python scripts/verify_insights.py
+      - run: python scripts/generate_public_information.py --check
+      - run: node scripts/build_public_site.mjs
+      - run: python scripts/verify_public_boundary.py
+      - run: python scripts/verify_public_information_contract.py
+      - run: node scripts/verify_demo_method_guards.mjs
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/verify_insights_browser.py
         if: github.event_name == 'pull_request'
+        env:
+          PUBLIC_SITE_ROOT: public-build
       - name: Collect independent DOI registration diagnostics
         run: python scripts/diagnose_doi_registration.py
       - name: Verify original external publication destinations
@@ -31,6 +39,9 @@ jobs:
       - name: Verify public production pages, metadata, PDF, redirects and DOI destinations
         if: github.event_name == 'push'
         run: python scripts/verify_insights_hosted.py https://epistamate.com
+      - name: Verify production boundary after deployment
+        if: github.event_name == 'push'
+        run: python scripts/verify_public_boundary.py --hosted https://epistamate.com
       - name: Exercise actual public publication navigation and PDF actions
         if: github.event_name == 'push'
         env:

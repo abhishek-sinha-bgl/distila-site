@@ -31,11 +31,16 @@ class Handler(SimpleHTTPRequestHandler):
         if path in redirects:
             self.send_response(308);self.send_header("Location",redirects[path]);self.end_headers();return
         super().do_GET()
-server=ThreadingHTTPServer(("127.0.0.1",0),partial(Handler,directory=str(ROOT)))
+SITE=Path(os.environ.get("PUBLIC_SITE_ROOT",str(ROOT))).resolve()
+server=ThreadingHTTPServer(("127.0.0.1",0),partial(Handler,directory=str(SITE)))
 Thread(target=server.serve_forever,daemon=True).start()
 origin=os.environ.get("INSIGHTS_ORIGIN",f"http://127.0.0.1:{server.server_port}").rstrip("/")
 if not os.environ.get("INSIGHTS_ORIGIN"):
     subprocess.run(["node","scripts/generate_discovery_destinations.mjs","--qa-growth"],cwd=ROOT,check=True)
+    if SITE!=ROOT:
+        import shutil
+        (SITE/"qa").mkdir(exist_ok=True)
+        shutil.copy2(ROOT/"qa/research-growth.html",SITE/"qa/research-growth.html")
 
 results=[]; failures=[]; observations=[]
 with sync_playwright() as p:
