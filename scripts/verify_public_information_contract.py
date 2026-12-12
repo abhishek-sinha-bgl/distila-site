@@ -20,7 +20,7 @@ for w in d["publications"]:
  if r["review_status"]:assert n["creativeWorkStatus"]==r["review_status"]
  if r["editions"][0].get("doi"):assert n.get("identifier")==r["editions"][0]["doi"]
 for w in s["publications"]:
- assert set(w["availability"])=={"abstract","citation","rights","review_status","edition","qualifications","doi","relationships"}
+ assert set(w["availability"])=={"abstract","citation","rights","review_status","edition","qualifications","doi","relationships","artifact_identity"}
  assert w["provenance"]["identity_and_associations"]=="publication_registry"
  assert (w["abstract"] is None)==(w["abstract_status"]=="not_available_in_projection")
  if w["type"]=="institutional_report":assert w["rights"] and w["abstract"] and w["material_qualifications"] and w["editions"][0]["artifacts"][0]["sha256"]
@@ -38,6 +38,10 @@ if p["public_information"]:
  data=J(folder+"publications.json");offers=J(folder+"offerings.json");schema=J(folder+"schema.json");index=J(folder+"index.json")
  Draft202012Validator.check_schema(schema)
  Draft202012Validator(schema).validate(data)
+ Draft202012Validator(schema).validate(offers)
+ Draft202012Validator(schema).validate(index)
+ assert len({x["id"] for x in offers["offerings"]})==len(offers["offerings"])
+ assert all(x["enquiry_url"].startswith("mailto:") and x["availability"]=="confirm_by_enquiry" for x in offers["offerings"])
  assert offers["offerings"]==o
  checksum=data.pop("snapshot_sha256")
  assert checksum==hashlib.sha256(json.dumps(data,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()).hexdigest()==index["snapshot_sha256"]

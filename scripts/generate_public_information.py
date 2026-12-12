@@ -1,6 +1,6 @@
 """Experimental public projection. Standard library only; no models, network or private sources."""
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit, parse_qs
 from html import unescape
 import argparse, copy, hashlib, json, re, xml.etree.ElementTree as ET
 
@@ -92,6 +92,11 @@ def public_record(d,p,html):
     if rec["editions"]:rec["current_edition_id"]=rec["editions"][0]["id"]
     rec["availability"]={"abstract":rec["abstract_status"],"citation":"publisher_supplied" if rec["citation"] else "not_available_in_projection","rights":"scoped_public_notice" if rec["rights"] else "not_available_in_projection","review_status":"explicitly_reported" if rec["review_status"] else "not_reported_in_projection","edition":"represented" if rec["editions"] else "not_reported_in_projection","qualifications":"approved_scope_extracts" if rec["material_qualifications"] else "not_separately_extracted_check_abstract_and_full_work","doi":"represented" if any(e.get("doi") for e in rec["editions"]) else "not_reported_in_projection","relationships":"recorded_relationships_only_not_exhaustive"}
     rec["provenance"]={"identity_and_associations":"publication_registry","summary":"approved_catalogue_description","abstract":p["canonical_url"]+"#abstract-title" if rec["abstract"] else None,"citation":p["canonical_url"] if rec["citation"] else None,"rights":p["canonical_url"] if rec["rights"] else None,"qualifications":p["canonical_url"] if rec["material_qualifications"] else None,"artifact_identity":"approved_public_release_bytes_verified_against_release_record" if any(e["artifacts"] for e in rec["editions"]) else "not_reported_in_projection"}
+    rec["availability"]["artifact_identity"]="verified_local_rendition" if any(a.get("sha256") for e in rec["editions"] for a in e["artifacts"]) else "not_reported_in_projection"
+    rec["availability"]["relationships"]="recorded_relationships_only_not_exhaustive" if any(p["id"] in (x["from"],x["to"]) for x in d["relationships"]) else "none_recorded_in_this_collection"
+    rec["provenance"]["publisher"]=p["canonical_url"] if n.get("publisher") else "publication_registry"
+    rec["provenance"]["review_status"]="publication_registry_or_authoritative_page" if rec["review_status"] else None
+    rec["provenance"]["edition_identity"]="publication_registry"
     if p["type"]=="institutional_report":
         folder=(ROOT/p["source"]["path"]).parent
         cover=folder/"portfolio-cover.jpg"
@@ -119,7 +124,19 @@ def offerings(research,workshop,possibilities):
         ("workflow-assurance","GenAI workflow assurance","genai-control-evidence-review.html","exploratory_application_enquire","An AI workflow can satisfy","Actual assurance conclusions require evidence","Discuss a workflow review")]:
         h=READ(page)
         items.append(dict(id=slug,name=title,status=status,description=paragraph(h,needle),indicative_arrangements=paragraph(h,second),conditions="Enquire about suitability and availability. No general-purpose hosted service, commercial terms or automated intake is established.",source_url=ORIGIN+"/"+page,enquiry_email="hello@epistamate.com",enquiry_subject=subject))
-    for o in items:o["status_basis"]="Interpretation of authoritative public page and existing pilot/early-access descriptions; confirm current availability by enquiry."
+    ctas={"commissioned-research":"Contact us about commissioned research","research-partnership":"Contact us about commissioned research","workshop":"Discuss your organisational question","reasoning-view":"Have a report in mind?","advisory":"Discuss an advisory application","assurance":"Discuss a possibility","research-workspace":"Discuss the Research Workspace","decision-continuity":"Explore a decision with us","workflow-assurance":"Discuss a workflow review"}
+    for o in items:
+        route=o["source_url"].split("#")[0].removeprefix(ORIGIN+"/")
+        h=READ(route+"index.html" if route.endswith("/") else route)
+        links=[unescape(m[0]) for m in re.findall(r'<a\b[^>]*href="(mailto:[^"]+)"[^>]*>([\s\S]*?)</a>',h) if ctas[o["id"]] in plain(m[1])]
+        assert len(links)==1,("enquiry route",o["id"])
+        u=urlsplit(links[0])
+        o["enquiry_url"]=links[0]
+        o["enquiry_email"]=u.path
+        o["enquiry_subject"]=parse_qs(u.query).get("subject",[None])[0]
+        o["status_basis"]="Interpretation of authoritative public page and existing pilot/early-access descriptions; confirm current availability by enquiry."
+        o["availability"]="confirm_by_enquiry"
+        o["provenance"]={"description":o["source_url"],"indicative_arrangements":o["source_url"],"status":"source_grounded_interpretation_not_verified_scheduling", "enquiry_url":o["source_url"]}
     return items
 
 def compare(old,new):
