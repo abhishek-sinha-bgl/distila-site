@@ -100,15 +100,17 @@ def public_record(d,p,html):
     return rec
 
 def offerings(research,workshop,possibilities):
-    src=ORIGIN+"/insights/research/#commissioned-research"
-    section=research[research.index('id="commissioned-research"'):research.index("</section>",research.index('id="commissioned-research"'))]
-    condition=paragraph(section,"Scope, deliverables, commercial terms")
+    # Editorial source moved to the dedicated professional page. No new public projection is enabled.
+    src=ORIGIN+"/commissioned-research.html"
+    commission=READ("commissioned-research.html")
+    condition=paragraph(commission,"Scope, responsibilities, information access")
+    arrangements=paragraph(commission,"These are possible professional arrangements")
     items=[]
-    for slug,title in [("commissioned-research","Commissioned enterprise research"),("research-partnership","Enterprise research partnership")]:
-        m=re.search(r"<h3>"+re.escape(title)+r"</h3>([\s\S]*?)</article>",section)
+    for slug,title,heading in [("commissioned-research","Commissioned enterprise research","Focused investigation"),("research-partnership","Enterprise research partnership","Continuing research relationship")]:
+        m=re.search(r"<h3>"+re.escape(heading)+r"</h3>([\s\S]*?)</article>",commission)
         assert m
         pp=paragraphs(m[1])
-        items.append(dict(id=slug,name=title,status="offered_subject_to_agreement",description=pp[0],indicative_arrangements=pp[1],conditions=condition,source_url=src,enquiry_email="hello@epistamate.com",enquiry_subject="Commissioned enterprise research"))
+        items.append(dict(id=slug,name=title,status="offered_subject_to_agreement",description=pp[0],indicative_arrangements=arrangements,conditions=condition,source_url=src,enquiry_email="hello@epistamate.com",enquiry_subject="Commissioned enterprise research"))
     items.append(dict(id="workshop",name="Organisational Intelligence Workshop",status="pilot_enquire",description=paragraph(workshop,"five-day, facilitator-led workshop"),indicative_arrangements=paragraph(workshop,"Group and individual learning reports"),conditions="Enquire to confirm availability and arrangements; no booking or price commitment.",source_url=ORIGIN+"/workshop.html",enquiry_email="hello@epistamate.com",enquiry_subject="Organisational Intelligence Workshop"))
     items.append(dict(id="reasoning-view",name="Reasoning View",status="evolving_approach_enquire",description=paragraph(possibilities,"What if your next report carried its reasoning"),indicative_arrangements=paragraph(possibilities,"One useful companion."),conditions="An exploratory professional conversation, not an available automated document processing service.",source_url=ORIGIN+"/possibilities.html",enquiry_email="hello@epistamate.com",enquiry_subject="Exploring a Reasoning View"))
     for slug,title,page,status,needle,second,subject in [
@@ -188,13 +190,14 @@ def build():
     offers=offerings(research,workshop,poss)
     nodes=graph(research);coll=next(n for n in nodes if n["@type"]=="CollectionPage")
     coll["hasPart"]=[{"@id":r["canonical_url"]+("#report" if r["type"]=="institutional_report" else "#publication")} for r in records if r["type"] in ("institutional_report","technical_paper")]
-    nodes=[n for n in nodes if n.get("@type") not in ("Report","ScholarlyArticle")]
+    nodes=[n for n in nodes if n.get("@type") not in ("Report","ScholarlyArticle") and n.get("@id") not in (ORIGIN+"/insights/research/#offering-commissioned-research",ORIGIN+"/insights/research/#offering-research-partnership")]
     # Preserve existing embedded technical bibliographic metadata, now generated
     # directly from the canonical corrected detail pages rather than a second inventory.
     for p in d["publications"]:
         if p["standing"]=="published" and p["type"]=="technical_paper":
             nodes.append(entity_node(graph(files[p["source"]["path"]]),p))
-    for path,html,ns in [("insights/research/index.html",research,nodes),("workshop.html",workshop,graph(workshop)),("possibilities.html",poss,graph(poss)),*[(x,READ(x),graph(READ(x))) for x in ("advisory.html","assurance.html","epistamate_demo.html","strategy.html","genai-control-evidence-review.html")]]:
+    commission=READ("commissioned-research.html")
+    for path,html,ns in [("commissioned-research.html",commission,[n for n in graph(commission) if n.get("@id") not in (ORIGIN+"/commissioned-research.html#offering-commissioned-research",ORIGIN+"/commissioned-research.html#offering-research-partnership")]),("insights/research/index.html",research,nodes),("workshop.html",workshop,graph(workshop)),("possibilities.html",poss,graph(poss)),*[(x,READ(x),graph(READ(x))) for x in ("advisory.html","assurance.html","epistamate_demo.html","strategy.html","genai-control-evidence-review.html")]]:
         here=[o for o in offers if o["source_url"].split("#")[0]==ORIGIN+("/insights/research/" if path.startswith("insights") else "/"+path)]
         ids={o["source_url"].split("#")[0]+"#offering-"+o["id"] for o in here}
         ns=[n for n in ns if n.get("@id") not in ids]
