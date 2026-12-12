@@ -78,21 +78,21 @@ for slug,doi in SLUGS.items():
         for filename,digest in artwork_expected.items():
             artwork=p.parent/filename
             check(artwork.is_file() and hashlib.sha256(artwork.read_bytes()).hexdigest()==digest,"Approved web artwork missing or changed: "+filename,blockers)
-        check(any(a.get("src")==route+"cover.jpg" for a in page.elements("img")),"Exact raster cover not used")
+        check(any(a.get("src")==route+"portfolio-cover.jpg" for a in page.elements("img")),"Harmonised website portfolio cover not used")
         if slug=="banking-financial-intermediation-age-of-ai":
             from PIL import Image
             with Image.open(p.parent/"cover.jpg") as im:
                 w,h=im.size
             check(meta.get("citation_publication_date")=="2026/12/10" and meta.get("article:published_time")=="2026-12-10","Banking citation and social dates")
             check(meta.get("og:image")==canonical+"cover.jpg" and meta.get("og:image:width")==str(w) and meta.get("og:image:height")==str(h),"Banking social cover identity/dimensions")
-            check(any(a.get("src")==route+"cover.jpg" and a.get("width")==str(w) and a.get("height")==str(h) for a in page.elements("img")),"Banking cover dimensions")
+            check(any(a.get("src")==route+"portfolio-cover.jpg" and a.get("width")=="680" and a.get("height")=="896" for a in page.elements("img")),"Banking cover dimensions")
             check(any(a.get("href")=="https://orcid.org/0009-0006-1638-9614" for a in page.elements("a")),"Banking ORCID missing")
             check(any(a.get("href")=="https://creativecommons.org/licenses/by/4.0/" and a.get("rel")=="license" for a in page.elements("a")),"Banking scoped licence missing")
             raw=p.read_text()
             check(raw.count('class="publication-finding"')==5 and "54 references" in raw,"Banking findings/reference count")
             check("third-party" in raw.lower() and "separately controlled data" in raw and "statutory exceptions" in raw,"Banking scoped rights notice")
             check("AI assistance was used in research support" in raw,"Banking AI-assistance disclosure")
-            check('datetime="2026-12-10">10 December 2026</time>' in raw and "Epistamate Research. 10 December 2026." in raw,"Banking visible date/citation")
+            check('datetime="2026-12-10">December 2026</time>' in raw and "Epistamate Research. 10 December 2026." in raw,"Banking visible date/citation")
             check("citation_doi" not in meta,"Unexpected Banking DOI")
         if slug=="power-sector-ai-changing-economics-electricity":
             from PIL import Image
@@ -167,7 +167,7 @@ catalog_text=file_for(BASE).read_text()
 check("<h1>Epistamate Research</h1>" in catalog_text,"Research catalogue heading mismatch")
 check(catalog_text.count("research-editorial-card")==3,"Expected three technical editorial introductions")
 check(not re.search(r'<p class="publication-meta doi">',catalog_text),"Bibliography metadata leaked into catalogue cards")
-commissioned_links=[a.get("href","") for a in catalog.elements("a") if a.get("href","").startswith("mailto:hello@epistamate.com?subject=Commissioned")]
+commissioned_links=[a.get("href","") for a in catalog.elements("a") if a.get("href","")=="/commissioned-research.html"]
 check("commissioned-research" in catalog.ids and bool(commissioned_links),"Commissioned research section or contact route missing")
 check({a.get("data-industry") for a in catalog.elements("article") if a.get("data-industry")}==set(),"Forthcoming industry cards mismatch")
 check(catalog_text.count('<p class="publication-kicker">Coming soon</p>')==0,"Forthcoming labels mismatch")
@@ -199,7 +199,7 @@ for report in research_reports:
         record=display_manifest[rel]
         check(hashlib.sha256(display.read_bytes()).hexdigest()==record["sha256"],"Portfolio artwork identity "+report["id"])
         check(hashlib.sha256(cover_path.read_bytes()).hexdigest()==record["approved_cover_sha256"],"Original approved cover preserved "+report["id"])
-        check(hashlib.sha256(display.with_suffix(".svg").read_bytes()).hexdigest()==record["svg_sha256"],"Portfolio artwork source identity "+report["id"])
+        check(hashlib.sha256((ROOT/record["source_path"]).read_bytes()).hexdigest()==record["source_sha256"] and report["website_presentation"]["artwork"]==rel and report["website_presentation"]["publication_month"]==report["date"][:7],"Portfolio artwork source identity "+report["id"])
         cover_path=display
     from PIL import Image
     with Image.open(cover_path) as im: width,height=im.size
@@ -225,7 +225,7 @@ for p in ROOT.rglob("*.html"):
     nav=re.search(r'<div class="nav-links">([\s\S]*?)</div>',raw)
     if nav:
         check(nav.group(1).count('href="/insights/research/"')==1,"Missing or duplicate Research navigation: "+str(rel))
-check('class="btn-secondary" href="/insights/research/">Epistamate Research' in (ROOT/"index.html").read_text(),"Homepage research action missing")
+check('class="btn-primary" href="/insights/research/">Explore our research' in (ROOT/"index.html").read_text(),"Homepage research action missing")
 # Verify newly released PDF byte identities and metadata against the approved release manifest.
 manifest=json.loads((ROOT/"docs/industry-report-release-manifest.json").read_text())
 for slug,record in manifest.items():
@@ -265,7 +265,7 @@ for slug,record in manifest.items():
         check(rp["canonical_url"] in urls,"Banking sitemap membership")
 
 # Public navigation and canonical consistency: distinct canonical pages only in sitemap.
-footer_expected = [["/possibilities.html","Possibilities"],["/workshop.html","Workshop"],["/strategy.html","Strategy"],["/epistamate_demo.html","Research Workspace"],["/advisory.html","Advisory"],["/assurance.html","Assurance"],["/engine.html","How it works"],["/insights/research/","Research"],["/insights/","Insights"],["/about.html","About"],["mailto:hello@epistamate.com","Get in touch"]]
+footer_expected = [["/commissioned-research.html","Commissioned research"],["/possibilities.html","Possibilities"],["/workshop.html","Workshop"],["/strategy.html","Strategy"],["/epistamate_demo.html","Research Workspace"],["/advisory.html","Advisory"],["/assurance.html","Assurance"],["/engine.html","How it works"],["/insights/research/","Research"],["/insights/","Insights"],["/about.html","About"],["/commissioned-research.html#enquiry","Get in touch"]]
 footer_pages = set(file_for(urlsplit(u).path) for u in urls) | {ROOT/"scholarly-source-check.html", ROOT/"contact-success.html", ROOT/"insights/articles/when-ai-changes-world-around-enterprise.html"}
 for u in urls:
     p=file_for(urlsplit(u).path)
@@ -301,7 +301,7 @@ expected_local={"/"+p.relative_to(ROOT).as_posix() for p in article_files}
 check(expected_local<=expected_cards,"Missing local archive record")
 check(set(archive_cards)==expected_cards and len(archive_cards)==len(expected_cards),"Article archive coverage or duplicate entries")
 check(f"Explore all {len(expected_cards)} articles and individual essays" in (article_root/"archive.html").read_text(),"Archive count mismatch")
-nav_expected=["/possibilities.html","/workshop.html","/#applications","/engine.html","/insights/research/","/insights/","/about.html"]
+nav_expected=["/commissioned-research.html","/possibilities.html","/#applications","/engine.html","/insights/research/","/insights/","/about.html"]
 for p in article_root.rglob("*.html"):
     raw=p.read_text()
     match=re.search(r'<(?:div|nav)\b[^>]*class="nav-links"[^>]*>([\s\S]*?)</(?:div|nav)>',raw)

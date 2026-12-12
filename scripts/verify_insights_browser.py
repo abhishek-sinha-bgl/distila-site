@@ -12,6 +12,7 @@ BASE="/insights/research/"
 PAGES={"home":"/","about":"/about.html","insights":"/insights/","articles":"/insights/articles/","research":BASE,**{s:BASE+s+"/" for s in ("banking-financial-intermediation-age-of-ai","power-sector-ai-changing-economics-electricity","oil-and-gas-engineering-innovation-and-ai","ai-automotive-engineering-manufacturing","ai-evolving-telecommunications-business","reimagining-job-roles-and-families","dcbr-engine","regwatch","governed-research-state")}}
 PAGES.update({"archive":"/insights/articles/archive.html","industry":"/insights/articles/industry-insights/","automotive":"/insights/articles/industry-insights/automotive/","telecom":"/insights/articles/industry-insights/telecommunications/","automotive-article":"/insights/articles/industry-insights/automotive/ai-automotive-manufacturing.html","telecom-article":"/insights/articles/industry-insights/telecommunications/ai-telecom-networks.html","older-article":"/insights/articles/ai-amplification-vs-corroboration.html","cross-published":"/insights/articles/when-ai-changes-world-around-enterprise.html"})
 PAGES["catalogue"]="/insights/publications/"
+PAGES["commissioned"]="/commissioned-research.html"
 REGISTRY=json.loads((ROOT/"data/publications.json").read_text())["publications"]
 EDITORIAL=json.loads((ROOT/"data/publication-editorial.json").read_text())
 REPORTS=sorted(sorted([p for p in REGISTRY if p["type"]=="institutional_report" and p["standing"]=="published"],key=lambda p:(p["title"],p["id"])),key=lambda p:p["date"],reverse=True)
@@ -79,7 +80,7 @@ with sync_playwright() as p:
                     if errors: failures.append({"about_page_errors":device,"errors":errors})
                 footer_links=page.locator('.footer-links a')
                 actual_footer=footer_links.evaluate_all("(els)=>els.map(a=>[a.getAttribute('href'),a.textContent.trim()])")
-                expected_footer=[["/possibilities.html","Possibilities"],["/workshop.html","Workshop"],["/strategy.html","Strategy"],["/epistamate_demo.html","Research Workspace"],["/advisory.html","Advisory"],["/assurance.html","Assurance"],["/engine.html","How it works"],["/insights/research/","Research"],["/insights/","Insights"],["/about.html","About"],["mailto:hello@epistamate.com","Get in touch"]]
+                expected_footer=[["/commissioned-research.html","Commissioned research"],["/possibilities.html","Possibilities"],["/workshop.html","Workshop"],["/strategy.html","Strategy"],["/epistamate_demo.html","Research Workspace"],["/advisory.html","Advisory"],["/assurance.html","Assurance"],["/engine.html","How it works"],["/insights/research/","Research"],["/insights/","Insights"],["/about.html","About"],["/commissioned-research.html#enquiry","Get in touch"]]
                 if actual_footer!=expected_footer: failures.append({"footer_links":name,"device":device,"actual":actual_footer})
                 if name=="home" and page.locator('.home-entry-actions a[href="/insights/research/"]').count()!=1: failures.append({"home_research_action":device})
                 if name=="insights":
@@ -111,7 +112,7 @@ with sync_playwright() as p:
                     result["forthcoming_cards"]=page.locator(".research-forthcoming-card").count()
                     result["forthcoming_motifs"]=page.locator(".research-industry-motif svg").count()
                     if result["forthcoming_motifs"]!=0: failures.append({"industry_motifs":device})
-                    result["commissioned_contact"]=page.locator('#commissioned-research a[href^="mailto:hello@epistamate.com"]').count()
+                    result["commissioned_contact"]=page.locator('#commissioned-research a[href="/commissioned-research.html"]').count()
                     if result["forthcoming_cards"]!=0 or result["commissioned_contact"]!=1: failures.append({"research_offering":device,"cards":result["forthcoming_cards"],"contacts":result["commissioned_contact"]})
                 if name in COLLECTIONS:
                     _,label,expected=COLLECTIONS[name]
@@ -124,7 +125,7 @@ with sync_playwright() as p:
                     if errors: failures.append({"collection_errors":name,"device":device,"errors":errors})
                 if name in ("archive","industry","automotive","telecom","automotive-article","telecom-article","older-article","cross-published"):
                     actual=page.locator(".nav-links a").evaluate_all("(els)=>els.map(a=>a.getAttribute('href'))")
-                    if actual!=["/possibilities.html","/workshop.html","/#applications","/engine.html","/insights/research/","/insights/","/about.html"]: failures.append({"primary_nav":name,"device":device,"actual":actual})
+                    if actual!=["/commissioned-research.html","/possibilities.html","/#applications","/engine.html","/insights/research/","/insights/","/about.html"]: failures.append({"primary_nav":name,"device":device,"actual":actual})
                     if name=="archive" and page.locator(".article-card").count()!=sum(p["type"] in ("article","essay") for p in REGISTRY): failures.append({"archive_coverage":device})
                 if page.locator(".publication-skip").count() or name=="about":
                     page.keyboard.press("Tab")

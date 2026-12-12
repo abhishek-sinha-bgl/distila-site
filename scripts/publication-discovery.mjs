@@ -13,7 +13,8 @@ export function coverInfo(p,root){
  const folder=path.posix.dirname(artifact.path);
  // Optional website-only portfolio presentation; the approved cover.jpg remains the original artifact.
  const display=path.posix.join(folder,"portfolio-cover.jpg");
- const relative=fs.existsSync(path.join(root,display))?display:path.posix.join(folder,"cover.jpg");
+ const relative=p.website_presentation?.artwork|| (fs.existsSync(path.join(root,display))?display:path.posix.join(folder,"cover.jpg"));
+ if(p.website_presentation&&(relative!==display||p.website_presentation.publication_month!==p.date.slice(0,7)))throw Error("Invalid report presentation record: "+p.id);
  const b=fs.readFileSync(path.join(root,relative));
  if(b.readUInt16BE(0)!==0xffd8)throw Error("Expected approved JPEG cover: "+relative);
  for(let i=2;i<b.length;){
