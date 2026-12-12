@@ -1,0 +1,52 @@
+import fs from "node:fs";
+import path from "node:path";
+import {fileURLToPath} from "node:url";
+import crypto from "node:crypto";
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."), out=path.join(root,"public-build");
+const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8"));
+const p=read("data/public-boundary.json"), registry=read("data/publications.json"), approved=new Set();
+function add(rel){
+ if(typeof rel!=="string"||rel.startsWith("/")||rel.includes("\\")||rel.split("/").some(x=>!x||x==="."||x===".."||x.startsWith(".")))throw Error("Unsafe public path");
+ const src=path.join(root,rel), st=fs.lstatSync(src);
+ if(!st.isFile()||st.isSymbolicLink()||fs.realpathSync(src)!==src)throw Error("Invalid public file "+rel);
+ approved.add(rel);
+}
+const hash=f=>crypto.createHash("sha256").update(fs.readFileSync(path.join(root,f))).digest("hex");
+for(const k of ["root_pages","root_assets","generated_pages","shared_assets"])for(const f of p[k])add(f);
+function images(dir){for(const e of fs.readdirSync(path.join(root,dir),{withFileTypes:true})){
+ const f=dir+"/"+e.name;if(e.isSymbolicLink())throw Error("Symlink "+f);
+ if(e.isDirectory())images(f);else if(/\.(?:jpe?g|png|webp|svg|gif|avif|ico)$/i.test(f))add(f);else throw Error("Non-image in public artwork root "+f);
+}}
+for(const dir of p.asset_roots)images(dir);
+for(const work of registry.publications){
+ if(work.standing!=="published")continue;
+ if(!work.source.repository){
+   if(!/^insights\/(?:research|articles)\/.+\.html$/.test(work.source.path))throw Error("Unexpected publication source path");
+   add(work.source.path);
+ }
+ for(const a of work.local_aliases||[])add(a.slice(1));
+ for(const e of work.editions||[])for(const a of e.artifacts||[]){
+   if(a.standing!=="current")continue;
+   if(!/^insights\/research\/[^/]+\/[^/]+\.pdf$/.test(a.path))throw Error("Unexpected report rendition path");
+   const m=read(a.manifest)[a.key];
+   if(!m||m.pdf_sha256!==hash(a.path))throw Error("Unapproved PDF bytes "+work.id);
+   add(a.path);
+   for(const [name,digest] of Object.entries(m.artwork||{})){
+     if(!/^[^/]+\.(?:jpe?g|png|webp)$/i.test(name))throw Error("Unexpected artwork "+name);
+     const f=path.posix.join(path.posix.dirname(a.path),name);
+     if(hash(f)!==digest)throw Error("Unapproved artwork "+f);
+     add(f);
+   }
+ }
+}
+for(const [f,m] of Object.entries(read("docs/portfolio-display-artwork.json"))){
+ if(hash(f)!==m.sha256)throw Error("Display asset mismatch "+f);
+ add(f);
+}
+if(p.public_information)for(const f of p.approved_public_information)add(f);
+if(p.agent_navigation){if(!p.public_information)throw Error("Navigation requires public information");add("llms.txt");}
+const functions=fs.readdirSync(path.join(root,"api")).map(x=>"api/"+x).sort();
+if(JSON.stringify(functions)!==JSON.stringify([...p.runtime_functions].sort()))throw Error("Review new API source before release");
+fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
+for(const f of [...approved].sort()){const dest=path.join(out,f);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,f),dest);}
+console.log(JSON.stringify({staticFiles:approved.size,functions,publicInformation:p.public_information,agentNavigation:p.agent_navigation,output:"public-build"}));

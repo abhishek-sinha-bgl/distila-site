@@ -206,5 +206,8 @@
       "**": false,
       "main": true
     }
-  }
+  },
+  "framework": null,
+  "buildCommand": "node scripts/build_public_site.mjs",
+  "outputDirectory": "public-build"
 }

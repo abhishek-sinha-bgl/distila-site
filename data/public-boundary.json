@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "public_information": false,
+  "agent_navigation": false,
+  "root_pages": [
+    "about.html",
+    "account-management-intelligence.html",
+    "advisory.html",
+    "assurance.html",
+    "contact-success.html",
+    "engine.html",
+    "epistamate_demo.html",
+    "examples.html",
+    "genai-control-evidence-review.html",
+    "google4c70a225f6d62de3.html",
+    "index.html",
+    "landscape.html",
+    "market-intelligence-refresh.html",
+    "persona-consultant.html",
+    "persona-enterprise.html",
+    "persona-executive.html",
+    "persona-journalist.html",
+    "persona-legal.html",
+    "persona-policy.html",
+    "persona-professional-services.html",
+    "policy-research-walkthrough.html",
+    "possibilities.html",
+    "prototype-demo.html",
+    "scholarly-source-check.html",
+    "strategy.html",
+    "workshop-sample-brief.html",
+    "workshop.html"
+  ],
+  "root_assets": [
+    "architecture-diagrams.js",
+    "distilapp.css",
+    "epistamate-icon.svg",
+    "favicon.svg",
+    "og-image.jpg",
+    "og-image.png",
+    "robots.txt",
+    "sitemap.xml"
+  ],
+  "generated_pages": [
+    "insights/index.html",
+    "insights/articles/index.html",
+    "insights/articles/archive.html",
+    "insights/articles/industry-insights/index.html",
+    "insights/articles/industry-insights/automotive/index.html",
+    "insights/articles/industry-insights/telecommunications/index.html",
+    "insights/research/index.html",
+    "insights/publications/index.html"
+  ],
+  "shared_assets": [
+    "insights/discovery.css",
+    "insights/publications.css",
+    "insights/publications/catalogue.css",
+    "insights/publications/catalogue.js",
+    "insights/research/social.jpg",
+    "insights/research/portfolio-motif.svg"
+  ],
+  "runtime_functions": [
+    "api/research.js",
+    "api/verdict.js"
+  ],
+  "asset_roots": [
+    "assets/articles",
+    "assets/diagrams",
+    "assets/examples"
+  ],
+  "approved_public_information": [
+    "insights/public-information/v1/publications.json",
+    "insights/public-information/v1/offerings.json",
+    "insights/public-information/v1/schema.json",
+    "insights/public-information/v1/index.json"
+  ],
+  "note": "Reviewed deployment scope, not a second publication inventory. Historical previews and operational files excluded."
+}
