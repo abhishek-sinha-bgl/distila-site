@@ -48,8 +48,9 @@ for loc in sitemap.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc"):
 for red in config["redirects"]:
  q=localpath(red["destination"],"/");assert q in files or q+"/index.html" in files,red
 negative=["/data/publications.json","/data/publication-editorial.json","/data/public-boundary.json","/docs/industry-report-release-manifest.json","/docs/PUBLICATION_DISCOVERY_REGISTRY.md","/scripts/generate_publications.mjs","/scripts/build_public_site.mjs","/.github/workflows/insights-preview-qa.yml","/epistamate-contact-logger.gs","/reply-template.txt","/README.md","/vercel.json","/preview/organisational-intelligence/index.html","/qa/research-growth.html","/api/research.js","/api/verdict.js","/insights/research/banking-financial-intermediation-age-of-ai/portfolio-cover.svg"]
-if not p["public_information"]:negative.extend(["/insights/public-information/v1/publications.json","/insights/public-information/v1/index.json"])
+if not p["public_information"]:negative.extend(["/insights/public-information/v1/publications.json","/insights/public-information/v1/index.json","/insights/public-information/v1/offerings.json","/insights/public-information/v1/schema.json","/insights/public-information/v1/updates.atom"])
 if not p["agent_navigation"]:negative.append("/llms.txt")
+negative.append("/nonexistent-boundary-control-20261212")
 for u in negative:assert u.lstrip("/") not in files,u
 class Handler(SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
@@ -59,22 +60,40 @@ hosted="--hosted" in sys.argv
 origin=sys.argv[sys.argv.index("--hosted")+1] if hosted else "http://127.0.0.1:"+str(server.server_port)
 def get(path,method="GET"):
  try:
-  with urlopen(Request(origin+path,method=method,headers={"User-Agent":"Epistamate release boundary QA/1.0"}),timeout=20) as r:return r.status,r.read()
- except HTTPError as e:return e.code,b""
+  with urlopen(Request(origin+path,method=method,headers={"User-Agent":"Epistamate release boundary QA/1.0"}),timeout=20) as r:return r.status,r.headers,r.read()
+ except HTTPError as e:return e.code,e.headers,e.read()
+def method_guard(status,headers,body):
+ return (status==405 and headers.get("Content-Type","").split(";")[0]=="application/json"
+         and headers.get("Access-Control-Allow-Methods")=="POST, OPTIONS"
+         and body==b'{"error":"Method not allowed"}')
 for f in sorted(files):
  route="/"+f
  if f.endswith("/index.html"):route="/"+f.removesuffix("index.html")
  elif f=="index.html":route="/"
- status,data=get(route)
+ status,headers,data=get(route)
  assert status==200,(f,status)
- if not hosted or not f.endswith(".html"):assert hashlib.sha256(data).digest()==hashlib.sha256((SITE/f).read_bytes()).digest(),f
+ assert hashlib.sha256(data).digest()==hashlib.sha256((SITE/f).read_bytes()).digest(),f
+negative_results=[]
+source_aliases={"/api/research.js":"/api/research","/api/verdict.js":"/api/verdict"}
 for path in negative:
- status,_=get(path)
- assert status in (403,404,410),(path,status)
+ status,headers,body=get(path)
+ if hosted and path in source_aliases and status==405:
+  normal=get(source_aliases[path])
+  assert method_guard(status,headers,body) and method_guard(*normal) and body==normal[2],(path,status)
+  disposition="matching function method guard; no source response"
+ elif hosted:
+  assert status==404 and headers.get("x-vercel-error")=="NOT_FOUND" and b"NOT_FOUND" in body,(path,status)
+  disposition="Vercel NOT_FOUND"
+ else:
+  assert status==404,(path,status)
+  disposition="local static exclusion"
+ negative_results.append({"path":path,"status":status,"disposition":disposition})
 if hosted:
  for path in ("/api/research","/api/verdict"):
-  status,_=get(path,"HEAD");assert status==405,(path,status)
+  assert method_guard(*get(path)),path
+  status,headers,body=get(path,"HEAD")
+  assert status==405 and not body,(path,status)
 server.shutdown()
-result={"static_files":len(files),"positive_http":len(files),"negative_http":len(negative),"local_reference_failures":missing,"api_source_paths_retained":p["runtime_functions"],"hosted":hosted,"origin":origin,"limitation":"Local static output test does not emulate Vercel functions or platform routing; hosted HEAD only, no POST."}
+result={"static_files":len(files),"positive_http":len(files),"negative_http":len(negative),"negative_results":negative_results,"local_reference_failures":missing,"api_source_paths_retained":p["runtime_functions"],"hosted":hosted,"origin":origin,"limitation":"Local static output test does not emulate Vercel functions or platform routing; hosted GET/HEAD only, no POST."}
 (ROOT/"qa").mkdir(exist_ok=True);(ROOT/"qa"/"public-boundary-results.json").write_text(json.dumps(result,indent=2))
 print(json.dumps(result,indent=2))
