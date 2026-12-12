@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0-experimental",
+  "offerings": [
+    {
+      "id": "commissioned-research",
+      "name": "Commissioned enterprise research",
+      "status": "offered_subject_to_agreement",
+      "description": "A detailed investigation of an agreed business or industry question, drawing on public sources and information your organisation chooses to provide. The engagement includes a research report and executive discussion of the findings and their implications.",
+      "indicative_arrangements": "Indicative duration: 4–6 weeks, depending on scope and access.",
+      "conditions": "A workshop can be a standalone exploration or complement a research engagement. Scope, deliverables, commercial terms and arrangements for confidential information are agreed before work begins.",
+      "source_url": "https://epistamate.com/insights/research/#commissioned-research",
+      "enquiry_email": "hello@epistamate.com",
+      "enquiry_subject": "Commissioned enterprise research"
+    },
+    {
+      "id": "research-partnership",
+      "name": "Enterprise research partnership",
+      "status": "offered_subject_to_agreement",
+      "description": "A deeper initial investigation with agreed executive engagement and access to relevant information, followed by quarterly reviews of consequential developments and their implications for the business. Earlier reasoning is retained so that new evidence can inform subsequent judgement.",
+      "indicative_arrangements": "An ongoing, typically annual engagement; scope and review arrangements agreed individually.",
+      "conditions": "A workshop can be a standalone exploration or complement a research engagement. Scope, deliverables, commercial terms and arrangements for confidential information are agreed before work begins.",
+      "source_url": "https://epistamate.com/insights/research/#commissioned-research",
+      "enquiry_email": "hello@epistamate.com",
+      "enquiry_subject": "Commissioned enterprise research"
+    },
+    {
+      "id": "workshop",
+      "name": "Organisational Intelligence Workshop",
+      "status": "pilot_enquire",
+      "description": "A five-day, facilitator-led workshop brings 5–8 leaders from one organisation together for one focused hour each day to explore a consequential question for their business. Participants begin with possibilities beyond current plans. Outside-in research and constructive challenge help them examine which developments could matter to the organisation's products, economics and competitive position.",
+      "indicative_arrangements": "An hour together each day, with targeted outside-in research and facilitator synthesis between sessions. Group and individual learning reports follow the workshop.",
+      "conditions": "Enquire to confirm availability and arrangements; no booking or price commitment.",
+      "source_url": "https://epistamate.com/workshop.html",
+      "enquiry_email": "hello@epistamate.com",
+      "enquiry_subject": "Organisational Intelligence Workshop"
+    },
+    {
+      "id": "reasoning-view",
+      "name": "Reasoning View",
+      "status": "evolving_approach_enquire",
+      "description": "What if your next report carried its reasoning with it? The work may happen inside Epistamate or in the tools your team already uses. Imagine a concise, readable Reasoning View accompanying the finished deliverable—without adding another reporting system to everyone's day.",
+      "indicative_arrangements": "One useful companion. A Reasoning View brings together the main conclusions, their supporting basis, assumptions, alternatives, uncertainties and conditions for reconsideration. Keep it with the report, print or export it, and carry reviewed context into the next cycle rather than starting again.",
+      "conditions": "An exploratory professional conversation, not an available automated document processing service.",
+      "source_url": "https://epistamate.com/possibilities.html",
+      "enquiry_email": "hello@epistamate.com",
+      "enquiry_subject": "Exploring a Reasoning View"
+    }
+  ]
+}

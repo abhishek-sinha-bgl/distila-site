@@ -1,0 +1,15 @@
+# Epistamate
+
+> Independent evidence-led research and professional exploration. Published information only; authoritative editorial representations remain the linked pages.
+
+## Research
+- [Research](https://epistamate.com/insights/research/)
+- [Catalogue](https://epistamate.com/insights/publications/)
+- [Public information](https://epistamate.com/insights/public-information/v1/publications.json)
+- [Observed publication changes](https://epistamate.com/insights/public-information/v1/updates.atom)
+
+## Professional offerings
+- [Offering information](https://epistamate.com/insights/public-information/v1/offerings.json)
+- [Workshop](https://epistamate.com/workshop.html)
+- [How it works](https://epistamate.com/engine.html)
+- [About](https://epistamate.com/about.html)
