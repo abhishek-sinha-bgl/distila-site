@@ -1,18 +1,70 @@
 {
-  "insights/research/banking-financial-intermediation-age-of-ai/portfolio-cover.jpg": {
-    "sha256": "1fa9103e661663f709a31887c976a9b92128edf51456dc09d136d876b72dddad",
-    "svg_sha256": "345c817c5041fe50f7239653bb1e6708c6348d548b2bfcc16d0daad738cbb372",
-    "approved_cover_sha256": "ba0830b4b39fa8af36ebc6edfecae2da007590a126be2560a7e403c03d174788",
+  "insights/research/oil-and-gas-engineering-innovation-and-ai/portfolio-cover.jpg": {
+    "sha256": "e0c1ffd93e93b581d90e96c3a8650ab32fb47cb054b45048fc4e8f711d50d086",
+    "approved_cover_sha256": "7697e66113407764a417e17d06452df7f84cbf409a869f0e39881a7016aea50e",
     "width": 680,
     "height": 896,
-    "purpose": "website portfolio presentation only"
+    "purpose": "website portfolio presentation only",
+    "publication_month": "December 2026",
+    "source_path": "insights/research/oil-and-gas-engineering-innovation-and-ai/cover.jpg",
+    "source_sha256": "7697e66113407764a417e17d06452df7f84cbf409a869f0e39881a7016aea50e",
+    "method": "legacy website cover attribution-area treatment; original title and illustration retained"
+  },
+  "insights/research/ai-automotive-engineering-manufacturing/portfolio-cover.jpg": {
+    "sha256": "6d1bf5e85c069dfca7924442c61c1095aea3f4ea5de63debe7f7526d18c969ed",
+    "approved_cover_sha256": "49560732c606767187f66e788cf6790459e4b5f9e4ec0648bd0a47270b68068c",
+    "width": 680,
+    "height": 896,
+    "purpose": "website portfolio presentation only",
+    "publication_month": "December 2026",
+    "source_path": "insights/research/ai-automotive-engineering-manufacturing/cover.jpg",
+    "source_sha256": "49560732c606767187f66e788cf6790459e4b5f9e4ec0648bd0a47270b68068c",
+    "method": "legacy website cover attribution-area treatment; original title and illustration retained"
+  },
+  "insights/research/ai-evolving-telecommunications-business/portfolio-cover.jpg": {
+    "sha256": "bbd5b72c9a7817b2f5a8e2209da52c9e3cf79c23723bc07dab98974d881d79cd",
+    "approved_cover_sha256": "2bfb46d4fcbb12f6200e66c496781280e269c4eceef8e349644617e2aac455a0",
+    "width": 680,
+    "height": 896,
+    "purpose": "website portfolio presentation only",
+    "publication_month": "December 2026",
+    "source_path": "insights/research/ai-evolving-telecommunications-business/cover.jpg",
+    "source_sha256": "2bfb46d4fcbb12f6200e66c496781280e269c4eceef8e349644617e2aac455a0",
+    "method": "legacy website cover attribution-area treatment; original title and illustration retained"
+  },
+  "insights/research/reimagining-job-roles-and-families/portfolio-cover.jpg": {
+    "sha256": "2fc6ec7f3295f691963cf9b149f2456580a55784754b90f0742d15c20d7682aa",
+    "approved_cover_sha256": "5942d2dbbdd62398f65686b89bf42b0faa993ef08a0ccf3fb7196aedb33a5a0c",
+    "width": 680,
+    "height": 896,
+    "purpose": "website portfolio presentation only",
+    "publication_month": "December 2026",
+    "source_path": "insights/research/reimagining-job-roles-and-families/cover.jpg",
+    "source_sha256": "5942d2dbbdd62398f65686b89bf42b0faa993ef08a0ccf3fb7196aedb33a5a0c",
+    "method": "legacy website cover attribution-area treatment; original title and illustration retained"
   },
   "insights/research/power-sector-ai-changing-economics-electricity/portfolio-cover.jpg": {
-    "sha256": "313aaaff1b731e0ee310282384a722a6dffa9b1eb06b806197d3448756904ec8",
-    "svg_sha256": "9214ce3db8db73b8ed13cc34308c3f4e0358f18619ce9b62dfbd2ad47376f450",
+    "sha256": "ac9d8da50df3bf1a0998056985435d24514fbe93d677269f7cfbf17b482cb964",
     "approved_cover_sha256": "5e71957559f051816761598897ae79bca2e3ed416543206972c05d8818c84319",
     "width": 680,
     "height": 896,
-    "purpose": "website portfolio presentation only"
+    "purpose": "website portfolio presentation only",
+    "publication_month": "December 2026",
+    "source_path": "insights/research/power-sector-ai-changing-economics-electricity/portfolio-cover.svg",
+    "source_sha256": "7563184b085285a7735ff77ccf04bdce92daa26e11de9bfebbe11471353e87c9",
+    "svg_sha256": "7563184b085285a7735ff77ccf04bdce92daa26e11de9bfebbe11471353e87c9",
+    "method": "accepted dedicated website vector composition; attribution and date revised"
+  },
+  "insights/research/banking-financial-intermediation-age-of-ai/portfolio-cover.jpg": {
+    "sha256": "f1a1cef25ee9c24dc72e541a35369a083a88085c93222ed96d5303872764bf02",
+    "approved_cover_sha256": "ba0830b4b39fa8af36ebc6edfecae2da007590a126be2560a7e403c03d174788",
+    "width": 680,
+    "height": 896,
+    "purpose": "website portfolio presentation only",
+    "publication_month": "December 2026",
+    "source_path": "insights/research/banking-financial-intermediation-age-of-ai/portfolio-cover.svg",
+    "source_sha256": "47c63522b37666e6249dbb37958baeb409ceb3af379162ca390c08b750a21826",
+    "svg_sha256": "47c63522b37666e6249dbb37958baeb409ceb3af379162ca390c08b750a21826",
+    "method": "accepted dedicated website vector composition; attribution and date revised"
   }
 }
