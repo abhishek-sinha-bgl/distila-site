@@ -1,0 +1,4 @@
+public-build/
+qa/
+.vercel/
+__pycache__/
