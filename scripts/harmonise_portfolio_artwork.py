@@ -1,7 +1,8 @@
 """Website-only artwork harmonisation. Approved covers and PDF bytes remain immutable."""
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
-import json,hashlib,re,datetime,subprocess,io
+import json,hashlib,re,datetime,subprocess,io,sys
+from collections import Counter
 import cairosvg
 ROOT=Path(__file__).resolve().parents[1]
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -9,23 +10,38 @@ reg=json.loads((ROOT/"data/publications.json").read_text())
 raster={'ai-automotive-engineering-manufacturing':690,'ai-evolving-telecommunications-business':690,'oil-and-gas-engineering-innovation-and-ai':710,'reimagining-job-roles-and-families':730}
 font=ImageFont.truetype(subprocess.check_output(["fc-match","-f","%{file}","Lato"],text=True),17)
 bold=ImageFont.truetype(subprocess.check_output(["fc-match","-f","%{file}","Lato:style=Bold"],text=True),19)
-manifest={}
+manifest_path=ROOT/"docs/portfolio-display-artwork.json"
+manifest=json.loads(manifest_path.read_text()) if "--raster-only" in sys.argv else {}
 for p in reg["publications"]:
  if p["type"]!="institutional_report":continue
  slug=p["id"]; folder=ROOT/"insights/research"/slug
  original=folder/"cover.jpg";dest=folder/"portfolio-cover.jpg";svg=folder/"portfolio-cover.svg"
  date=datetime.date.fromisoformat(p["date"]).strftime("%B %Y")
+ if "--raster-only" in sys.argv and slug not in raster:continue
  if slug in raster:
   im=Image.open(original).convert("RGB");assert im.size==(680,896)
-  bg=im.getpixel((3,3));draw=ImageDraw.Draw(im)
-  # Only replace attribution region, below the original illustration.
-  draw.rectangle((0,raster[slug],679,895),fill=bg)
+  # Sample actual dominant interior background, never an edge pixel.
+  bg=Counter(im.crop((12,12,668,44)).getdata()).most_common(1)[0][0]
+  # Raster sources have a one-pixel pale edge. Extend the full-coverage field.
+  draw=ImageDraw.Draw(im)
+  for box in [(0,0,679,3),(0,892,679,895),(0,0,3,895),(676,0,679,895)]:
+   draw.rectangle(box,fill=bg)
+  # Replace the entire lower attribution region. Feather across empty field only.
+  start=raster[slug]
+  for y in range(start,start+8):
+   alpha=(y-start+1)/8
+   for x in range(4,676):
+    old=im.getpixel((x,y))
+    im.putpixel((x,y),tuple(round(a*(1-alpha)+b*alpha) for a,b in zip(old,bg)))
+  draw.rectangle((0,start+8,679,895),fill=bg)
   draw.text((27,744),date,font=font,fill="#F5F3ED")
   draw.text((27,776),"Research report",font=font,fill="#F5F3ED")
   if slug=="reimagining-job-roles-and-families":
-   draw.rectangle((0,65,679,120),fill=bg)
-   draw.text((27,71),"EPISTAMATE RESEARCH",font=bold,fill="#F5F3ED")
-  record={"source_path":str(original.relative_to(ROOT)),"source_sha256":sha(original),"method":"legacy website cover attribution-area treatment; original title and illustration retained"}
+   # Original masthead occupies y=59–71; remove the whole region and JPEG halo.
+   # The first title line begins at y=158. Keep its geometry untouched.
+   draw.rectangle((12,38,668,120),fill=bg)
+   draw.text((27,55),"EPISTAMATE RESEARCH",font=bold,fill="#F5F3ED")
+  record={"source_path":str(original.relative_to(ROOT)),"source_sha256":sha(original),"method":"legacy website cover: full masthead (job roles), lower attribution and pale edge correction; title, motif and illustration retained","background_rgb":list(bg)}
  else:
   text=svg.read_text()
   # Both accepted web SVGs already provide exact title geometry and domain motif.

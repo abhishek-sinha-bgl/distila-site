@@ -1,6 +1,6 @@
 {
   "insights/research/oil-and-gas-engineering-innovation-and-ai/portfolio-cover.jpg": {
-    "sha256": "e0c1ffd93e93b581d90e96c3a8650ab32fb47cb054b45048fc4e8f711d50d086",
+    "sha256": "4d6bee4a56f94017a2d41c614513acab85f07a12ee51addba0884debfb296e73",
     "approved_cover_sha256": "7697e66113407764a417e17d06452df7f84cbf409a869f0e39881a7016aea50e",
     "width": 680,
     "height": 896,
@@ -8,10 +8,15 @@
     "publication_month": "December 2026",
     "source_path": "insights/research/oil-and-gas-engineering-innovation-and-ai/cover.jpg",
     "source_sha256": "7697e66113407764a417e17d06452df7f84cbf409a869f0e39881a7016aea50e",
-    "method": "legacy website cover attribution-area treatment; original title and illustration retained"
+    "method": "legacy website cover: full masthead (job roles), lower attribution and pale edge correction; title, motif and illustration retained",
+    "background_rgb": [
+      25,
+      64,
+      63
+    ]
   },
   "insights/research/ai-automotive-engineering-manufacturing/portfolio-cover.jpg": {
-    "sha256": "6d1bf5e85c069dfca7924442c61c1095aea3f4ea5de63debe7f7526d18c969ed",
+    "sha256": "9121db389dfcd6b60ea88901ae3fa1809dc9e63dd0705a0f4194995255d2771d",
     "approved_cover_sha256": "49560732c606767187f66e788cf6790459e4b5f9e4ec0648bd0a47270b68068c",
     "width": 680,
     "height": 896,
@@ -19,10 +24,15 @@
     "publication_month": "December 2026",
     "source_path": "insights/research/ai-automotive-engineering-manufacturing/cover.jpg",
     "source_sha256": "49560732c606767187f66e788cf6790459e4b5f9e4ec0648bd0a47270b68068c",
-    "method": "legacy website cover attribution-area treatment; original title and illustration retained"
+    "method": "legacy website cover: full masthead (job roles), lower attribution and pale edge correction; title, motif and illustration retained",
+    "background_rgb": [
+      25,
+      64,
+      63
+    ]
   },
   "insights/research/ai-evolving-telecommunications-business/portfolio-cover.jpg": {
-    "sha256": "bbd5b72c9a7817b2f5a8e2209da52c9e3cf79c23723bc07dab98974d881d79cd",
+    "sha256": "34c4288b27f4769d931e29d5563195447e03f53a32b5184777650f8ca0ff8150",
     "approved_cover_sha256": "2bfb46d4fcbb12f6200e66c496781280e269c4eceef8e349644617e2aac455a0",
     "width": 680,
     "height": 896,
@@ -30,10 +40,15 @@
     "publication_month": "December 2026",
     "source_path": "insights/research/ai-evolving-telecommunications-business/cover.jpg",
     "source_sha256": "2bfb46d4fcbb12f6200e66c496781280e269c4eceef8e349644617e2aac455a0",
-    "method": "legacy website cover attribution-area treatment; original title and illustration retained"
+    "method": "legacy website cover: full masthead (job roles), lower attribution and pale edge correction; title, motif and illustration retained",
+    "background_rgb": [
+      25,
+      64,
+      63
+    ]
   },
   "insights/research/reimagining-job-roles-and-families/portfolio-cover.jpg": {
-    "sha256": "2fc6ec7f3295f691963cf9b149f2456580a55784754b90f0742d15c20d7682aa",
+    "sha256": "7cac12e641bf69d3985c660ffe53c4aefef446543533322c35b577d9960c3cb3",
     "approved_cover_sha256": "5942d2dbbdd62398f65686b89bf42b0faa993ef08a0ccf3fb7196aedb33a5a0c",
     "width": 680,
     "height": 896,
@@ -41,7 +56,12 @@
     "publication_month": "December 2026",
     "source_path": "insights/research/reimagining-job-roles-and-families/cover.jpg",
     "source_sha256": "5942d2dbbdd62398f65686b89bf42b0faa993ef08a0ccf3fb7196aedb33a5a0c",
-    "method": "legacy website cover attribution-area treatment; original title and illustration retained"
+    "method": "legacy website cover: full masthead (job roles), lower attribution and pale edge correction; title, motif and illustration retained",
+    "background_rgb": [
+      25,
+      64,
+      63
+    ]
   },
   "insights/research/power-sector-ai-changing-economics-electricity/portfolio-cover.jpg": {
     "sha256": "ac9d8da50df3bf1a0998056985435d24514fbe93d677269f7cfbf17b482cb964",
