@@ -3,7 +3,7 @@ from pathlib import Path
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 from functools import partial
 from threading import Thread
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit,parse_qs
 import json,sys
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/"qa";OUT.mkdir(exist_ok=True)
@@ -19,7 +19,7 @@ results=[];failures=[];enquiry=[]
 with sync_playwright() as p:
  browser=p.chromium.launch(args=["--no-sandbox"])
  for device,(w,h) in sizes.items():
-  ctx=browser.new_context(viewport={"width":w,"height":h})
+  ctx=browser.new_context(viewport={"width":w,"height":h},permissions=["clipboard-read","clipboard-write"])
   for name,route in routes.items():
    page=ctx.new_page();errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
    resp=page.goto(origin+route,wait_until="domcontentloaded")
@@ -39,22 +39,44 @@ with sync_playwright() as p:
     page.locator("#enquiry-review").click()
     assert not page.locator("#enquiry-confirm").is_visible()
     for key,val in {"name":"Synthetic Executive","email":"synthetic@example.com","org":"Example Enterprise","role":"Strategy","question":"Could an existing industrial capability serve a new economic purpose?","timing":"Next quarter"}.items():page.locator("#enquiry-"+key).fill(val)
-    page.locator("#enquiry-synthetic").check()
+    assert page.locator("#enquiry-synthetic,#enquiry-test,#enquiry-failure").count()==0
+    assert page.locator('a[href="mailto:hello@epistamate.com"]').count()>=1
     page.locator("#enquiry-review").click()
     assert page.locator("#enquiry-confirm").is_visible()
-    assert "Synthetic Executive" in page.locator("#enquiry-summary").inner_text()
-    page.locator("#enquiry-failure").click()
-    assert "Simulated delivery failure" in page.locator("#enquiry-status").inner_text()
+    assert "Synthetic Executive" in page.locator("#enquiry-summary").input_value()
+    link=page.locator("#enquiry-open").get_attribute("href")
+    parsed=urlsplit(link)
+    assert parsed.scheme=="mailto" and parsed.path=="hello@epistamate.com"
+    params=parse_qs(parsed.query)
+    assert params["subject"]==["Enterprise research enquiry"]
+    assert "synthetic@example.com" in params["body"][0]
+    # Observe the actual click handler but prevent launching an external application.
+    page.evaluate("""()=>document.querySelector('#enquiry-open').addEventListener('click',e=>e.preventDefault())""")
+    page.locator("#enquiry-open").click()
+    assert "cannot confirm" in page.locator("#enquiry-handoff-status").inner_text()
     assert page.locator("#enquiry-confirm").is_visible()
+    page.locator("#enquiry-copy").click()
+    page.wait_for_function("document.querySelector('#enquiry-handoff-status').textContent.includes('Enquiry copied')")
+    assert page.evaluate("navigator.clipboard.readText()")==page.locator("#enquiry-summary").input_value()
     page.locator("#enquiry-edit").click()
     assert not page.locator("#enquiry-confirm").is_visible()
-    page.locator("#enquiry-question").fill("Could a customer activity change our commercial opportunity?")
-    page.locator("#enquiry-review").click();page.locator("#enquiry-test").click()
-    assert "Nothing was transmitted or stored" in page.locator("#enquiry-status").inner_text()
-    assert page.locator("#enquiry-question").input_value()==""
+    assert page.locator("#enquiry-name").input_value()=="Synthetic Executive"
+    page.locator("#enquiry-question").fill("Could changing customer activities alter growth? & what about 50%? Café")
+    page.locator("#enquiry-review").click()
+    assert "50%? Café" in parse_qs(urlsplit(page.locator("#enquiry-open").get_attribute("href")).query)["body"][0]
+    # Exercise manual selection if the clipboard is unavailable.
+    page.evaluate("Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>Promise.reject(new Error('test'))}})")
+    page.locator("#enquiry-copy").click()
+    page.wait_for_function("document.querySelector('#enquiry-handoff-status').textContent.includes('Automatic copying is unavailable')")
+    assert page.locator("#enquiry-summary").evaluate("(e)=>e.selectionStart===0&&e.selectionEnd===e.value.length")
+    page.locator("#enquiry-timing").fill("Changed timing")
+    assert not page.locator("#enquiry-confirm").is_visible()
+    page.locator("#enquiry-review").click()
+    assert "Changed timing" in page.locator("#enquiry-summary").input_value()
     assert not any(m!="GET" for m,u in requests)
     assert not any("synthetic@example.com" in u for m,u in requests)
-    enquiry.append({"device":device,"empty_rejected":True,"review":True,"failure_retains":True,"edit":True,"test_ack":True,"cleared":True,"no_submission_requests":True})
+    assert page.evaluate("localStorage.length===0&&sessionStorage.length===0")
+    enquiry.append({"device":device,"empty_rejected":True,"review":True,"mailto_encoding":True,"handoff_not_sent":True,"copy":True,"manual_copy_fallback":True,"edit_preserves":True,"stale_review_invalidated":True,"no_submission_requests":True,"no_website_storage":True})
     page.screenshot(path=str(screens/f"enquiry-{device}.png"),full_page=False,animations="disabled")
    results.append(result);page.close()
   ctx.close()
