@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://epistamate.com/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://epistamate.com/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://epistamate.com/workshop-sample-brief.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://epistamate.com/workshop.html</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
   <url><loc>https://epistamate.com/strategy.html</loc><lastmod>2026-11-02</lastmod><changefreq>monthly</changefreq><priority>0.95</priority></url>
@@ -52,7 +52,7 @@
 <url><loc>https://epistamate.com/insights/articles/industry-insights/telecommunications/ai-telecommunications-business.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 <url><loc>https://epistamate.com/insights/articles/industry-insights/telecommunications/ai-telecom-networks.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://epistamate.com/insights/articles/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://epistamate.com/insights/research/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://epistamate.com/insights/research/</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://epistamate.com/insights/research/reimagining-job-roles-and-families/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.85</priority></url>
   <url><loc>https://epistamate.com/insights/research/dcbr-engine/</loc><lastmod>2026-12-01</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
   <url><loc>https://epistamate.com/insights/research/regwatch/</loc><lastmod>2026-12-01</lastmod><changefreq>yearly</changefreq><priority>0.8</priority></url>
@@ -65,5 +65,5 @@
   <url><loc>https://epistamate.com/insights/articles/agentic-soc.html</loc></url>
   <url><loc>https://epistamate.com/insights/research/power-sector-ai-changing-economics-electricity/</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://epistamate.com/insights/research/banking-financial-intermediation-age-of-ai/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://epistamate.com/commissioned-research.html</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://epistamate.com/commissioned-research.html</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>
