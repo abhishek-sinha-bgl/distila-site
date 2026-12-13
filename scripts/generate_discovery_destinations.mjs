@@ -53,7 +53,7 @@ const d=JSON.parse(read("data/publications.json")),c=JSON.parse(read("data/publi
  f.publications.push({...d.publications.find(p=>p.type==="article"),id:"test-article",title:"Synthetic article",date:"2099-02-01",discovery_url:"/test-article.html",industries:["Automotive","Article-only sector"],investigations:["test-toyota"],series:[]},{...cross,id:"test-unpublished",standing:"draft",industries:["Unpublished sector"]});
  const s=selections(f,c),trial=integrated(f,c,fm,src),assert=(ok,msg)=>{if(!ok)throw Error(msg)};
  assert(s.selected.length===4&&s.selected[0].id==="cross"&&s.selected[1].id==="same-date","latest date and stable ID tie-break");
- assert(s.reportIndustries.find(x=>x.name==="Automotive").count===4&&s.reportIndustries.find(x=>x.name==="Telecommunications").count===2,"industry counts and shared work");
+ const baseCounts=reportIndustries(reportsOf(d));const count=(rows,name)=>rows.find(x=>x.name===name)?.count||0;assert(count(s.reportIndustries,"Automotive")===count(baseCounts,"Automotive")+3&&count(s.reportIndustries,"Telecommunications")===count(baseCounts,"Telecommunications")+1,"industry counts and shared work");
  assert(s.enterprise.length===enterpriseReports(reportsOf(d)).length,"enterprise scope");
  assert(!s.reportIndustries.some(x=>["Article-only sector","Unpublished sector"].includes(x.name)),"non-report/unpublished industries excluded");
  assert(s.reportIndustries.length>=36,"large industry portfolio");

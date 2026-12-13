@@ -256,5 +256,53 @@
       "revision": "a50c6f794f7ef070ef4b67cc8cebc1be6f896721",
       "path": "bfsi/publication/website-preparation-20261210/Banking-edition-1.0-website-handoff.zip"
     }
+  },
+  "ai-changing-legal-circumstances-enterprise": {
+    "title": "AI and the Changing Legal Circumstances of the Enterprise",
+    "pages": 20,
+    "date": "2026-12-13",
+    "source_revision": "83ec86354f55731a9285edcbee84e92071d4b4ad",
+    "pdf_sha256": "32664acb39c11ee1050bab50b14d350229e93d532bfc2afe335ae4ec72ef09b9",
+    "pdf_bytes": 367736,
+    "artwork": {
+      "cover.jpg": "af56d32acc2d38aa9aef2166ccad52a2cbd386cfb957425d7c7423b37a698740"
+    },
+    "edition_month": "2026-12"
+  },
+  "deere-changing-economics-agricultural-production": {
+    "title": "Deere and the Changing Economics of Agricultural Production",
+    "pages": 24,
+    "date": "2026-12-13",
+    "source_revision": "83ec86354f55731a9285edcbee84e92071d4b4ad",
+    "pdf_sha256": "0e43007a331079f626a0c6eb34744300e717cd17e650d2000a527ff5206701d4",
+    "pdf_bytes": 451827,
+    "artwork": {
+      "cover.jpg": "4b581be93092cd932112ec2fef9213f3f2f144ad4a05da0a0c598841b7bc7a06"
+    },
+    "edition_month": "2026-12"
+  },
+  "toyota-changing-automotive-economy": {
+    "title": "Toyota in a Changing Automotive Economy",
+    "pages": 21,
+    "date": "2026-12-13",
+    "source_revision": "83ec86354f55731a9285edcbee84e92071d4b4ad",
+    "pdf_sha256": "8e8554aca9dca1c7dca95d78a52462d5902b811a944b228c0b553bdd5687734b",
+    "pdf_bytes": 381464,
+    "artwork": {
+      "cover.jpg": "272659ab7fc0d4a81b4f59cea95235729000b62b3e6f7f5b8a0a320cf2fd5580"
+    },
+    "edition_month": "2026-12"
+  },
+  "ai-evolution-enterprise-operations": {
+    "title": "AI and the Evolution of Enterprise Operations",
+    "pages": 20,
+    "date": "2026-12-13",
+    "source_revision": "83ec86354f55731a9285edcbee84e92071d4b4ad",
+    "pdf_sha256": "c0406a322f0f2b4e68d1c636183a52597b6a6acccdb5d4bf87ef73094fc8cb0e",
+    "pdf_bytes": 367820,
+    "artwork": {
+      "cover.jpg": "0847db26aa0bb47ad9b1cd240923b9e43c36d14a6c2e4c15092dc705c7ff1c77"
+    },
+    "edition_month": "2026-12"
   }
 }

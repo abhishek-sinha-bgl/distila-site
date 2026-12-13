@@ -48,6 +48,8 @@ editorial=json.loads((ROOT/"data/publication-editorial.json").read_text())
 registry_by_id={p["id"]:p for p in registry}
 research_reports=sorted(sorted((p for p in registry if p["type"]=="institutional_report" and p["standing"]=="published"),key=lambda p:(p["title"],p["id"])),key=lambda p:p["date"],reverse=True)
 latest_reports=research_reports[:editorial["research_latest_limit"]]
+for work in research_reports:
+    SLUGS.setdefault(work["id"],None)
 for slug,doi in SLUGS.items():
     route=BASE+slug+"/"; p=file_for(route)
     check(p.is_file(),"Missing detail "+route)
@@ -78,7 +80,8 @@ for slug,doi in SLUGS.items():
         for filename,digest in artwork_expected.items():
             artwork=p.parent/filename
             check(artwork.is_file() and hashlib.sha256(artwork.read_bytes()).hexdigest()==digest,"Approved web artwork missing or changed: "+filename,blockers)
-        check(any(a.get("src")==route+"portfolio-cover.jpg" for a in page.elements("img")),"Harmonised website portfolio cover not used")
+        display_name="portfolio-cover.jpg" if (p.parent/"portfolio-cover.jpg").is_file() else "cover.jpg"
+        check(any(a.get("src")==route+display_name and a.get("alt") for a in page.elements("img")),"Approved website portfolio cover not used")
         if slug=="banking-financial-intermediation-age-of-ai":
             from PIL import Image
             with Image.open(p.parent/"cover.jpg") as im:
@@ -238,7 +241,10 @@ for slug,record in manifest.items():
             check(doc.metadata.get("title")==record["title"] and len(doc)==record["pages"],"Release PDF metadata mismatch: "+slug)
             release_date=record.get("date","2026-12-04")
             from datetime import date
-            formatted=date.fromisoformat(release_date).strftime("%-d %B %Y")
+            release_day=date.fromisoformat(release_date)
+            edition_month=record.get("edition_month")
+            check(not edition_month or edition_month==release_date[:7],"Edition month mismatch: "+slug)
+            formatted=release_day.strftime("%B %Y") if edition_month else f"{release_day.day} {release_day:%B %Y}"
             check(formatted in " ".join(doc[0].get_text().split()),"Release date mismatch: "+slug)
             check(not re.search(r'(?i)\b(?:author-review copy|prepared for author review|private candidate)\b',doc[0].get_text()),"Private wording on cover: "+slug)
             if slug=="banking-financial-intermediation-age-of-ai":
@@ -261,7 +267,7 @@ for slug,record in manifest.items():
         check(n.get("publisher",{}).get("name")=="Epistamate Research" and n.get("license")=="https://creativecommons.org/licenses/by/4.0/" and "third-party" in n.get("copyrightNotice","").lower() and n.get("usageInfo")==rp["canonical_url"]+"#reuse","Banking imprint/rights metadata")
         check(n.get("encoding",{}).get("contentUrl")==rp["canonical_url"]+"report.pdf" and n.get("url")==rp["canonical_url"],"Banking canonical/PDF metadata")
         check(rp["industries"]==["Banking"] and rp["investigations"]==["banking-financial-intermediation"],"Banking discovery association")
-        check(latest_reports[0]["id"]==slug,"Banking must be latest research report")
+        check(bool(actual_latest) and actual_latest[0]==latest_reports[0]["discovery_url"],"Latest research report must match registry chronology")
         check(rp["canonical_url"] in urls,"Banking sitemap membership")
 
 # Public navigation and canonical consistency: distinct canonical pages only in sitemap.

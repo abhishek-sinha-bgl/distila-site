@@ -222,7 +222,7 @@ with sync_playwright() as p:
     if urlsplit(page.url).path!="/insights/research/ai-automotive-engineering-manufacturing/": failures.append({"industry_report_journey":"failed"})
     # Banking must be immediately visible as the latest report and lead to its own institutional collection.
     page.goto(origin+BASE)
-    if page.locator(".research-report-grid .publication-cover-link").first.get_attribute("href")!="/insights/research/banking-financial-intermediation-age-of-ai/": failures.append({"banking_latest":"failed"})
+    if page.locator(".research-report-grid .publication-cover-link").first.get_attribute("href")!=LATEST[0]["discovery_url"]: failures.append({"latest_report":"failed"})
     page.locator('#research-by-industry a[href="/insights/publications/?type=institutional_report&industry=Banking"]').click()
     catalogue_ready(page)
     if page.locator("#catalogue-title").inner_text()!="Banking research" or page.locator("#publication-banking-financial-intermediation-age-of-ai:visible").count()!=1: failures.append({"banking_collection":"failed"})

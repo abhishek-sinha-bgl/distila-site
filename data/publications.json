@@ -49,6 +49,22 @@
     {
       "id": "banking-financial-intermediation",
       "label": "Banking and financial intermediation"
+    },
+    {
+      "id": "ai-changing-legal-circumstances-enterprise",
+      "label": "Corporate legal circumstances"
+    },
+    {
+      "id": "deere-changing-economics-agricultural-production",
+      "label": "Deere and agricultural production"
+    },
+    {
+      "id": "toyota-changing-automotive-economy",
+      "label": "Toyota and the automotive economy"
+    },
+    {
+      "id": "ai-evolution-enterprise-operations",
+      "label": "Enterprise operations"
     }
   ],
   "series": [
@@ -121,6 +137,12 @@
       "to": "enterprise-ai-strategy-evidence-decisions",
       "type": "related_reading",
       "reason": "The report distinguishes improving existing activities from making alternative activities viable and qualifies AI-specific financial attribution; the article distinguishes task gains, enterprise value and competitive advantage and asks which constraints and costs govern an investment."
+    },
+    {
+      "from": "ai-evolution-enterprise-operations",
+      "to": "reimagining-job-roles-and-families",
+      "type": "related_reading",
+      "reason": "Intellectual antecedent, not independent empirical corroboration."
     }
   ],
   "publications": [
@@ -1388,6 +1410,200 @@
         "publication_month": "2026-12",
         "purpose": "Website presentation only; original approved publication artifacts and edition identities unchanged"
       }
+    },
+    {
+      "id": "ai-changing-legal-circumstances-enterprise",
+      "type": "institutional_report",
+      "standing": "published",
+      "title": "AI and the Changing Legal Circumstances of the Enterprise",
+      "subtitle": "Evolving economic activities, commercial relationships and the contribution of corporate legal understanding",
+      "summary": "Examines how AI changes the economic significance of enterprise rights, commercial relationships and institutional arrangements, and how legal understanding, delegated authority and justified reliance shape the activities enterprises can undertake together.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-12-13",
+      "canonical_url": "https://epistamate.com/insights/research/ai-changing-legal-circumstances-enterprise/",
+      "discovery_url": "/insights/research/ai-changing-legal-circumstances-enterprise/",
+      "source": {
+        "path": "insights/research/ai-changing-legal-circumstances-enterprise/index.html",
+        "metadata_basis": "Final Edition 1.0 package metadata and accepted abstract"
+      },
+      "industries": [],
+      "themes": [
+        "Enterprise strategy",
+        "Regulatory intelligence",
+        "Professional work"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "ai-changing-legal-circumstances-enterprise"
+      ],
+      "series": [],
+      "editions": [
+        {
+          "id": "ai-changing-legal-circumstances-enterprise-1.0",
+          "label": "1.0",
+          "date": "2026-12-13",
+          "artifacts": [
+            {
+              "id": "ai-changing-legal-circumstances-enterprise-approved-web-pdf-edition-1.0",
+              "standing": "current",
+              "manifest_revision": "83ec86354f55731a9285edcbee84e92071d4b4ad",
+              "manifest": "docs/industry-report-release-manifest.json",
+              "key": "ai-changing-legal-circumstances-enterprise",
+              "path": "insights/research/ai-changing-legal-circumstances-enterprise/report.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deere-changing-economics-agricultural-production",
+      "type": "institutional_report",
+      "standing": "published",
+      "title": "Deere and the Changing Economics of Agricultural Production",
+      "subtitle": "Evolving farm requirements, industrial capabilities and commercial relationships",
+      "summary": "How changing farm requirements, durable machinery, industrial capabilities, financing and dealer relationships create and redistribute economic opportunities for Deere, subject to customer alternatives, costs and competition.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-12-13",
+      "canonical_url": "https://epistamate.com/insights/research/deere-changing-economics-agricultural-production/",
+      "discovery_url": "/insights/research/deere-changing-economics-agricultural-production/",
+      "source": {
+        "path": "insights/research/deere-changing-economics-agricultural-production/index.html",
+        "metadata_basis": "Final Edition 1.0 package metadata and accepted abstract"
+      },
+      "industries": [],
+      "themes": [
+        "Enterprise strategy",
+        "Industrial capabilities",
+        "Engineering economics"
+      ],
+      "enterprises": [
+        "Deere"
+      ],
+      "investigations": [
+        "deere-changing-economics-agricultural-production"
+      ],
+      "series": [],
+      "editions": [
+        {
+          "id": "deere-changing-economics-agricultural-production-1.0",
+          "label": "1.0",
+          "date": "2026-12-13",
+          "artifacts": [
+            {
+              "id": "deere-changing-economics-agricultural-production-approved-web-pdf-edition-1.0",
+              "standing": "current",
+              "manifest_revision": "83ec86354f55731a9285edcbee84e92071d4b4ad",
+              "manifest": "docs/industry-report-release-manifest.json",
+              "key": "deere-changing-economics-agricultural-production",
+              "path": "insights/research/deere-changing-economics-agricultural-production/report.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "toyota-changing-automotive-economy",
+      "type": "institutional_report",
+      "standing": "published",
+      "title": "Toyota in a Changing Automotive Economy",
+      "subtitle": "Customer activities, industrial capabilities and the economics of continuing competitiveness",
+      "summary": "How changing customer activities, regional competition and complementary industrial capabilities alter the economic usefulness of Toyota’s accumulated resources, and the competitive advantage and returns it can retain.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-12-13",
+      "canonical_url": "https://epistamate.com/insights/research/toyota-changing-automotive-economy/",
+      "discovery_url": "/insights/research/toyota-changing-automotive-economy/",
+      "source": {
+        "path": "insights/research/toyota-changing-automotive-economy/index.html",
+        "metadata_basis": "Final Edition 1.0 package metadata and accepted abstract"
+      },
+      "industries": [
+        "Automotive"
+      ],
+      "themes": [
+        "Enterprise strategy",
+        "Industrial capabilities",
+        "Engineering economics"
+      ],
+      "enterprises": [
+        "Toyota"
+      ],
+      "investigations": [
+        "toyota-changing-automotive-economy"
+      ],
+      "series": [],
+      "editions": [
+        {
+          "id": "toyota-changing-automotive-economy-1.0",
+          "label": "1.0",
+          "date": "2026-12-13",
+          "artifacts": [
+            {
+              "id": "toyota-changing-automotive-economy-approved-web-pdf-edition-1.0",
+              "standing": "current",
+              "manifest_revision": "83ec86354f55731a9285edcbee84e92071d4b4ad",
+              "manifest": "docs/industry-report-release-manifest.json",
+              "key": "toyota-changing-automotive-economy",
+              "path": "insights/research/toyota-changing-automotive-economy/report.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-evolution-enterprise-operations",
+      "type": "institutional_report",
+      "standing": "published",
+      "title": "AI and the Evolution of Enterprise Operations",
+      "subtitle": "Professional contribution, economic possibilities and enterprise responsibilities",
+      "summary": "AI can improve performance within existing operations and make different ways of achieving enterprise purposes economically practicable. This report examines professional contribution, capability development, preparedness, authority and enterprise responsibilities through conventional and AI-enabled operating experience.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-12-13",
+      "canonical_url": "https://epistamate.com/insights/research/ai-evolution-enterprise-operations/",
+      "discovery_url": "/insights/research/ai-evolution-enterprise-operations/",
+      "source": {
+        "path": "insights/research/ai-evolution-enterprise-operations/index.html",
+        "metadata_basis": "Final Edition 1.0 package metadata and accepted abstract"
+      },
+      "industries": [],
+      "themes": [
+        "Enterprise strategy",
+        "Professional work",
+        "Organisational design"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "ai-evolution-enterprise-operations"
+      ],
+      "series": [],
+      "editions": [
+        {
+          "id": "ai-evolution-enterprise-operations-1.0",
+          "label": "1.0",
+          "date": "2026-12-13",
+          "artifacts": [
+            {
+              "id": "ai-evolution-enterprise-operations-approved-web-pdf-edition-1.0",
+              "standing": "current",
+              "manifest_revision": "83ec86354f55731a9285edcbee84e92071d4b4ad",
+              "manifest": "docs/industry-report-release-manifest.json",
+              "key": "ai-evolution-enterprise-operations",
+              "path": "insights/research/ai-evolution-enterprise-operations/report.pdf"
+            }
+          ]
+        }
+      ]
     }
   ],
   "catalogue": {
