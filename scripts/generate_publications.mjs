@@ -44,7 +44,24 @@ function render(d,nav,footer){
 }
 function fixture(id,extra){return {id:"fixture-"+id,type:"article",standing:"published",title:"Synthetic "+id,summary:"Test only",authors:["abhishek-sinha"],publisher:"epistamate",date:"2027-01-01",canonical_url:"https://example.invalid/"+id,discovery_url:"https://example.invalid/"+id,source:{path:"test-only"},industries:[],themes:[],enterprises:[],investigations:[],series:[],...extra}}
 function growthTests(d){const assert=(x,m)=>{if(!x)throw Error(m)};let f=JSON.parse(JSON.stringify(d));f.investigations.push({id:"fixture-toyota",label:"Toyota study"},{id:"fixture-telecom",label:"Telecom study"});f.series.push({id:"fixture-telecom-series",label:"Second telecom series"});let toy=fixture("toyota",{industries:["Automotive"],themes:["Enterprise strategy","Industrial capabilities"],enterprises:["Toyota"],investigations:["fixture-toyota"],type:"institutional_report",editions:[{id:"fixture-toyota-v1",label:"1.0",artifacts:[{id:"fixture-toyota-pdf",standing:"current",manifest_revision:"0".repeat(40),manifest:"test",key:"toyota",path:"test.pdf"}]}]});let art=fixture("toyota-article",{industries:["Automotive"],themes:["Enterprise strategy"],enterprises:["Toyota"],investigations:["fixture-toyota"]});let tel=fixture("telecom",{industries:["Telecommunications"],themes:["Industrial capabilities"],investigations:["fixture-telecom"],series:["fixture-telecom-series"]});let cross=fixture("cross-sector",{industries:["Automotive","Telecommunications"],themes:["Industrial capabilities","Organisational design"]});f.publications.push(toy,art,tel,cross);f.relationships.push({from:toy.id,to:art.id,type:"companion_article"},{from:cross.id,to:tel.id,type:"related_reading"});validate(f,{fixture:true});assert(f.publications.filter(p=>matching(f,p,{industry:"Automotive",type:"institutional_report"})).length>=2,"multiple auto reports");const toyMatches=f.publications.filter(p=>matching(f,p,{q:"Toyota",enterprise:"Toyota"}));const baselineToyota=d.publications.filter(p=>matching(d,p,{q:"Toyota",enterprise:"Toyota"}));assert(toyMatches.length===baselineToyota.length+2&&[toy.id,art.id,...baselineToyota.map(p=>p.id)].every(id=>toyMatches.some(p=>p.id===id)),"enterprise investigation");assert(f.publications.filter(p=>matching(f,p,{industry:"Telecommunications",theme:"Industrial capabilities"})).some(p=>p.id===tel.id),"multiple telecom series");assert(["Automotive","Telecommunications"].every(i=>matching(f,cross,{industry:i,theme:"Organisational design"})),"multidimensional retrieval");assert(toy.investigations[0]===art.investigations[0]&&toy.id!==art.id,"publication identity");const edition=JSON.stringify(toy.editions);f.relationships.push({from:toy.id,to:cross.id,type:"related_reading"});assert(JSON.stringify(toy.editions)===edition,"relationships must not alter edition");toy.editions[0].artifacts[0].standing="superseded";toy.editions[0].artifacts.push({...toy.editions[0].artifacts[0],id:"fixture-toyota-new-cover",standing:"current"});assert(toy.editions.length===1&&toy.editions[0].artifacts.length===2,"artifact refresh must preserve edition");for(let i=0;i<80;i++)f.publications.push(fixture("scale-"+i,{industries:["Automotive"],themes:["Enterprise strategy"]}));for(let i=0;i<36;i++)f.publications.push(fixture("report-"+i,{type:"institutional_report",industries:["Automotive","Telecommunications"],themes:["Enterprise strategy"],editions:[{id:"fixture-report-edition-"+i,label:"1.0",artifacts:[{id:"fixture-report-artifact-"+i,standing:"current",manifest_revision:"0".repeat(40),manifest:"test",key:"report-"+i,path:"test.pdf"}]}]}));validate(f,{fixture:true});assert(f.publications.filter(p=>matching(f,p,{industry:"Automotive",theme:"Enterprise strategy"})).length>=116,"scale");assert(f.publications.filter(p=>matching(f,p,{industry:"Telecommunications",type:"institutional_report"})).length>=37,"several dozen reports");assert(f.publications.filter(p=>matching(f,p,{scope:"enterprise"})).every(p=>p.type==="institutional_report"&&!p.industries.length),"provisional enterprise scope");assert(f.publications.filter(p=>matching(f,p,{type:"institutional_report",industry:"Automotive",investigation:"fixture-toyota"})).some(p=>p.id===toy.id),"investigation intersection");assert(["Automotive","Telecommunications"].every(i=>f.publications.filter(p=>matching(f,p,{type:"institutional_report",industry:i})).filter(p=>p.id==="fixture-report-0").length===1),"shared report once per collection");let bad=JSON.parse(JSON.stringify(f));bad.publications.push({...toy,id:"fixture-duplicate"});let rejected=false;try{validate(bad,{fixture:true})}catch{rejected=true}assert(rejected,"duplicate canonical accepted");rejected=false;try{validate(f)}catch{rejected=true}assert(rejected,"synthetic records accepted for production");return "PASS: multiple investigations/series, multi-industry/themes, enterprise, edition independence, 36 extra reports and 80 extra articles, artifact refresh, duplicate and fixture exclusion"}
+// Only current, intentionally published local institutional PDF renditions belong here.
+const pdfStart="  <!-- registry:institutional-pdfs:start -->\n",pdfEnd="  <!-- registry:institutional-pdfs:end -->\n";
+function publicInstitutionalPdfUrls(d){
+ const urls=[];
+ for(const p of d.publications){
+  if(p.standing!=="published"||p.type!=="institutional_report"||!p.canonical_url.startsWith("https://epistamate.com/"))continue;
+  const a=p.editions?.[0]?.artifacts?.find(a=>a.standing==="current");
+  if(!a||!a.manifest||!a.key||!a.manifest_revision)throw Error("Missing approved PDF reference: "+p.id);
+  if(!/^insights\/research\/[a-z0-9-]+\/[a-zA-Z0-9._-]+\.pdf$/.test(a.path)||!p.canonical_url.startsWith("https://epistamate.com/insights/research/")||p.canonical_url!=="https://epistamate.com/"+path.posix.dirname(a.path)+"/")throw Error("Unexpected institutional PDF path: "+p.id);
+  urls.push("https://epistamate.com/"+a.path);
+ }
+ if(new Set(urls).size!==urls.length)throw Error("Duplicate institutional PDF URL");
+ return urls.sort();
+}
 function projectSitemap(d,xml){
+ const start=xml.indexOf(pdfStart),end=xml.indexOf(pdfEnd);
+ if((start<0)!==(end<0)||(start>=0&&(end<start||xml.indexOf(pdfStart,start+1)>=0||xml.indexOf(pdfEnd,end+1)>=0)))throw Error("Malformed institutional PDF sitemap region");
+ if(start>=0)xml=xml.slice(0,start)+xml.slice(end+pdfEnd.length);
  const locs=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);if(new Set(locs).size!==locs.length)throw Error("Duplicate sitemap URL");
  const catalogue=d.catalogue.canonical_url;
  if(!d.catalogue.indexable&&locs.includes(catalogue)){xml=xml.replace(/<url>[\s\S]*?<\/url>/g,block=>block.includes("<loc>"+catalogue+"</loc>")?"":block);}
@@ -54,17 +71,42 @@ function projectSitemap(d,xml){
  for(const p of d.publications)for(const alias of p.local_aliases||[])if(existing.has("https://epistamate.com"+alias))throw Error("Cross-canonical alias in sitemap: "+alias);
  const added=[...new Set(wanted)].filter(url=>!existing.has(url)).sort();
  if(!xml.includes("</urlset>"))throw Error("Malformed sitemap");
- return xml.replace("</urlset>",added.map(url=>"  <url><loc>"+esc(url)+"</loc></url>\n").join("")+"</urlset>");
+ const pdfs=publicInstitutionalPdfUrls(d);
+ if(pdfs.some(url=>existing.has(url)||added.includes(url)))throw Error("Institutional PDF URL already present outside managed sitemap region");
+ const pdfBlock=pdfStart+pdfs.map(url=>"  <url><loc>"+esc(url)+"</loc></url>\n").join("")+pdfEnd;
+ return xml.replace("</urlset>",added.map(url=>"  <url><loc>"+esc(url)+"</loc></url>\n").join("")+pdfBlock+"</urlset>");
 }
 function releaseGrowthTests(d,xml){
  const assert=(ok,m)=>{if(!ok)throw Error(m)};const f=JSON.parse(JSON.stringify(d));
  const r=f.publications.find(p=>p.type==="institutional_report");const prior=r.editions[0];const retained=JSON.stringify(prior);
- prior.artifacts.forEach(a=>a.standing="superseded");const next={...prior,id:prior.id+"-fixture-v2",label:"2.0",artifacts:prior.artifacts.map(a=>({...a,id:a.id+"-fixture-v2",standing:"current",path:"fixture-v2.pdf"}))};r.editions.unshift(next);
+ prior.artifacts.forEach(a=>a.standing="superseded");const next={...prior,id:prior.id+"-fixture-v2",label:"2.0",artifacts:prior.artifacts.map(a=>({...a,id:a.id+"-fixture-v2",standing:"current",path:path.posix.dirname(a.path)+"/fixture-v2.pdf"}))};r.editions.unshift(next);
  const historical=JSON.parse(retained);assert(prior.id===historical.id&&prior.artifacts[0].id===historical.artifacts[0].id,"historical edition/artifact identity");
  const t=fixture("method-paper",{type:"technical_paper",publisher:"zenodo",canonical_url:"https://epistamate.com/insights/research/fixture-method-paper/",discovery_url:"/insights/research/fixture-method-paper/",themes:["Research methods"],editions:[{id:"fixture-method-edition-1",label:"1.0",doi:"10.99999/fixture-method",external_url:"https://doi.org/10.99999/fixture-method"}]});
  const e=fixture("external-essay",{type:"essay",publisher:"personal"});
  f.publications.push(t,e);f.relationships.push({from:t.id,to:r.id,type:"related_reading",reason:"Synthetic derivative scenario, not a published claim"});
  validate(f,{fixture:true});const projected=projectSitemap(f,xml);assert(projected.includes("<loc>"+t.canonical_url+"</loc>"),"new local paper sitemap membership");assert(!projected.includes("<loc>"+e.canonical_url+"</loc>"),"external canonical excluded");assert(projectSitemap(f,projected)===projected,"sitemap idempotence");assert(projected.includes("<loc>"+f.catalogue.canonical_url+"</loc>")===f.catalogue.indexable,"catalogue indexability/sitemap policy");assert(r.editions.length===2&&r.id===d.publications.find(p=>p.id===r.id).id,"revision without new work");return "PASS: revised edition and preserved historical artifact, technical publication, derivative relationship, canonical sitemap growth and idempotence";
+}
+function pdfSitemapTests(d,xml){
+ const assert=(ok,m)=>{if(!ok)throw Error(m)};
+ const locs=x=>[...x.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+ const first=projectSitemap(d,xml),urls=publicInstitutionalPdfUrls(d);
+ assert(urls.length===d.publications.filter(p=>p.type==="institutional_report"&&p.standing==="published"&&p.canonical_url.startsWith("https://epistamate.com/")).length,"current institutional PDF count");
+ assert(urls.every(u=>locs(first).filter(x=>x===u).length===1),"PDF membership exactly once");
+ assert(projectSitemap(d,first)===first,"PDF projection idempotence");
+ const f=JSON.parse(JSON.stringify(d)),r=f.publications.find(p=>p.type==="institutional_report");
+ const prior=r.editions[0],a=prior.artifacts.find(a=>a.standing==="current"),oldUrl="https://epistamate.com/"+a.path;
+ a.standing="superseded";
+ const replacement={...a,id:a.id+"-fixture-new",standing:"current",path:path.posix.dirname(a.path)+"/fixture-v2.pdf"};
+ r.editions.unshift({...prior,id:prior.id+"-fixture-new",artifacts:[replacement]});
+ const revised=projectSitemap(f,first),newUrl="https://epistamate.com/"+replacement.path;
+ assert(locs(revised).includes(newUrl)&&!locs(revised).includes(oldUrl),"superseded PDF removed, new PDF included");
+ r.standing="private";
+ assert(!locs(projectSitemap(f,revised)).includes(newUrl),"unpublished PDF removed");
+ r.standing="published";replacement.path="private/manuscript.pdf";
+ let rejected=false;try{projectSitemap(f,revised)}catch(e){rejected=/Unexpected institutional PDF path/.test(e.message)}
+ assert(rejected,"private path rejected");
+ assert(!locs(first).some(u=>u.includes("fixture-v2.pdf")),"fixture absent from real projection");
+ return "PASS: current public PDF sitemap membership, idempotence, revision replacement, private exclusion, unsafe path rejection";
 }
 const data=JSON.parse(read("data/publications.json"));
 validate(data);
@@ -88,5 +130,5 @@ if(process.argv.includes("--check")){
  if(articlePaths.some(x=>!represented.has(x)))throw Error("Article inventory incomplete: "+articlePaths.filter(x=>!represented.has(x)));
  const manifests=["docs/industry-report-release-manifest.json","docs/research-portfolio-cover-refresh.json"];
  for(const m of manifests)for(const key of Object.keys(JSON.parse(read(m))))if(!data.publications.some(p=>p.id===key))throw Error("Missing assured publication: "+key);
- console.log(growthTests(data));console.log(releaseGrowthTests(data,sitemap));console.log("PASS registry: "+data.publications.length+" published works; generated HTML and source identities checked");
+ console.log(growthTests(data));console.log(releaseGrowthTests(data,sitemap));console.log(pdfSitemapTests(data,sitemap));console.log("PASS registry: "+data.publications.length+" published works; generated HTML and source identities checked");
 }else{fs.mkdirSync(path.dirname(path.join(root,target)),{recursive:true});fs.writeFileSync(path.join(root,target),expected);fs.writeFileSync(path.join(root,"sitemap.xml"),projectedSitemap);console.log("Generated "+target+" and sitemap projection");}
