@@ -271,11 +271,14 @@ for slug,record in manifest.items():
         check(rp["canonical_url"] in urls,"Banking sitemap membership")
 
 # Public navigation and canonical consistency: distinct canonical pages only in sitemap.
-footer_expected = [["/commissioned-research.html","Commissioned research"],["/possibilities.html","Possibilities"],["/workshop.html","Workshop"],["/strategy.html","Strategy"],["/epistamate_demo.html","Research Workspace"],["/advisory.html","Advisory"],["/assurance.html","Assurance"],["/engine.html","How it works"],["/insights/research/","Research"],["/insights/","Insights"],["/about.html","About"],["/commissioned-research.html#enquiry","Get in touch"]]
-footer_pages = set(file_for(urlsplit(u).path) for u in urls) | {ROOT/"scholarly-source-check.html", ROOT/"contact-success.html", ROOT/"insights/articles/when-ai-changes-world-around-enterprise.html"}
+footer_expected = [["/commissioned-research.html","Commissioned research"],["/possibilities.html","Possibilities"],["/workshop.html","Workshop"],["/strategy.html","Strategy"],["/epistamate_demo.html","Research Workspace"],["/advisory.html","Advisory"],["/assurance.html","Assurance"],["/engine.html","How it works"],["/insights/research/","Research"],["/insights/","Insights"],["/about.html","About"],["/intellectual-network.html","Our intellectual network"],["/commissioned-research.html#enquiry","Get in touch"]]
+pdf_urls={SITE+"/"+a["path"] for work in research_reports for edition in work["editions"] for a in edition.get("artifacts",[]) if a["standing"]=="current"}
+actual_pdf_urls={u for u in urls if urlsplit(u).path.endswith(".pdf")}
+check(actual_pdf_urls==pdf_urls,"Institutional PDF sitemap membership differs from current registry")
+footer_pages = set(file_for(urlsplit(u).path) for u in urls if u not in actual_pdf_urls) | {ROOT/"scholarly-source-check.html", ROOT/"contact-success.html", ROOT/"insights/articles/when-ai-changes-world-around-enterprise.html"}
 for u in urls:
     p=file_for(urlsplit(u).path)
-    if not p.is_file(): continue
+    if not p.is_file() or u in actual_pdf_urls: continue
     page=Page(p)
     check(page.canonical==[u],"Sitemap canonical mismatch: "+u)
     check("noindex" not in page.meta.get("robots","").lower(),"Non-indexable sitemap entry: "+u)

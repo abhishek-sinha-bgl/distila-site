@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "collaborators": [
+    {
+      "id": "santosh-sinha",
+      "name": "Santosh Sinha",
+      "headline": "Insurance, risk and commercial relationships",
+      "profile": [
+        "Santosh brings more than three decades of professional experience across insurance, underwriting, claims and corporate insurance broking. His expertise encompasses complex insurance arrangements for large enterprises, infrastructure projects and industrial risks.",
+        "His experience spans both insurer-side operations and corporate risk advisory, providing a perspective on the relationships between enterprise activities, commercial commitments, risk and financial protection."
+      ],
+      "experience": [
+        "Insurance",
+        "Underwriting",
+        "Claims",
+        "Corporate insurance broking",
+        "Industrial and infrastructure risks",
+        "Corporate risk advisory"
+      ],
+      "intellectual_interests": [],
+      "photo": null,
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://in.linkedin.com/in/santosh-sinha-95b027159"
+        }
+      ]
+    },
+    {
+      "id": "pratyaksha",
+      "name": "Pratyaksha",
+      "headline": "Enterprise finance, governance and infrastructure",
+      "profile": [
+        "Pratyaksha brings over 35 years of professional experience across NTPC and POWERGRID, including senior financial leadership and service as Head of Finance at POWERGRID.",
+        "Her experience encompasses corporate finance, financial strategy, governance, institutional accountability and strategic decision-making within large-scale, capital-intensive enterprises responsible for critical infrastructure."
+      ],
+      "experience": [
+        "Corporate finance",
+        "Financial strategy",
+        "Governance",
+        "Institutional accountability",
+        "Critical infrastructure"
+      ],
+      "intellectual_interests": [],
+      "photo": null,
+      "links": []
+    }
+  ]
+}
