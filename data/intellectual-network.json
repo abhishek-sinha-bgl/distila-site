@@ -98,6 +98,60 @@
           "url": "https://www.linkedin.com/in/tonyidiculla/"
         }
       ]
+    },
+    {
+      "id": "deepak-kumar",
+      "name": "Dr Deepak Kumar",
+      "headline": "Clinical practice, public healthcare administration and portable diagnostics",
+      "profile": [
+        "Deepak brings decades of clinical and administrative leadership experience within India’s public sector healthcare ecosystem at the Steel Authority of India Limited (SAIL), including service as head of medical administration at Bokaro General Hospital and Senior Deputy Director at Burnpur Hospital.",
+        "A family physician specialising in chronic cardiometabolic and respiratory care, he brings a perspective that bridges institutional hospital management and patient-centred outpatient care. As he develops an independent mobile outpatient practice in Asansol, he is exploring how portable diagnostics, including point-of-care spirometry and ECG, and evolving AI tools could decentralise quality healthcare delivery."
+      ],
+      "experience": [
+        "Clinical practice",
+        "Family medicine",
+        "Chronic cardiometabolic and respiratory care",
+        "Public healthcare administration",
+        "Hospital management",
+        "Outpatient care",
+        "Portable diagnostics"
+      ],
+      "intellectual_interests": [
+        "AI in clinical decision support and outpatient workflows",
+        "Decentralised diagnostics",
+        "The evolution of public-to-private healthcare delivery"
+      ],
+      "photo": null,
+      "links": []
+    },
+    {
+      "id": "shailesh-singh",
+      "name": "Shailesh Singh",
+      "headline": "Public policy, institutional leadership and economic development",
+      "profile": [
+        "Shailesh brings extensive experience in public administration and policy through the Indian Administrative Service, including service as Secretary, Rural Development, Government of India. His leadership roles have encompassed MSME development, higher and technical education, skills, urban development, energy policy and public sector governance.",
+        "His professional background combines policy formulation and implementation with infrastructure and institutional development. His profile identifies artificial intelligence, policy and infrastructure as areas of focus and records his appointment as Visiting Professor of Practice at WSAIS, IIT Kanpur. He holds a master’s degree in public administration in international development from Harvard University and a BTech in electrical engineering from IIT Kanpur."
+      ],
+      "experience": [
+        "Public administration",
+        "Public policy",
+        "Rural development",
+        "MSME development",
+        "Higher and technical education",
+        "Skill development",
+        "Urban infrastructure",
+        "Energy policy",
+        "Public sector governance",
+        "Artificial intelligence, policy and infrastructure"
+      ],
+      "intellectual_interests": [],
+      "photo": null,
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/shailesh-singh-23806a8/"
+        }
+      ]
     }
   ]
 }
