@@ -44,6 +44,60 @@
       "intellectual_interests": [],
       "photo": null,
       "links": []
+    },
+    {
+      "id": "sankara-srinivasan",
+      "name": "Sankara Srinivasan",
+      "headline": "Technology services, organisational leadership and enterprise resilience",
+      "profile": [
+        "Sankara brings substantial professional experience in technology services, enterprise operations and organisational leadership across IBM and Kyndryl, including service as India Centre Leader at Kyndryl.",
+        "His experience encompasses the leadership of large-scale service delivery operations, organisational transformation, human capability development and the management of complex business continuity challenges."
+      ],
+      "experience": [
+        "Technology services",
+        "Enterprise operations",
+        "Organisational leadership",
+        "Service delivery",
+        "Organisational transformation",
+        "Human capability development",
+        "Business continuity"
+      ],
+      "intellectual_interests": [
+        "Responsible AI adoption",
+        "AI guardrails",
+        "The resilient enterprise"
+      ],
+      "photo": null,
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/sankara-srinivasan-7621644/"
+        }
+      ]
+    },
+    {
+      "id": "tony-idiculla",
+      "name": "Tony Idiculla",
+      "headline": "Technology, entrepreneurship and emerging business possibilities",
+      "profile": [
+        "Tony brings experience in technology-led entrepreneurship and the development of digital products and services. His entrepreneurial activities span healthcare technology, connected consumer services and the application of AI and advanced analytics to business activities.",
+        "His experience provides a perspective on how emerging technological capabilities can be translated into new products, services and commercial possibilities."
+      ],
+      "experience": [
+        "Technology-led entrepreneurship",
+        "Digital products and services",
+        "Healthcare technology",
+        "Connected consumer services",
+        "AI and advanced analytics"
+      ],
+      "intellectual_interests": [],
+      "photo": null,
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/tonyidiculla/"
+        }
+      ]
     }
   ]
 }
