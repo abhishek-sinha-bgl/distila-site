@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import crypto from "node:crypto";
+import {isPublic,publicInstitutionalArtifacts} from "./publication-expressions.mjs";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."), out=path.join(root,"public-build");
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8"));
 const p=read("data/public-boundary.json"), registry=read("data/publications.json"), approved=new Set();
@@ -18,6 +19,8 @@ function images(dir){for(const e of fs.readdirSync(path.join(root,dir),{withFile
  if(e.isDirectory())images(f);else if(/\.(?:jpe?g|png|webp|svg|gif|avif|ico)$/i.test(f))add(f);else throw Error("Non-image in public artwork root "+f);
 }}
 for(const dir of p.asset_roots)images(dir);
+if(registry.publications.some(w=>w.pending_release)&&(process.env.EPISTAMATE_PRIVATE_PREVIEW!=="1"||process.env.VERCEL_ENV==="production"))throw Error("Unassigned publication release dates: private preview only");
+publicInstitutionalArtifacts(registry); // fail closed on roles and public PDF paths
 for(const work of registry.publications){
  if(work.standing!=="published")continue;
  if(!work.source.repository){
@@ -26,10 +29,10 @@ for(const work of registry.publications){
  }
  for(const a of work.local_aliases||[])add(a.slice(1));
  for(const e of work.editions||[])for(const a of e.artifacts||[]){
-   if(a.standing!=="current")continue;
+   if(!isPublic(a))continue;
    if(!/^insights\/research\/[^/]+\/[^/]+\.pdf$/.test(a.path))throw Error("Unexpected report rendition path");
    const m=read(a.manifest)[a.key];
-   if(!m||m.pdf_sha256!==hash(a.path))throw Error("Unapproved PDF bytes "+work.id);
+   if(!m||m.pdf_sha256!==hash(a.path)||(m.pdf_bytes!==undefined&&m.pdf_bytes!==fs.statSync(path.join(root,a.path)).size))throw Error("Unapproved PDF bytes "+work.id);
    add(a.path);
    for(const [name,digest] of Object.entries(m.artwork||{})){
      if(!/^[^/]+\.(?:jpe?g|png|webp)$/i.test(name))throw Error("Unexpected artwork "+name);

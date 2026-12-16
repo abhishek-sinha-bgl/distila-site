@@ -271,15 +271,15 @@
   },
   "deere-changing-economics-agricultural-production": {
     "title": "Deere and the Changing Economics of Agricultural Production",
-    "pages": 24,
-    "date": "2026-12-13",
-    "source_revision": "83ec86354f55731a9285edcbee84e92071d4b4ad",
-    "pdf_sha256": "0e43007a331079f626a0c6eb34744300e717cd17e650d2000a527ff5206701d4",
-    "pdf_bytes": 451827,
+    "pages": 28,
+    "date": "2026-12-16",
+    "edition_month": "2026-12",
+    "source_revision": "3dcad7aff0c8d052f94da7b9d16f6325a67b9448",
+    "pdf_sha256": "2fee4fba4d0c6ff7e2ce90db4d9a13ccae4d2370c44b88966096882f922280dd",
+    "pdf_bytes": 509032,
     "artwork": {
       "cover.jpg": "4b581be93092cd932112ec2fef9213f3f2f144ad4a05da0a0c598841b7bc7a06"
-    },
-    "edition_month": "2026-12"
+    }
   },
   "toyota-changing-automotive-economy": {
     "title": "Toyota in a Changing Automotive Economy",
@@ -304,5 +304,17 @@
       "cover.jpg": "0847db26aa0bb47ad9b1cd240923b9e43c36d14a6c2e4c15092dc705c7ff1c77"
     },
     "edition_month": "2026-12"
+  },
+  "healthcare-indias-public-sector-enterprises": {
+    "title": "Healthcare in India's Public Sector Enterprises",
+    "pages": 34,
+    "date": "2026-12-16",
+    "edition_month": "2026-12",
+    "source_revision": "3dcad7aff0c8d052f94da7b9d16f6325a67b9448",
+    "pdf_sha256": "968c9f960e5ffd172acf8e5664f8d6f1de5ce6cfe0b5265dc130fe2bb2365f58",
+    "pdf_bytes": 224934,
+    "artwork": {
+      "cover.jpg": "6b197251497c0f5cdd3ff87756d46862a5adb9c47498d7d527a264437ffabe67"
+    }
   }
 }

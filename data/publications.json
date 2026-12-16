@@ -5,6 +5,9 @@
     "abhishek-sinha": {
       "name": "Abhishek Sinha",
       "orcid": "https://orcid.org/0009-0006-1638-9614"
+    },
+    "deepak-kumar": {
+      "name": "Dr Deepak Kumar"
     }
   },
   "publishers": {
@@ -65,6 +68,10 @@
     {
       "id": "ai-evolution-enterprise-operations",
       "label": "Enterprise operations"
+    },
+    {
+      "id": "healthcare-indias-public-sector-enterprises",
+      "label": "Healthcare in India's Public Sector Enterprises"
     }
   ],
   "series": [
@@ -1464,7 +1471,7 @@
       "standing": "published",
       "title": "Deere and the Changing Economics of Agricultural Production",
       "subtitle": "Evolving farm requirements, industrial capabilities and commercial relationships",
-      "summary": "How changing farm requirements, durable machinery, industrial capabilities, financing and dealer relationships create and redistribute economic opportunities for Deere, subject to customer alternatives, costs and competition.",
+      "summary": "How changing farm requirements and existing industrial capabilities alter agricultural work, productive choices and the conditions that make additional activities practicable, with consequences for Deere and complementary enterprises.",
       "authors": [
         "abhishek-sinha"
       ],
@@ -1474,7 +1481,7 @@
       "discovery_url": "/insights/research/deere-changing-economics-agricultural-production/",
       "source": {
         "path": "insights/research/deere-changing-economics-agricultural-production/index.html",
-        "metadata_basis": "Final Edition 1.0 package metadata and accepted abstract"
+        "metadata_basis": "Definitive Edition 1.2 public-production metadata and manifested report"
       },
       "industries": [],
       "themes": [
@@ -1491,17 +1498,44 @@
       "series": [],
       "editions": [
         {
+          "id": "deere-changing-economics-agricultural-production-1.2",
+          "label": "1.2",
+          "date": "2026-12-16",
+          "artifacts": [
+            {
+              "id": "deere-changing-economics-agricultural-production-report-1.2",
+              "standing": "current",
+              "manifest_revision": "3dcad7aff0c8d052f94da7b9d16f6325a67b9448",
+              "manifest": "docs/industry-report-release-manifest.json",
+              "key": "deere-changing-economics-agricultural-production",
+              "path": "insights/research/deere-changing-economics-agricultural-production/report.pdf",
+              "role": "report"
+            },
+            {
+              "id": "deere-changing-economics-agricultural-production-executive_research_brief-1.2",
+              "standing": "current",
+              "manifest_revision": "3dcad7aff0c8d052f94da7b9d16f6325a67b9448",
+              "manifest": "docs/coordinated-expression-release-manifest.json",
+              "key": "deere-brief-1.2",
+              "path": "insights/research/deere-changing-economics-agricultural-production/executive-brief.pdf",
+              "role": "executive_research_brief",
+              "title": "Deere — Executive research brief"
+            }
+          ]
+        },
+        {
           "id": "deere-changing-economics-agricultural-production-1.0",
           "label": "1.0",
           "date": "2026-12-13",
           "artifacts": [
             {
               "id": "deere-changing-economics-agricultural-production-approved-web-pdf-edition-1.0",
-              "standing": "current",
+              "standing": "archived",
               "manifest_revision": "83ec86354f55731a9285edcbee84e92071d4b4ad",
-              "manifest": "docs/industry-report-release-manifest.json",
-              "key": "deere-changing-economics-agricultural-production",
-              "path": "insights/research/deere-changing-economics-agricultural-production/report.pdf"
+              "manifest": "docs/coordinated-expression-release-manifest.json",
+              "key": "deere-1.0",
+              "path": "insights/research/deere-changing-economics-agricultural-production/report-edition-1.0.pdf",
+              "role": "report"
             }
           ]
         }
@@ -1600,6 +1634,69 @@
               "manifest": "docs/industry-report-release-manifest.json",
               "key": "ai-evolution-enterprise-operations",
               "path": "insights/research/ai-evolution-enterprise-operations/report.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "healthcare-indias-public-sector-enterprises",
+      "type": "institutional_report",
+      "standing": "published",
+      "title": "Healthcare in India's Public Sector Enterprises",
+      "subtitle": "An examination of SAIL and the emerging economic and institutional possibilities",
+      "summary": "An independent research report examining how India’s public-sector industrial healthcare responsibilities can support financial protection, dependable existing clinical services and the formation of additional professional capabilities. It considers SAIL’s own institutional possibilities, regional cooperation and wider government-enabled arrangements.",
+      "authors": [
+        "deepak-kumar",
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-12-16",
+      "canonical_url": "https://epistamate.com/insights/research/healthcare-indias-public-sector-enterprises/",
+      "discovery_url": "/insights/research/healthcare-indias-public-sector-enterprises/",
+      "source": {
+        "path": "insights/research/healthcare-indias-public-sector-enterprises/index.html",
+        "metadata_basis": "Final joint-author public-production metadata and manifested report"
+      },
+      "industries": [
+        "Healthcare"
+      ],
+      "themes": [
+        "Enterprise economics",
+        "Institutional development",
+        "Industrial healthcare"
+      ],
+      "enterprises": [
+        "SAIL"
+      ],
+      "investigations": [
+        "healthcare-indias-public-sector-enterprises"
+      ],
+      "series": [],
+      "editions": [
+        {
+          "id": "healthcare-indias-public-sector-enterprises-1.0",
+          "label": "1.0",
+          "date": "2026-12-16",
+          "artifacts": [
+            {
+              "id": "healthcare-indias-public-sector-enterprises-report-1.0",
+              "standing": "current",
+              "manifest_revision": "3dcad7aff0c8d052f94da7b9d16f6325a67b9448",
+              "manifest": "docs/industry-report-release-manifest.json",
+              "key": "healthcare-indias-public-sector-enterprises",
+              "path": "insights/research/healthcare-indias-public-sector-enterprises/report.pdf",
+              "role": "report"
+            },
+            {
+              "id": "healthcare-indias-public-sector-enterprises-executive_discussion_note-1.0",
+              "standing": "current",
+              "manifest_revision": "3dcad7aff0c8d052f94da7b9d16f6325a67b9448",
+              "manifest": "docs/coordinated-expression-release-manifest.json",
+              "key": "healthcare-discussion-note-1.0",
+              "path": "insights/research/healthcare-indias-public-sector-enterprises/executive-discussion-note.pdf",
+              "role": "executive_discussion_note",
+              "title": "Healthcare in India's Public Sector Enterprises: Executive discussion note"
             }
           ]
         }

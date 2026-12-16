@@ -1,0 +1,34 @@
+{
+  "deere-1.0": {
+    "title": "Deere and the Changing Economics of Agricultural Production",
+    "pages": 24,
+    "date": "2026-12-13",
+    "source_revision": "83ec86354f55731a9285edcbee84e92071d4b4ad",
+    "pdf_sha256": "0e43007a331079f626a0c6eb34744300e717cd17e650d2000a527ff5206701d4",
+    "pdf_bytes": 451827,
+    "artwork": {
+      "cover.jpg": "4b581be93092cd932112ec2fef9213f3f2f144ad4a05da0a0c598841b7bc7a06"
+    },
+    "edition_month": "2026-12"
+  },
+  "deere-brief-1.2": {
+    "title": "Deere — Executive research brief",
+    "pages": 2,
+    "date": "2026-12-16",
+    "edition_month": "2026-12",
+    "source_revision": "3dcad7aff0c8d052f94da7b9d16f6325a67b9448",
+    "pdf_sha256": "e113c58f29fb99cff8abc428fd76ec72d3db922ce44c25351a6d6ab94b39dc5d",
+    "pdf_bytes": 57538,
+    "artwork": {}
+  },
+  "healthcare-discussion-note-1.0": {
+    "title": "Healthcare in India’s Public Sector Enterprises — Executive discussion note",
+    "pages": 2,
+    "date": "2026-12-16",
+    "edition_month": "2026-12",
+    "source_revision": "3dcad7aff0c8d052f94da7b9d16f6325a67b9448",
+    "pdf_sha256": "854ccb4a0eea46b02bdc70bf23d7e58d5747440159205a1ae3fd228dc1ad7589",
+    "pdf_bytes": 41158,
+    "artwork": {}
+  }
+}

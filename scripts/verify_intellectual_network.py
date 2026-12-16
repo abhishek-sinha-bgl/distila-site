@@ -44,7 +44,7 @@ def local_checks(page,base):
  assert page.locator('meta[property="og:image:width"]').get_attribute("content")=="1200"
  assert page.locator('meta[property="og:image:height"]').get_attribute("content")=="630"
  assert page.locator('meta[name="twitter:card"]').get_attribute("content")=="summary_large_image"
- assert page.locator("nav a[href='/intellectual-network.html']").count()==0
+ assert page.locator("nav a[href='/intellectual-network.html'][aria-current='page']").count()==1
  assert page.locator(".footer-links a[href='/intellectual-network.html']").count()==1
  assert page.locator("main").count()==1 and page.locator("h1").count()==1
  assert page.evaluate("new Set([...document.querySelectorAll('[id]')].map(e=>e.id)).size===document.querySelectorAll('[id]').length")

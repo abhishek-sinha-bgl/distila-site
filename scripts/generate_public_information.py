@@ -49,9 +49,9 @@ def public_record(d,p,html):
     is_detail=p["type"] in ("institutional_report","technical_paper")
     if is_detail:
         assert n.get("name")==p["title"],p["id"]
-        assert n.get("datePublished")==p["date"],p["id"]
+        assert n.get("datePublished")== (None if p.get("pending_release")=="first_publication" else p["date"]),p["id"]
     rec={k:copy.deepcopy(p[k]) for k in ("id","type","standing","title","summary","canonical_url","industries","themes","enterprises","investigations","series")}
-    rec["publication_date"]=p["date"];rec["date_precision"]=date_precision(p["date"])
+    rec["publication_date"]=None if p.get("pending_release")=="first_publication" else p["date"];rec["date_precision"]=date_precision(rec["publication_date"])
     rec["authors"]=[public_person(d,a) for a in p["authors"]]
     rec["publisher"]=n.get("publisher",{}).get("name",d["publishers"][p["publisher"]]["name"]) if isinstance(n.get("publisher",{}),dict) else d["publishers"][p["publisher"]]["name"]
     if p.get("subtitle"):rec["subtitle"]=p["subtitle"]
@@ -83,7 +83,9 @@ def public_record(d,p,html):
         edition["artifacts"]=[]
         for a in e.get("artifacts",[]):
             art={"id":a["id"],"standing":a["standing"]}
-            if a["standing"]=="current":
+            if "role" in a:art["role"]=a["role"]
+            if "title" in a:art["title"]=a["title"]
+            if a["standing"] in ("current","archived"):
                 manifest=J(a["manifest"])[a["key"]];b=(ROOT/a["path"]).read_bytes()
                 assert sha(b)==manifest["pdf_sha256"],a["id"]
                 art.update(url=urljoin(ORIGIN,"/"+a["path"]),sha256=sha(b),bytes=len(b),media_type="application/pdf",pages=manifest["pages"])

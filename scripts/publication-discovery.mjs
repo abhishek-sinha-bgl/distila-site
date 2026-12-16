@@ -1,14 +1,15 @@
 // Shared projections. Work date, never edition or artifact date, governs recency.
 import fs from "node:fs";
 import path from "node:path";
-export function sortP(items){return [...items].sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title)||a.id.localeCompare(b.id))}
+import {reportArtifact} from "./publication-expressions.mjs";
+export function sortP(items){return [...items].sort((a,b)=>b.date.slice(0,7).localeCompare(a.date.slice(0,7))||(Number(b.pending_release==="first_publication")-Number(a.pending_release==="first_publication"))||b.date.localeCompare(a.date)||a.title.localeCompare(b.title)||a.id.localeCompare(b.id))}
 export function reportsOf(d){return sortP(d.publications.filter(p=>p.standing==="published"&&p.type==="institutional_report"))}
 export function reportIndustries(reports){return [...new Set(reports.flatMap(p=>p.industries))].sort((a,b)=>a.localeCompare(b)).map(name=>({name,count:reports.filter(p=>p.industries.includes(name)).length}))}
 // Provisional discovery rule, not a permanent semantic classification.
 export function enterpriseReports(reports){return reports.filter(p=>p.industries.length===0)}
 export function reportLink(industry,scope){return "/insights/publications/?type=institutional_report"+(industry?"&industry="+encodeURIComponent(industry):"")+(scope?"&scope="+encodeURIComponent(scope):"")}
 export function coverInfo(p,root){
- const artifact=p.editions?.[0]?.artifacts?.find(a=>a.standing==="current");
+ const artifact=reportArtifact(p);
  if(!artifact)throw Error("Missing current report artifact: "+p.id);
  const folder=path.posix.dirname(artifact.path);
  // Optional website-only portfolio presentation; the approved cover.jpg remains the original artifact.

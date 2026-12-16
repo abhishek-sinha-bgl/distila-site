@@ -130,7 +130,7 @@
       "headline": "Public policy, institutional leadership and economic development",
       "profile": [
         "Shailesh brings extensive experience in public administration and policy through the Indian Administrative Service, including service as Secretary, Rural Development, Government of India. His leadership roles have encompassed MSME development, higher and technical education, skills, urban development, energy policy and public sector governance.",
-        "His professional background combines policy formulation and implementation with infrastructure and institutional development. His profile identifies artificial intelligence, policy and infrastructure as areas of focus and records his appointment as Visiting Professor of Practice at WSAIS, IIT Kanpur. He holds a master’s degree in public administration in international development from Harvard University and a BTech in electrical engineering from IIT Kanpur."
+        "His professional background combines policy formulation and implementation with infrastructure and institutional development. He is a Visiting Professor of Practice at WSAIS, IIT Kanpur, with intellectual interests spanning artificial intelligence, public policy and infrastructure development. He holds a master’s degree in public administration in international development from Harvard University and a BTech in electrical engineering from IIT Kanpur."
       ],
       "experience": [
         "Public administration",
@@ -144,12 +144,74 @@
         "Public sector governance",
         "Artificial intelligence, policy and infrastructure"
       ],
-      "intellectual_interests": [],
+      "intellectual_interests": [
+        "Artificial intelligence",
+        "Public policy",
+        "Infrastructure development"
+      ],
       "photo": null,
       "links": [
         {
           "label": "LinkedIn",
           "url": "https://www.linkedin.com/in/shailesh-singh-23806a8/"
+        }
+      ]
+    },
+    {
+      "id": "jason-mcgill",
+      "name": "Jason McGill",
+      "headline": "AI assurance, operational accountability and consequential systems",
+      "profile": [
+        "Jason is the founder and Managing Director of McGill Intelligence, an Australian technology company developing practical approaches to the responsible deployment of AI and automated systems.",
+        "His work explores the relationships between decision-making authority, execution, evidence and business outcomes. Through the development of OpsWatch Chromium and related capabilities, he examines how organisations can establish what actually occurred when AI systems take consequential actions, distinguish reported success from independently established outcomes, and determine when subsequent decisions can justifiably rely on those outcomes."
+      ],
+      "experience": [
+        "AI assurance",
+        "Operational accountability",
+        "Consequential systems",
+        "AI-enabled systems"
+      ],
+      "intellectual_interests": [
+        "AI governance and independent assurance",
+        "Operational authority and accountability",
+        "Evidence integrity",
+        "The conditions for justified reliance on AI-enabled systems"
+      ],
+      "photo": null,
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/jasonmcgill-opswatch/"
+        },
+        {
+          "label": "McGill Intelligence",
+          "url": "https://mcgillintelligence.com.au/"
+        }
+      ]
+    },
+    {
+      "id": "narasimhan-rajagopal",
+      "name": "Narasimhan Rajagopal",
+      "headline": "Enterprise technology, AI entrepreneurship and digital trust",
+      "profile": [
+        "Narasimhan brings more than two decades of professional experience in enterprise technology and transformation leadership, including senior roles at IBM and Kyndryl. His experience encompasses hybrid cloud transformation, large-scale service delivery, operational resilience and technology-enabled business transformation.",
+        "As CEO and co-founder of Fogeye AI Technologies, he is exploring how AI and identity verification capabilities can address emerging challenges of trust, transparency and authenticity in recruitment, while retaining human judgement at the centre of hiring decisions."
+      ],
+      "experience": [
+        "Enterprise technology",
+        "Hybrid cloud transformation",
+        "Service delivery",
+        "Operational resilience",
+        "AI entrepreneurship",
+        "Digital trust",
+        "Identity verification"
+      ],
+      "intellectual_interests": [],
+      "photo": null,
+      "links": [
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/in/narsirajagopal"
         }
       ]
     }

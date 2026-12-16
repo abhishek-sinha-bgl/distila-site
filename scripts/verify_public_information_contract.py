@@ -14,7 +14,7 @@ assert c["numberOfItems"]==len(ids) and {x["item"]["url"] for x in c["itemListEl
 for w in d["publications"]:
  if w["type"] not in ("institutional_report","technical_paper"):continue
  r=by[w["id"]];n=entity_node(graph(READ(w["source"]["path"])),w)
- assert n["name"]==r["title"] and n["datePublished"]==r["publication_date"] and n["version"]==r["editions"][0]["label"]
+ assert n["name"]==r["title"] and n.get("datePublished")== (None if w.get("pending_release")=="first_publication" else r["publication_date"]) and n["version"]==r["editions"][0]["label"]
  assert n["abstract"]==r["abstract"] and r["citation"]
  if r["rights"]:assert n["license"]==r["rights"]["license_url"] and "third-party" in r["rights"]["notice"].lower()
  if r["review_status"]:assert n["creativeWorkStatus"]==r["review_status"]
@@ -23,7 +23,7 @@ for w in s["publications"]:
  assert set(w["availability"])=={"abstract","citation","rights","review_status","edition","qualifications","doi","relationships"}
  assert w["provenance"]["identity_and_associations"]=="publication_registry"
  assert (w["abstract"] is None)==(w["abstract_status"]=="not_available_in_projection")
- if w["type"]=="institutional_report":assert w["rights"] and w["abstract"] and w["material_qualifications"] and w["editions"][0]["artifacts"][0]["sha256"]
+ if w["type"]=="institutional_report":assert w["rights"] and w["abstract"] and w["material_qualifications"] and next(a for a in w["editions"][0]["artifacts"] if a.get("role","report")=="report" and a["standing"]=="current")["sha256"]
 assert all(x in ids for rel in s["relationships"] for x in (rel["from"],rel["to"]))
 def walk(x):
  if isinstance(x,dict):

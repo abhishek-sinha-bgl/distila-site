@@ -15,7 +15,7 @@ PAGES["catalogue"]="/insights/publications/"
 PAGES["commissioned"]="/commissioned-research.html"
 REGISTRY=json.loads((ROOT/"data/publications.json").read_text())["publications"]
 EDITORIAL=json.loads((ROOT/"data/publication-editorial.json").read_text())
-REPORTS=sorted(sorted([p for p in REGISTRY if p["type"]=="institutional_report" and p["standing"]=="published"],key=lambda p:(p["title"],p["id"])),key=lambda p:p["date"],reverse=True)
+REPORTS=sorted(sorted([p for p in REGISTRY if p["type"]=="institutional_report" and p["standing"]=="published"],key=lambda p:(p["title"],p["id"])),key=lambda p:(p["date"][:7],p.get("pending_release")=="first_publication",p["date"]),reverse=True)
 LATEST=REPORTS[:EDITORIAL["research_latest_limit"]]
 INDUSTRIES=sorted({i for p in REPORTS for i in p["industries"]})
 COLLECTIONS={("collection-"+i.lower().replace(" ","-")):("/insights/publications/?type=institutional_report&industry="+quote(i),i,[p for p in REPORTS if i in p["industries"]]) for i in INDUSTRIES}
@@ -70,6 +70,7 @@ with sync_playwright() as p:
                 if result["research_nav_links"]!=1: failures.append({"research_nav":name,"device":device,"count":result["research_nav_links"]})
                 nav_about=page.locator('.nav-links a[href="/about.html"]')
                 if nav_about.count()!=1: failures.append({"about_nav":name,"device":device,"count":nav_about.count()})
+                if page.locator('.nav-links a[href="/intellectual-network.html"]').count()!=1: failures.append({"network_nav":name,"device":device})
                 if name=="about":
                     if metrics["h1"]!="The enterprise is never quite finished" or metrics["canonical"]!="https://epistamate.com/about.html": failures.append({"about_identity":device})
                     expected_about_links=["https://abhishek-sinha-bgl.github.io/about.html","https://www.linkedin.com/in/abhishek-sinha-bgl","https://orcid.org/0009-0006-1638-9614","https://www.thinkers360.com/tl/profiles/view/33650","/insights/research/"]
@@ -85,7 +86,7 @@ with sync_playwright() as p:
                 if name=="home" and page.locator('.home-entry-actions a[href="/insights/research/"]').count()!=1: failures.append({"home_research_action":device})
                 if name=="insights":
                     first=page.locator(".hub-record").first
-                    expected=sorted(sorted(REGISTRY,key=lambda p:p["title"]),key=lambda p:p["date"],reverse=True)[:EDITORIAL["insights_recent_limit"]]
+                    expected=sorted(sorted(REGISTRY,key=lambda p:p["title"]),key=lambda p:(p["date"][:7],p.get("pending_release")=="first_publication",p["date"]),reverse=True)[:EDITORIAL["insights_recent_limit"]]
                     result["first_recent_top"]=first.bounding_box()["y"]
                     result["first_recent_bottom"]=first.locator("h3").bounding_box()["y"]+first.locator("h3").bounding_box()["height"]
                     actual=page.locator(".hub-record h3 a").evaluate_all("(els)=>els.map(a=>a.getAttribute('href'))")
@@ -125,7 +126,7 @@ with sync_playwright() as p:
                     if errors: failures.append({"collection_errors":name,"device":device,"errors":errors})
                 if name in ("archive","industry","automotive","telecom","automotive-article","telecom-article","older-article","cross-published"):
                     actual=page.locator(".nav-links a").evaluate_all("(els)=>els.map(a=>a.getAttribute('href'))")
-                    if actual!=["/commissioned-research.html","/possibilities.html","/#applications","/engine.html","/insights/research/","/insights/","/about.html"]: failures.append({"primary_nav":name,"device":device,"actual":actual})
+                    if actual!=["/commissioned-research.html","/possibilities.html","/#applications","/engine.html","/insights/research/","/insights/","/intellectual-network.html","/about.html"]: failures.append({"primary_nav":name,"device":device,"actual":actual})
                     if name=="archive" and page.locator(".article-card").count()!=sum(p["type"] in ("article","essay") for p in REGISTRY): failures.append({"archive_coverage":device})
                 if page.locator(".publication-skip").count() or name=="about":
                     page.keyboard.press("Tab")

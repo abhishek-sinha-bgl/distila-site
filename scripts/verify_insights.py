@@ -46,7 +46,7 @@ catalog_links={a.get("href") for a in catalog.elements("a")}
 registry=json.loads((ROOT/"data/publications.json").read_text())["publications"]
 editorial=json.loads((ROOT/"data/publication-editorial.json").read_text())
 registry_by_id={p["id"]:p for p in registry}
-research_reports=sorted(sorted((p for p in registry if p["type"]=="institutional_report" and p["standing"]=="published"),key=lambda p:(p["title"],p["id"])),key=lambda p:p["date"],reverse=True)
+research_reports=sorted(sorted((p for p in registry if p["type"]=="institutional_report" and p["standing"]=="published"),key=lambda p:(p["title"],p["id"])),key=lambda p:(p["date"][:7],p.get("pending_release")=="first_publication",p["date"]),reverse=True)
 latest_reports=research_reports[:editorial["research_latest_limit"]]
 for work in research_reports:
     SLUGS.setdefault(work["id"],None)
@@ -57,13 +57,14 @@ for slug,doi in SLUGS.items():
     page=Page(p); meta=page.meta; canonical=SITE+route
     check(route in catalog_links or (slug in registry_by_id and registry_by_id[slug]["type"]=="institutional_report" and slug not in {p["id"] for p in latest_reports}),"No research discovery route: "+route)
     check(page.canonical==[canonical] and meta.get("og:url")==canonical,"Canonical/OG URL mismatch: "+route)
-    for key in ("citation_title","citation_author","citation_publication_date","og:title","og:description","og:image","twitter:card"): check(bool(meta.get(key)),f"Missing {key}: {route}")
+    pending=registry_by_id.get(slug,{}).get("pending_release")
+    for key in ("citation_title","citation_author","citation_publication_date","og:title","og:description","og:image","twitter:card"): check((key=="citation_publication_date" and pending=="first_publication" and key not in meta) or bool(meta.get(key)),f"Missing {key}: {route}")
     check(len(page.elements("h1"))==1,"Expected one H1: "+route)
     status=[a.get("data-abstract-status") for _,a in page.tags if "data-abstract-status" in a]
     verified=status==["verified"]
     check(verified,"Abstract not verified: "+route,blockers)
     check((canonical in urls)==verified,"Sitemap inclusion differs from verified status: "+route)
-    check(("noindex" in meta.get("robots",""))!=verified,"Robots status inconsistent: "+route)
+    check(("noindex" in meta.get("robots",""))==(bool(pending) or not verified),"Robots status inconsistent: "+route)
     image=page.local(meta.get("og:image",""))
     check(image is not None and image.is_file(),"Missing social image: "+route,blockers)
     if not doi:
@@ -192,7 +193,7 @@ check(sum(q.get("scope")==["enterprise"] for q in industry_queries)==int(any(not
 check("Latest research reports" in catalog_text and "Explore our research" in catalog_text,"Two research paths absent")
 collection=Page(file_for("/insights/publications/"))
 for report in research_reports:
-    cover=next((a for a in report["editions"][0]["artifacts"] if a["standing"]=="current"),None)
+    cover=next((a for a in report["editions"][0]["artifacts"] if a["standing"]=="current" and a.get("role","report")=="report"),None)
     if not cover: continue
     cover_path=(ROOT/cover["path"]).parent/"cover.jpg"
     display=cover_path.with_name("portfolio-cover.jpg")
@@ -228,6 +229,7 @@ for p in ROOT.rglob("*.html"):
     nav=re.search(r'<div class="nav-links">([\s\S]*?)</div>',raw)
     if nav:
         check(nav.group(1).count('href="/insights/research/"')==1,"Missing or duplicate Research navigation: "+str(rel))
+        check(nav.group(1).count('href="/intellectual-network.html"')==1,"Missing or duplicate Network navigation: "+str(rel))
 check('class="btn-primary" href="/insights/research/">Explore our research' in (ROOT/"index.html").read_text(),"Homepage research action missing")
 # Verify newly released PDF byte identities and metadata against the approved release manifest.
 manifest=json.loads((ROOT/"docs/industry-report-release-manifest.json").read_text())
@@ -241,9 +243,9 @@ for slug,record in manifest.items():
             check(doc.metadata.get("title")==record["title"] and len(doc)==record["pages"],"Release PDF metadata mismatch: "+slug)
             release_date=record.get("date","2026-12-04")
             from datetime import date
-            release_day=date.fromisoformat(release_date)
+            release_day=date.fromisoformat(release_date) if release_date else date.fromisoformat(record["edition_month"]+"-01")
             edition_month=record.get("edition_month")
-            check(not edition_month or edition_month==release_date[:7],"Edition month mismatch: "+slug)
+            check(not edition_month or edition_month==(release_date[:7] if release_date else record["edition_month"]),"Edition month mismatch: "+slug)
             formatted=release_day.strftime("%B %Y") if edition_month else f"{release_day.day} {release_day:%B %Y}"
             check(formatted in " ".join(doc[0].get_text().split()),"Release date mismatch: "+slug)
             check(not re.search(r'(?i)\b(?:author-review copy|prepared for author review|private candidate)\b',doc[0].get_text()),"Private wording on cover: "+slug)
@@ -259,7 +261,8 @@ for slug,record in manifest.items():
                 check("CC BY 4.0" in doc[-1].get_text() and "No licence is granted" not in doc[-1].get_text(),"Public reuse notice missing or provisional")
                 check("cannot be assessed solely through its deployment" in " ".join(doc[1].get_text().split()),"Approved AI perspective missing from PDF summary")
     n=next(x for x in graph(p.read_text()) if x.get("@type")=="Report")
-    check(n.get("datePublished")==record.get("date","2026-12-04") and n.get("version")=="1.0" and n.get("numberOfPages")==record["pages"],"Landing metadata mismatch: "+slug)
+    rp=registry_by_id[slug];expected_date=None if rp.get("pending_release")=="first_publication" else rp["date"]
+    check(n.get("datePublished")==expected_date and n.get("version")==rp["editions"][0]["label"] and n.get("numberOfPages")==record["pages"],"Landing metadata mismatch: "+slug)
     if slug=="banking-financial-intermediation-age-of-ai":
         rp=registry_by_id[slug]
         check(rp["date"]==rp["editions"][0]["date"]==n["datePublished"]=="2026-12-10","Banking work, edition and structured dates")
@@ -272,7 +275,7 @@ for slug,record in manifest.items():
 
 # Public navigation and canonical consistency: distinct canonical pages only in sitemap.
 footer_expected = [["/commissioned-research.html","Commissioned research"],["/possibilities.html","Possibilities"],["/workshop.html","Workshop"],["/strategy.html","Strategy"],["/epistamate_demo.html","Research Workspace"],["/advisory.html","Advisory"],["/assurance.html","Assurance"],["/engine.html","How it works"],["/insights/research/","Research"],["/insights/","Insights"],["/about.html","About"],["/intellectual-network.html","Our intellectual network"],["/commissioned-research.html#enquiry","Get in touch"]]
-pdf_urls={SITE+"/"+a["path"] for work in research_reports for edition in work["editions"] for a in edition.get("artifacts",[]) if a["standing"]=="current"}
+pdf_urls={SITE+"/"+a["path"] for work in research_reports for edition in work["editions"] for a in edition.get("artifacts",[]) if a["standing"] in ("current","archived")}
 actual_pdf_urls={u for u in urls if urlsplit(u).path.endswith(".pdf")}
 check(actual_pdf_urls==pdf_urls,"Institutional PDF sitemap membership differs from current registry")
 footer_pages = set(file_for(urlsplit(u).path) for u in urls if u not in actual_pdf_urls) | {ROOT/"scholarly-source-check.html", ROOT/"contact-success.html", ROOT/"insights/articles/when-ai-changes-world-around-enterprise.html"}
@@ -281,7 +284,7 @@ for u in urls:
     if not p.is_file() or u in actual_pdf_urls: continue
     page=Page(p)
     check(page.canonical==[u],"Sitemap canonical mismatch: "+u)
-    check("noindex" not in page.meta.get("robots","").lower(),"Non-indexable sitemap entry: "+u)
+    check("noindex" not in page.meta.get("robots","").lower() or any(w.get("pending_release") and w["canonical_url"]==u for w in registry),"Non-indexable sitemap entry: "+u)
 for p in sorted(footer_pages):
     if not p.is_file(): continue
     raw=p.read_text()
@@ -310,14 +313,14 @@ expected_local={"/"+p.relative_to(ROOT).as_posix() for p in article_files}
 check(expected_local<=expected_cards,"Missing local archive record")
 check(set(archive_cards)==expected_cards and len(archive_cards)==len(expected_cards),"Article archive coverage or duplicate entries")
 check(f"Explore all {len(expected_cards)} articles and individual essays" in (article_root/"archive.html").read_text(),"Archive count mismatch")
-nav_expected=["/commissioned-research.html","/possibilities.html","/#applications","/engine.html","/insights/research/","/insights/","/about.html"]
+nav_expected=["/commissioned-research.html","/possibilities.html","/#applications","/engine.html","/insights/research/","/insights/","/intellectual-network.html","/about.html"]
 for p in article_root.rglob("*.html"):
     raw=p.read_text()
     match=re.search(r'<(?:div|nav)\b[^>]*class="nav-links"[^>]*>([\s\S]*?)</(?:div|nav)>',raw)
     actual=re.findall(r'href="([^"]+)"',match.group(1)) if match else []
     check(actual==nav_expected,"Article primary navigation mismatch: "+str(p.relative_to(ROOT)))
 recent=re.search(r'<section[^>]*id="industry-research"[^>]*>([\s\S]*?)</section>',(ROOT/"insights/index.html").read_text())
-recent_expected=sorted(sorted(registry,key=lambda p:p["title"]),key=lambda p:p["date"],reverse=True)[:editorial["insights_recent_limit"]]
+recent_expected=sorted(sorted(registry,key=lambda p:p["title"]),key=lambda p:(p["date"][:7],p.get("pending_release")=="first_publication",p["date"]),reverse=True)[:editorial["insights_recent_limit"]]
 check(bool(recent and all(p["discovery_url"] in recent.group(1) for p in recent_expected)),"Missing recent publication selection")
 check(bool(recent and len(re.findall(r'class="hub-record"',recent.group(1)))==len(recent_expected)),"Recent selection exceeds bound")
 check(bool(recent and re.findall(r'<h3><a href="([^"]+)">',recent.group(1))==[p["discovery_url"] for p in recent_expected]),"Recent selection not chronological")
