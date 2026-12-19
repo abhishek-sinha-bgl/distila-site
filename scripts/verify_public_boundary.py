@@ -7,7 +7,7 @@ from urllib.parse import urlsplit,urljoin,unquote
 from urllib.request import urlopen,Request
 from urllib.error import HTTPError
 from html.parser import HTMLParser
-import hashlib,json,sys,xml.etree.ElementTree as ET
+import hashlib,json,sys,re,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1];SITE=ROOT/"public-build"; ORIGIN="https://epistamate.com"
 p=json.loads((ROOT/"data/public-boundary.json").read_text());config=json.loads((ROOT/"vercel.json").read_text())
 assert config["outputDirectory"]=="public-build" and config["buildCommand"]=="node scripts/build_public_site.mjs"
@@ -16,7 +16,13 @@ files={x.relative_to(SITE).as_posix() for x in SITE.rglob("*") if x.is_file()}
 assert files and not any(x.startswith(("data/","docs/","scripts/","api/",".github/","preview/","qa/")) for x in files)
 assert set(p["runtime_functions"])=={x.relative_to(ROOT).as_posix() for x in (ROOT/"api").glob("*")}
 for path in files:
- assert (ROOT/path).read_bytes()==(SITE/path).read_bytes(),path
+ source=(ROOT/path).read_bytes(); served=(SITE/path).read_bytes()
+ if path.endswith(".html") and not re.fullmatch(r"google[0-9a-f]+\.html",path):
+  snippets=re.findall(rb'<script data-epistamate-analytics>.*?</script>',served)
+  assert len(snippets)==1 and b'["epistamate.com","www.epistamate.com"].includes(location.hostname)' in snippets[0] and b'/_vercel/insights/script.js' in snippets[0],path
+  assert served.replace(snippets[0],b'',1)==source,path
+ else:
+  assert source==served,path
 redirects={r["source"].lstrip("/"):r["destination"].lstrip("/") for r in config["redirects"]}
 def localpath(url,base):
  u=urlsplit(urljoin(ORIGIN+base,url))

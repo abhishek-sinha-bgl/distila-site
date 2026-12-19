@@ -316,5 +316,18 @@
     "artwork": {
       "cover.jpg": "6b197251497c0f5cdd3ff87756d46862a5adb9c47498d7d527a264437ffabe67"
     }
+  },
+  "ai-changing-economics-regulatory-compliance": {
+    "title": "AI and the Changing Economics of Regulatory Compliance",
+    "pages": 12,
+    "date": "2026-12-19",
+    "edition_month": "2026-12",
+    "source_revision": "cc4d20919463eb73b23f123a0156cb837a4400a9",
+    "pdf_sha256": "eb6508fe5540542a4e12a4620a75159ddc1fc43b29d137f86531f021f03d63a3",
+    "pdf_bytes": 83857,
+    "artwork": {
+      "cover.jpg": "c65fc2c718470743f1f459291b8ea1424a0a5c958a855610c3360bdd9413afc9",
+      "social.jpg": "d421387a9cba2512f04d38c000c7dc51de03d96d498c3d6b82e0b07ab4f2a8d3"
+    }
   }
 }

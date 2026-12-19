@@ -72,6 +72,10 @@
     {
       "id": "healthcare-indias-public-sector-enterprises",
       "label": "Healthcare in India's Public Sector Enterprises"
+    },
+    {
+      "id": "ai-changing-economics-regulatory-compliance",
+      "label": "AI and the Changing Economics of Regulatory Compliance"
     }
   ],
   "series": [
@@ -1697,6 +1701,66 @@
               "path": "insights/research/healthcare-indias-public-sector-enterprises/executive-discussion-note.pdf",
               "role": "executive_discussion_note",
               "title": "Healthcare in India's Public Sector Enterprises: Executive discussion note"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-changing-economics-regulatory-compliance",
+      "type": "institutional_report",
+      "standing": "published",
+      "title": "AI and the Changing Economics of Regulatory Compliance",
+      "subtitle": "Emerging possibilities for enterprises, regulators and the RegTech ecosystem",
+      "summary": "An independent economic examination of how AI may change the cost of resolving consequential regulatory uncertainty, including verification, professional capacity, recognised evidence, institutional arrangements and the economics of RegTech services.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-12-19",
+      "canonical_url": "https://epistamate.com/insights/research/ai-changing-economics-regulatory-compliance/",
+      "discovery_url": "/insights/research/ai-changing-economics-regulatory-compliance/",
+      "source": {
+        "path": "insights/research/ai-changing-economics-regulatory-compliance/index.html",
+        "metadata_basis": "Definitive Edition 1.0 production metadata and manifested report"
+      },
+      "industries": [],
+      "themes": [
+        "Enterprise economics",
+        "Regulatory compliance",
+        "RegTech",
+        "Institutional development",
+        "AI-enabled professional capabilities"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "ai-changing-economics-regulatory-compliance"
+      ],
+      "series": [],
+      "editions": [
+        {
+          "id": "ai-changing-economics-regulatory-compliance-1.0",
+          "label": "1.0",
+          "date": "2026-12-19",
+          "artifacts": [
+            {
+              "id": "ai-changing-economics-regulatory-compliance-report-1.0",
+              "standing": "current",
+              "manifest_revision": "cc4d20919463eb73b23f123a0156cb837a4400a9",
+              "manifest": "docs/industry-report-release-manifest.json",
+              "key": "ai-changing-economics-regulatory-compliance",
+              "path": "insights/research/ai-changing-economics-regulatory-compliance/report.pdf",
+              "role": "report"
+            },
+            {
+              "id": "ai-changing-economics-regulatory-compliance-executive_research_note-1.0",
+              "standing": "current",
+              "manifest_revision": "cc4d20919463eb73b23f123a0156cb837a4400a9",
+              "manifest": "docs/coordinated-expression-release-manifest.json",
+              "key": "ai-changing-economics-regulatory-compliance-note-1.0",
+              "path": "insights/research/ai-changing-economics-regulatory-compliance/executive-research-note.pdf",
+              "role": "executive_research_note",
+              "title": "AI and the Changing Economics of Regulatory Compliance: Executive research note"
             }
           ]
         }

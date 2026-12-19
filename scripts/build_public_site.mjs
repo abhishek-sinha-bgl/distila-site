@@ -51,5 +51,10 @@ if(p.agent_navigation){if(!p.public_information)throw Error("Navigation requires
 const functions=fs.readdirSync(path.join(root,"api")).map(x=>"api/"+x).sort();
 if(JSON.stringify(functions)!==JSON.stringify([...p.runtime_functions].sort()))throw Error("Review new API source before release");
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
-for(const f of [...approved].sort()){const dest=path.join(out,f);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,f),dest);}
+for(const f of [...approved].sort()){const dest=path.join(out,f);fs.mkdirSync(path.dirname(dest),{recursive:true});if(f.endsWith(".html")&&!/^google[0-9a-f]+\.html$/.test(f)){
+ const html=fs.readFileSync(path.join(root,f),"utf8");
+ const analytics='<script data-epistamate-analytics>(function(){if(!["epistamate.com","www.epistamate.com"].includes(location.hostname))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};const script=document.createElement("script");script.defer=true;script.src="/_vercel/insights/script.js";document.head.appendChild(script);})();</script>';
+ if(!/<\/head>/i.test(html))throw Error("Missing HTML head for analytics: "+f);
+ fs.writeFileSync(dest,html.replace(/<\/head>/i,analytics+"</head>"));
+ }else fs.copyFileSync(path.join(root,f),dest);}
 console.log(JSON.stringify({staticFiles:approved.size,functions,publicInformation:p.public_information,agentNavigation:p.agent_navigation,output:"public-build"}));

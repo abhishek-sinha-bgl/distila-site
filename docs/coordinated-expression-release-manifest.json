@@ -30,5 +30,15 @@
     "pdf_sha256": "854ccb4a0eea46b02bdc70bf23d7e58d5747440159205a1ae3fd228dc1ad7589",
     "pdf_bytes": 41158,
     "artwork": {}
+  },
+  "ai-changing-economics-regulatory-compliance-note-1.0": {
+    "title": "AI and the Changing Economics of Regulatory Compliance: Executive research note",
+    "pages": 2,
+    "date": "2026-12-19",
+    "edition_month": "2026-12",
+    "source_revision": "cc4d20919463eb73b23f123a0156cb837a4400a9",
+    "pdf_sha256": "1522f937ffbce506fd6f7ec2d7953471c16125b727fec5bef1ee1ccf82bbd5a9",
+    "pdf_bytes": 36429,
+    "artwork": {}
   }
 }

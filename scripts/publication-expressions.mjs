@@ -2,7 +2,7 @@
 // Absence of role retains legacy complete-report semantics.
 export const role=a=>a.role||"report";
 export const isPublic=a=>["current","archived"].includes(a.standing);
-export const labels=Object.freeze({report:"Complete research report",executive_research_brief:"Executive research brief",executive_discussion_note:"Executive discussion note"});
+export const labels=Object.freeze({report:"Complete research report",executive_research_brief:"Executive research brief",executive_discussion_note:"Executive discussion note",executive_research_note:"Executive research note"});
 export const reportArtifact=p=>p.editions?.[0]?.artifacts?.find(a=>a.standing==="current"&&role(a)==="report");
 const assert=(ok,m)=>{if(!ok)throw Error(m)};
 const escape=s=>String(s??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
