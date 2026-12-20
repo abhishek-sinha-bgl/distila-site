@@ -342,5 +342,19 @@
       "portfolio-cover.jpg": "7a02ced3da540484d7ac078480c0cc342f641c1f528eccee1ef0e4aeec1cb3a1",
       "social-sharing.jpg": "5dc0515f10aa4011708f821759fda48b84bb8773cc14ff72fe890af89907a072"
     }
+  },
+  "ai-economics-dependable-reliance": {
+    "title": "AI and the Economics of Dependable Reliance",
+    "pages": 17,
+    "date": "2026-12-20",
+    "edition_month": "2026-12",
+    "source_revision": "75884da1c20ba746538b58788de2c96cca912640",
+    "pdf_sha256": "d0ff8e69a8a7e7541b44d4e0c53819a2c321a2a761b6fab6ef0580342e38219e",
+    "pdf_bytes": 522057,
+    "artwork": {
+      "cover.jpg": "87d8d15de51e9bed34883cb147813526e29abfe10a582439ea4eefa5d200b8a2",
+      "portfolio-cover.jpg": "0edb2fb7711fe398c5a9b770cf491c62c54f9f53db13d1a4f3b4f83910e62751",
+      "social-sharing.jpg": "47459eb08a108716766c737148c7a7129066d8c73c0478199e8e2bf83d60fb0c"
+    }
   }
 }

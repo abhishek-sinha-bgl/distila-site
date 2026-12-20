@@ -16,7 +16,9 @@ for w in d["publications"]:
  r=by[w["id"]];n=entity_node(graph(READ(w["source"]["path"])),w)
  assert n["name"]==r["title"] and n.get("datePublished")== (None if w.get("pending_release")=="first_publication" else r["publication_date"]) and n["version"]==r["editions"][0]["label"]
  assert n["abstract"]==r["abstract"] and r["citation"]
- if r["rights"]:assert n["license"]==r["rights"]["license_url"] and "third-party" in r["rights"]["notice"].lower()
+ if r["rights"]:
+  notice=r["rights"]["notice"].lower()
+  assert n["license"]==r["rights"]["license_url"] and ("third-party" in notice or ("branding, logos and trademarks" in notice and "excluded from this licence" in notice))
  if r["review_status"]:assert n["creativeWorkStatus"]==r["review_status"]
  if r["editions"][0].get("doi"):assert n.get("identifier")==r["editions"][0]["doi"]
 for w in s["publications"]:

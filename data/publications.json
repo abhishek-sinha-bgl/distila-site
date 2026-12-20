@@ -8,6 +8,10 @@
     },
     "deepak-kumar": {
       "name": "Dr Deepak Kumar"
+    },
+    "jason-mcgill": {
+      "name": "Jason McGill",
+      "affiliation": "McGill Intelligence"
     }
   },
   "publishers": {
@@ -80,6 +84,10 @@
     {
       "id": "cyber-resilience-beyond-the-large-enterprise",
       "label": "Cyber Resilience Beyond the Large Enterprise"
+    },
+    {
+      "id": "ai-economics-dependable-reliance",
+      "label": "AI and the Economics of Dependable Reliance"
     }
   ],
   "series": [
@@ -1815,6 +1823,67 @@
               "path": "insights/research/cyber-resilience-beyond-the-large-enterprise/report.pdf",
               "role": "report",
               "versioned_path": "insights/research/cyber-resilience-beyond-the-large-enterprise/editions/1.0/report.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-economics-dependable-reliance",
+      "type": "institutional_report",
+      "standing": "published",
+      "title": "AI and the Economics of Dependable Reliance",
+      "subtitle": "What can a business responsibly promise?",
+      "summary": "A promise can change the economics of a business long before the promised service is delivered. Dependable access to other enterprises' capabilities allows participants to specialise, invest and undertake commitments of their own. Contemporary AI may change the economics of the intellectual work required to discover, establish and sustain these arrangements, as well as the work of delivering the service itself.",
+      "authors": [
+        "jason-mcgill",
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-12-20",
+      "canonical_url": "https://epistamate.com/insights/research/ai-economics-dependable-reliance/",
+      "discovery_url": "/insights/research/ai-economics-dependable-reliance/",
+      "source": {
+        "path": "insights/research/ai-economics-dependable-reliance/index.html",
+        "metadata_basis": "Definitive joint-author release metadata and manifested PDFs"
+      },
+      "industries": [],
+      "themes": [
+        "Enterprise economics",
+        "Dependable reliance",
+        "AI-enabled operations",
+        "Institutional development"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "ai-economics-dependable-reliance"
+      ],
+      "series": [],
+      "editions": [
+        {
+          "id": "ai-economics-dependable-reliance-1.0",
+          "label": "1.0",
+          "date": "2026-12-20",
+          "artifacts": [
+            {
+              "id": "ai-economics-dependable-reliance-report-1.0",
+              "standing": "current",
+              "manifest_revision": "75884da1c20ba746538b58788de2c96cca912640",
+              "manifest": "docs/industry-report-release-manifest.json",
+              "key": "ai-economics-dependable-reliance",
+              "path": "insights/research/ai-economics-dependable-reliance/report.pdf",
+              "role": "report"
+            },
+            {
+              "id": "ai-economics-dependable-reliance-executive_research_note-1.0",
+              "standing": "current",
+              "manifest_revision": "75884da1c20ba746538b58788de2c96cca912640",
+              "manifest": "docs/coordinated-expression-release-manifest.json",
+              "key": "ai-economics-dependable-reliance-note-1.0",
+              "path": "insights/research/ai-economics-dependable-reliance/executive-research-note.pdf",
+              "role": "executive_research_note",
+              "title": "AI and the Economics of Dependable Reliance: Executive research note",
+              "license": "https://creativecommons.org/licenses/by/4.0/"
             }
           ]
         }

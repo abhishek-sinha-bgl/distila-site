@@ -40,5 +40,15 @@
     "pdf_sha256": "1522f937ffbce506fd6f7ec2d7953471c16125b727fec5bef1ee1ccf82bbd5a9",
     "pdf_bytes": 36429,
     "artwork": {}
+  },
+  "ai-economics-dependable-reliance-note-1.0": {
+    "title": "AI and the Economics of Dependable Reliance: Executive research note",
+    "pages": 2,
+    "date": "2026-12-20",
+    "edition_month": "2026-12",
+    "source_revision": "75884da1c20ba746538b58788de2c96cca912640",
+    "pdf_sha256": "f19b800529446b61f62ce290b128b298b001bb1162445ba9b9a0a6bf90f33924",
+    "pdf_bytes": 61677,
+    "artwork": {}
   }
 }

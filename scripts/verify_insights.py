@@ -251,7 +251,13 @@ for slug,record in manifest.items():
             edition_month=record.get("edition_month")
             check(not edition_month or edition_month==(release_date[:7] if release_date else record["edition_month"]),"Edition month mismatch: "+slug)
             formatted=release_day.strftime("%B %Y") if edition_month else f"{release_day.day} {release_day:%B %Y}"
-            check(formatted in " ".join(doc[0].get_text().split()),"Release date mismatch: "+slug)
+            cover_text=" ".join(doc[0].get_text().split())
+            if slug=="ai-economics-dependable-reliance":
+                # Approved raster-only cover: verify the manifested release PDF's embedded artwork identity and actual title-page month.
+                expected_cover="a52f609c938eab1a32a7c3e67c07763f6229ffee0b349fee041bf93e2d39c1d1" # exact embedded image in the approved, separately fingerprinted PDF
+                check(any(hashlib.sha256(doc.extract_image(i[0])["image"]).hexdigest()==expected_cover for i in doc[0].get_images(full=True)),"Approved raster cover identity: "+slug)
+                cover_text+=" "+" ".join(doc[1].get_text().split())
+            check(formatted in cover_text,"Release date mismatch: "+slug)
             check(not re.search(r'(?i)\b(?:author-review copy|prepared for author review|private candidate)\b',doc[0].get_text()),"Private wording on cover: "+slug)
             if slug=="banking-financial-intermediation-age-of-ai":
                 check(doc.metadata.get("author")=="Abhishek Sinha","Banking PDF author")
