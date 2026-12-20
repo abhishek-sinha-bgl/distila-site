@@ -329,5 +329,18 @@
       "cover.jpg": "c65fc2c718470743f1f459291b8ea1424a0a5c958a855610c3360bdd9413afc9",
       "social.jpg": "d421387a9cba2512f04d38c000c7dc51de03d96d498c3d6b82e0b07ab4f2a8d3"
     }
+  },
+  "cyber-resilience-beyond-the-large-enterprise": {
+    "title": "Cyber Resilience Beyond the Large Enterprise",
+    "pages": 24,
+    "date": null,
+    "edition_month": "2026-12",
+    "source_revision": "e00f26299f11f2275d514beafdf446c097e03395",
+    "pdf_sha256": "a9e17a6471915ae5e108a0d1bc0f951f4b402c86fbaeaa89f9eb9e381558a609",
+    "pdf_bytes": 577386,
+    "artwork": {
+      "portfolio-cover.jpg": "7a02ced3da540484d7ac078480c0cc342f641c1f528eccee1ef0e4aeec1cb3a1",
+      "social-sharing.jpg": "5dc0515f10aa4011708f821759fda48b84bb8773cc14ff72fe890af89907a072"
+    }
   }
 }

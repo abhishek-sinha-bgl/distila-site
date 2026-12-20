@@ -16,6 +16,13 @@ files={x.relative_to(SITE).as_posix() for x in SITE.rglob("*") if x.is_file()}
 assert files and not any(x.startswith(("data/","docs/","scripts/","api/",".github/","preview/","qa/")) for x in files)
 assert set(p["runtime_functions"])=={x.relative_to(ROOT).as_posix() for x in (ROOT/"api").glob("*")}
 for path in files:
+ if path=="insights/research/latest.json":
+  registry=json.loads((ROOT/"data/publications.json").read_text())
+  reports=sorted([w for w in registry["publications"] if w["standing"]=="published" and w["type"]=="institutional_report"],key=lambda w:(w["title"],w["id"]))
+  reports.sort(key=lambda w:(w["date"][:7],w.get("pending_release")=="first_publication",w["date"]),reverse=True)
+  expected={"schema_version":1,"reports":[{"title":w["title"],"url":w["canonical_url"],"date":None if w.get("pending_release") else w["date"],"month":w["date"][:7],"pending":bool(w.get("pending_release"))} for w in reports[:6]]}
+  assert json.loads((SITE/path).read_text())==expected,path
+  continue
  source=(ROOT/path).read_bytes(); served=(SITE/path).read_bytes()
  if path.endswith(".html") and not re.fullmatch(r"google[0-9a-f]+\.html",path):
   snippets=re.findall(rb'<script data-epistamate-analytics>.*?</script>',served)

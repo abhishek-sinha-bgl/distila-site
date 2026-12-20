@@ -185,8 +185,10 @@ def build():
         # Link explicit relationship targets via WebPage.relatedLink, not citation/corroboration.
         peers=[next(x["canonical_url"] for x in d["publications"] if x["id"]==(rel["to"] if rel["from"]==p["id"] else rel["from"])) for rel in d["relationships"] if p["id"] in (rel["from"],rel["to"])]
         pid=p["canonical_url"]+"#page"
+        # Preserve an explicitly supplied canonical page description across projections.
+        page_description=next((x.get("description") for x in nodes if x.get("@id")==pid and x.get("@type")=="WebPage"),None)
         nodes=[x for x in nodes if x.get("@id")!=pid]
-        nodes.append({"@type":"WebPage","@id":pid,"url":p["canonical_url"],"mainEntity":{"@id":n["@id"]},**({"relatedLink":peers} if peers else {})})
+        nodes.append({"@type":"WebPage","@id":pid,"url":p["canonical_url"],"mainEntity":{"@id":n["@id"]},**({"description":page_description} if page_description else {}),**({"relatedLink":peers} if peers else {})})
         files[p["source"]["path"]]=write_graph(html,nodes)
     research=READ("insights/research/index.html");workshop=READ("workshop.html");poss=READ("possibilities.html")
     offers=offerings(research,workshop,poss)

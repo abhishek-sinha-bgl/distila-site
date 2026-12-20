@@ -3,6 +3,7 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 import crypto from "node:crypto";
 import {isPublic,publicInstitutionalArtifacts} from "./publication-expressions.mjs";
+import {reportsOf} from "./publication-discovery.mjs";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."), out=path.join(root,"public-build");
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8"));
 const p=read("data/public-boundary.json"), registry=read("data/publications.json"), approved=new Set();
@@ -34,6 +35,7 @@ for(const work of registry.publications){
    const m=read(a.manifest)[a.key];
    if(!m||m.pdf_sha256!==hash(a.path)||(m.pdf_bytes!==undefined&&m.pdf_bytes!==fs.statSync(path.join(root,a.path)).size))throw Error("Unapproved PDF bytes "+work.id);
    add(a.path);
+   if(a.versioned_path){if(hash(a.versioned_path)!==m.pdf_sha256)throw Error("Unapproved fixed-edition PDF bytes "+work.id);add(a.versioned_path);}
    for(const [name,digest] of Object.entries(m.artwork||{})){
      if(!/^[^/]+\.(?:jpe?g|png|webp)$/i.test(name))throw Error("Unexpected artwork "+name);
      const f=path.posix.join(path.posix.dirname(a.path),name);
@@ -57,4 +59,8 @@ for(const f of [...approved].sort()){const dest=path.join(out,f);fs.mkdirSync(pa
  if(!/<\/head>/i.test(html))throw Error("Missing HTML head for analytics: "+f);
  fs.writeFileSync(dest,html.replace(/<\/head>/i,analytics+"</head>"));
  }else fs.copyFileSync(path.join(root,f),dest);}
+const feedPath="insights/research/latest.json";
+const feed={schema_version:1,reports:reportsOf(registry).slice(0,6).map(w=>({title:w.title,url:w.canonical_url,date:w.pending_release?null:w.date,month:w.date.slice(0,7),pending:!!w.pending_release}))};
+fs.writeFileSync(path.join(out,feedPath),JSON.stringify(feed,null,2)+"\n");
+approved.add(feedPath);
 console.log(JSON.stringify({staticFiles:approved.size,functions,publicInformation:p.public_information,agentNavigation:p.agent_navigation,output:"public-build"}));

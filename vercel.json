@@ -209,5 +209,20 @@
   },
   "framework": null,
   "buildCommand": "node scripts/build_public_site.mjs",
-  "outputDirectory": "public-build"
+  "outputDirectory": "public-build",
+  "headers": [
+    {
+      "source": "/insights/research/latest.json",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "https://abhishek-sinha-bgl.github.io"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, must-revalidate"
+        }
+      ]
+    }
+  ]
 }

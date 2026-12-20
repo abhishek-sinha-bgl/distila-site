@@ -22,6 +22,10 @@ export function validateInstitutionalArtifacts(p){
    if(!isPublic(a))continue;
    assert(/^insights\/research\/[a-z0-9-]+\/[a-zA-Z0-9._-]+\.pdf$/.test(a.path)&&p.canonical_url==="https://epistamate.com/"+a.path.slice(0,a.path.lastIndexOf("/")+1),"Unexpected institutional PDF path: "+p.id);
    assert(!seen.has(a.path),"Duplicate public PDF path: "+p.id);seen.add(a.path);
+   if(a.versioned_path){
+    assert(role(a)==="report" && /^\d+\.\d+$/.test(e.label) && a.versioned_path===a.path.slice(0,a.path.lastIndexOf("/")+1)+"editions/"+e.label+"/report.pdf","Invalid fixed-edition PDF path: "+p.id);
+    assert(!seen.has(a.versioned_path),"Duplicate fixed-edition PDF path: "+p.id);seen.add(a.versioned_path);
+   }
    if(a.standing==="archived"){
     assert(i>0&&e.date&&e.label,"Archived PDF must belong to an earlier dated edition: "+p.id);
     assert(a.path.endsWith("-edition-"+e.label+".pdf"),"Archived PDF must have edition-specific path: "+p.id);
@@ -36,6 +40,7 @@ export function publicInstitutionalArtifacts(d){
   validateInstitutionalArtifacts(p);
   for(const e of p.editions)for(const a of e.artifacts||[])if(isPublic(a)){
    assert(!seen.has(a.path),"Duplicate institutional PDF URL");seen.add(a.path);out.push({work:p,edition:e,artifact:a});
+   if(a.versioned_path){assert(!seen.has(a.versioned_path),"Duplicate fixed-edition PDF URL");seen.add(a.versioned_path);out.push({work:p,edition:e,artifact:{...a,path:a.versioned_path}});}
   }
  }
  return out;

@@ -76,6 +76,10 @@
     {
       "id": "ai-changing-economics-regulatory-compliance",
       "label": "AI and the Changing Economics of Regulatory Compliance"
+    },
+    {
+      "id": "cyber-resilience-beyond-the-large-enterprise",
+      "label": "Cyber Resilience Beyond the Large Enterprise"
     }
   ],
   "series": [
@@ -1761,6 +1765,56 @@
               "path": "insights/research/ai-changing-economics-regulatory-compliance/executive-research-note.pdf",
               "role": "executive_research_note",
               "title": "AI and the Changing Economics of Regulatory Compliance: Executive research note"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cyber-resilience-beyond-the-large-enterprise",
+      "type": "institutional_report",
+      "standing": "published",
+      "title": "Cyber Resilience Beyond the Large Enterprise",
+      "subtitle": "Protecting and preparing smaller enterprises in an age of AI-enabled threats",
+      "summary": "Smaller enterprises need not match the technology of cybercriminals or reproduce the security operations of large enterprises. They need protection and assistance that can sustain their own economic activities. Reported hostile uses of AI and advances in defensive engineering suggest that the cost, tempo and distribution of both attack and protection are changing. The requirements for dependable implementation, timely intervention and financial endurance predate AI; their economics may nevertheless change because of it.",
+      "authors": [
+        "abhishek-sinha"
+      ],
+      "publisher": "epistamate",
+      "date": "2026-12-20",
+      "canonical_url": "https://epistamate.com/insights/research/cyber-resilience-beyond-the-large-enterprise/",
+      "discovery_url": "/insights/research/cyber-resilience-beyond-the-large-enterprise/",
+      "source": {
+        "path": "insights/research/cyber-resilience-beyond-the-large-enterprise/index.html",
+        "metadata_basis": "Definitive cover-corrected Edition 1.0 production metadata and manifested report"
+      },
+      "industries": [],
+      "themes": [
+        "Enterprise economics",
+        "Cyber resilience",
+        "AI-enabled threats",
+        "Institutional development"
+      ],
+      "enterprises": [],
+      "investigations": [
+        "cyber-resilience-beyond-the-large-enterprise"
+      ],
+      "series": [],
+      "editions": [
+        {
+          "id": "cyber-resilience-beyond-the-large-enterprise-1.0",
+          "label": "1.0",
+          "date": "2026-12-20",
+          "artifacts": [
+            {
+              "id": "cyber-resilience-beyond-the-large-enterprise-report-1.0",
+              "standing": "current",
+              "manifest_revision": "e00f26299f11f2275d514beafdf446c097e03395",
+              "manifest": "docs/industry-report-release-manifest.json",
+              "key": "cyber-resilience-beyond-the-large-enterprise",
+              "path": "insights/research/cyber-resilience-beyond-the-large-enterprise/report.pdf",
+              "role": "report",
+              "versioned_path": "insights/research/cyber-resilience-beyond-the-large-enterprise/editions/1.0/report.pdf"
             }
           ]
         }

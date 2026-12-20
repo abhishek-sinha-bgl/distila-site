@@ -197,7 +197,11 @@ for report in research_reports:
     if not cover: continue
     cover_path=(ROOT/cover["path"]).parent/"cover.jpg"
     display=cover_path.with_name("portfolio-cover.jpg")
-    if display.exists():
+    record=json.loads((ROOT/cover["manifest"]).read_text())[cover["key"]]
+    if display.exists() and "portfolio-cover.jpg" in record.get("artwork",{}):
+        check(hashlib.sha256(display.read_bytes()).hexdigest()==record["artwork"]["portfolio-cover.jpg"],"Approved original portfolio identity "+report["id"])
+        cover_path=display
+    elif display.exists():
         display_manifest=json.loads((ROOT/"docs/portfolio-display-artwork.json").read_text())
         rel=display.relative_to(ROOT).as_posix()
         record=display_manifest[rel]
@@ -275,7 +279,7 @@ for slug,record in manifest.items():
 
 # Public navigation and canonical consistency: distinct canonical pages only in sitemap.
 footer_expected = [["/commissioned-research.html","Commissioned research"],["/possibilities.html","Possibilities"],["/workshop.html","Workshop"],["/strategy.html","Strategy"],["/epistamate_demo.html","Research Workspace"],["/advisory.html","Advisory"],["/assurance.html","Assurance"],["/engine.html","How it works"],["/insights/research/","Research"],["/insights/","Insights"],["/about.html","About"],["/intellectual-network.html","Our intellectual network"],["/commissioned-research.html#enquiry","Get in touch"]]
-pdf_urls={SITE+"/"+a["path"] for work in research_reports for edition in work["editions"] for a in edition.get("artifacts",[]) if a["standing"] in ("current","archived")}
+pdf_urls={SITE+"/"+path for work in research_reports for edition in work["editions"] for a in edition.get("artifacts",[]) if a["standing"] in ("current","archived") for path in [a["path"]]+([a["versioned_path"]] if a.get("versioned_path") else [])}
 actual_pdf_urls={u for u in urls if urlsplit(u).path.endswith(".pdf")}
 check(actual_pdf_urls==pdf_urls,"Institutional PDF sitemap membership differs from current registry")
 footer_pages = set(file_for(urlsplit(u).path) for u in urls if u not in actual_pdf_urls) | {ROOT/"scholarly-source-check.html", ROOT/"contact-success.html", ROOT/"insights/articles/when-ai-changes-world-around-enterprise.html"}
