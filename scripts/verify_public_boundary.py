@@ -27,7 +27,15 @@ for path in files:
  if path.endswith(".html") and not re.fullmatch(r"google[0-9a-f]+\.html",path):
   snippets=re.findall(rb'<script data-epistamate-analytics>.*?</script>',served)
   assert len(snippets)==1 and b'["epistamate.com","www.epistamate.com"].includes(location.hostname)' in snippets[0] and b'/_vercel/insights/script.js' in snippets[0],path
-  assert served.replace(snippets[0],b'',1)==source,path
+  # Exactly the accepted five-link institutional navigation may be projected.
+  nav_pattern=rb'(<(div|nav)\b[^>]*\bclass="nav-links"[^>]*>)[\s\S]*?</\2>'
+  nav_links=[("/commissioned-research.html","Commissioned Research"),("/insights/research/","Research"),("/intellectual-network.html","Our Network"),("/possibilities.html","Possibilities"),("/about.html","About")]
+  active=None if path=="index.html" else "/insights/research/" if path.startswith("insights/") else "/"+path
+  def project_nav(m):
+   tag=m.group(2)
+   body=''.join('<a href="'+u+'"'+(' aria-current="page"' if u==active else '')+'>'+t+'</a>' for u,t in nav_links).encode()
+   return m.group(1)+body+b"</"+tag+b">"
+  assert served.replace(snippets[0],b'',1)==re.sub(nav_pattern,project_nav,source),path
  else:
   assert source==served,path
 redirects={r["source"].lstrip("/"):r["destination"].lstrip("/") for r in config["redirects"]}

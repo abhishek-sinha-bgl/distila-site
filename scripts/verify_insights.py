@@ -234,7 +234,7 @@ for p in ROOT.rglob("*.html"):
     if nav:
         check(nav.group(1).count('href="/insights/research/"')==1,"Missing or duplicate Research navigation: "+str(rel))
         check(nav.group(1).count('href="/intellectual-network.html"')==1,"Missing or duplicate Network navigation: "+str(rel))
-check('class="btn-primary" href="/insights/research/">Explore our research' in (ROOT/"index.html").read_text(),"Homepage research action missing")
+check(any(a.get('href')=='/insights/research/' and set(a.get('class','').split()) & {'btn-primary','btn-secondary'} for a in Page(ROOT/'index.html').elements('a')), 'Homepage research action missing')
 # Verify newly released PDF byte identities and metadata against the approved release manifest.
 manifest=json.loads((ROOT/"docs/industry-report-release-manifest.json").read_text())
 for slug,record in manifest.items():

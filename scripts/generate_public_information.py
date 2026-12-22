@@ -105,14 +105,17 @@ def offerings(research,workshop,possibilities):
     # Editorial source moved to the dedicated professional page. No new public projection is enabled.
     src=ORIGIN+"/commissioned-research.html"
     commission=READ("commissioned-research.html")
-    condition=paragraph(commission,"Scope, responsibilities, information access")
-    arrangements=paragraph(commission,"These are possible professional arrangements")
+    condition=paragraph(commission,"Begin with a consequential question")
+    arrangements=paragraph(commission,"Durations and arrangements are indicative")
     items=[]
-    for slug,title,heading in [("commissioned-research","Commissioned enterprise research","Focused investigation"),("research-partnership","Enterprise research partnership","Continuing research relationship")]:
-        m=re.search(r"<h3>"+re.escape(heading)+r"</h3>([\s\S]*?)</article>",commission)
-        assert m
-        pp=paragraphs(m[1])
-        items.append(dict(id=slug,name=title,status="offered_subject_to_agreement",description=pp[0],indicative_arrangements=arrangements,conditions=condition,source_url=src,enquiry_email="hello@epistamate.com",enquiry_subject="Commissioned enterprise research"))
+    for slug,title,heading in [("commissioned-research","Independent enterprise research","Independent enterprise research"),("enterprise-informed-research","Enterprise-informed research","Enterprise-informed research"),("research-partnership","Continuing enterprise research","Continuing enterprise research")]:
+        # Select the exact article by heading; no cross-article matching.
+        articles=re.findall(r'<article class="format">([\s\S]*?)</article>',commission)
+        selected=[x for x in articles if '<h3>'+heading+'</h3>' in x]
+        assert len(selected)==1,heading
+        duration=re.search(r'<div class="duration">([^<]+)</div>',selected[0]).group(1)
+        pp=paragraphs(selected[0])
+        items.append(dict(id=slug,name=title,status="offered_subject_to_agreement",description=pp[0],indicative_arrangements=duration+". "+arrangements,conditions=condition,source_url=src,enquiry_email="hello@epistamate.com",enquiry_subject="Commissioned enterprise research"))
     items.append(dict(id="workshop",name="Organisational Intelligence Workshop",status="pilot_enquire",description=paragraph(workshop,"five-day, facilitator-led workshop"),indicative_arrangements=paragraph(workshop,"Group and individual learning reports"),conditions="Enquire to confirm availability and arrangements; no booking or price commitment.",source_url=ORIGIN+"/workshop.html",enquiry_email="hello@epistamate.com",enquiry_subject="Organisational Intelligence Workshop"))
     items.append(dict(id="reasoning-view",name="Reasoning View",status="evolving_approach_enquire",description=paragraph(possibilities,"What if your next report carried its reasoning"),indicative_arrangements=paragraph(possibilities,"One useful companion."),conditions="An exploratory professional conversation, not an available automated document processing service.",source_url=ORIGIN+"/possibilities.html",enquiry_email="hello@epistamate.com",enquiry_subject="Exploring a Reasoning View"))
     for slug,title,page,status,needle,second,subject in [

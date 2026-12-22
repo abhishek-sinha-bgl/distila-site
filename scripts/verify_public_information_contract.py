@@ -4,7 +4,8 @@ from jsonschema import Draft202012Validator
 p=J("data/public-boundary.json");d=J("data/publications.json");files,s,o=build()
 ids={x["id"] for x in d["publications"] if x["standing"]=="published"}
 assert ids=={x["id"] for x in s["publications"]}
-assert len(o)==9 and len({x["id"] for x in o})==9
+assert len(o)==10 and len({x["id"] for x in o})==10
+assert {x["id"] for x in o if x["source_url"]=="https://epistamate.com/commissioned-research.html"}=={"commissioned-research","enterprise-informed-research","research-partnership"}
 by={x["id"]:x for x in s["publications"]}
 research=graph(READ("insights/research/index.html"));coll=next(x for x in research if x["@type"]=="CollectionPage")
 expected={x["canonical_url"]+("#report" if x["type"]=="institutional_report" else "#publication") for x in by.values() if x["type"] in ("institutional_report","technical_paper")}
