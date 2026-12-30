@@ -4,8 +4,9 @@
     "pages": 26,
     "source_revision": "ff6f9da9244861616413f2c33a748fce709c4483",
     "original_pdf_sha256": "0053274f3863aaf7ca7e884aad5306493641110f61f16cfa75adc82aa3366889",
-    "pdf_sha256": "5db8342cba4f133e39126b7f418f42a812373d4a4a47939c768302d14a1410d1",
-    "pdf_bytes": 1299686,
+    "pdf_sha256": "047e39907d1ffa66ef48e6db032da06424c503e986cb47c3973f551a7773f7b0",
+    "reference_integrity_correction": {"preceding_pdf_sha256": "5db8342cba4f133e39126b7f418f42a812373d4a4a47939c768302d14a1410d1", "preceding_git_blob": "020ae2c99722a231ed2e57d62d57315b5da89991", "scope": "Nine hyperlink annotations for references 3, 23, 36 and 37; rendered parity verified. Edition 1.0 and original publication date retained."},
+    "pdf_bytes": 1300105,
     "artwork": {
       "cover.jpg": "49560732c606767187f66e788cf6790459e4b5f9e4ec0648bd0a47270b68068c",
       "social.jpg": "c7889f06a86b7dc18d3347309cd71d74bdb7dec512b599a63e7abac1bd81cf9e"
@@ -48,7 +49,7 @@
     "word_sha256": "bb991473cfdde93f9cdb617b4fe001d3b3c28c0b9f067414a7acaa5f718616c7",
     "research_revision": "de3390750d2c9c70f053c78c304808dd3b55b6cb",
     "git_blobs": {
-      "report.pdf": "020ae2c99722a231ed2e57d62d57315b5da89991",
+      "report.pdf": "498db781f53dd948c413dd174ca40f1bef315614",
       "cover.jpg": "33aadaf9649e3c6494fb658671886a941f0f19e3",
       "social.jpg": "1b5f0311b2a8597b745ac5a3fb14e1e7a94ac017"
     }

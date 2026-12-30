@@ -15,6 +15,10 @@ assert config["git"]["deploymentEnabled"]=={"**":False,"main":True}
 files={x.relative_to(SITE).as_posix() for x in SITE.rglob("*") if x.is_file()}
 assert files and not any(x.startswith(("data/","docs/","scripts/","api/",".github/","preview/","qa/")) for x in files)
 assert set(p["runtime_functions"])=={x.relative_to(ROOT).as_posix() for x in (ROOT/"api").glob("*")}
+standalone={e["path"]:e["sha256"] for e in p.get("research_explorers",[])}
+assert len(standalone)==len(p.get("research_explorers",[]))
+assert set(standalone)<=files
+assert all(re.fullmatch(r"insights/research/[^/]+/explorer\.html",x) for x in standalone)
 for path in files:
  if path=="insights/research/latest.json":
   registry=json.loads((ROOT/"data/publications.json").read_text())
@@ -24,7 +28,11 @@ for path in files:
   assert json.loads((SITE/path).read_text())==expected,path
   continue
  source=(ROOT/path).read_bytes(); served=(SITE/path).read_bytes()
- if path.endswith(".html") and not re.fullmatch(r"google[0-9a-f]+\.html",path):
+ if path in standalone:
+  assert source==served and hashlib.sha256(served).hexdigest()==standalone[path],path
+  assert b"data-epistamate-analytics" not in served and b"/_vercel/insights/" not in served,path
+  assert not re.search(rb"github\.com/abhishek-sinha-bgl/epistamate-article-research|/mnt/data/|/vercel/|intelligence-exploration/|website-exploration/",served,re.I),path
+ elif path.endswith(".html") and not re.fullmatch(r"google[0-9a-f]+\.html",path):
   snippets=re.findall(rb'<script data-epistamate-analytics>.*?</script>',served)
   assert len(snippets)==1 and b'["epistamate.com","www.epistamate.com"].includes(location.hostname)' in snippets[0] and b'/_vercel/insights/script.js' in snippets[0],path
   # Exactly the accepted six-link institutional navigation may be projected.

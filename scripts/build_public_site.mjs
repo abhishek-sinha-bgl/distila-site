@@ -16,6 +16,13 @@ function add(rel){
 }
 const hash=f=>crypto.createHash("sha256").update(fs.readFileSync(path.join(root,f))).digest("hex");
 for(const k of ["root_pages","root_assets","generated_pages","shared_assets"])for(const f of p[k])add(f);
+// Standalone research companions are explicitly pinned; no navigation or analytics injection.
+const standalone=new Set();
+for(const e of p.research_explorers||[]){
+ if(!/^insights\/research\/[^/]+\/explorer\.html$/.test(e.path)||!/^[0-9a-f]{64}$/.test(e.sha256)||standalone.has(e.path)||approved.has(e.path))throw Error("Invalid standalone research explorer");
+ if(hash(e.path)!==e.sha256)throw Error("Unapproved Explorer bytes "+e.path);
+ standalone.add(e.path);add(e.path);
+}
 function images(dir){for(const e of fs.readdirSync(path.join(root,dir),{withFileTypes:true})){
  const f=dir+"/"+e.name;if(e.isSymbolicLink())throw Error("Symlink "+f);
  if(e.isDirectory())images(f);else if(/\.(?:jpe?g|png|webp|svg|gif|avif|ico)$/i.test(f))add(f);else throw Error("Non-image in public artwork root "+f);
@@ -54,7 +61,7 @@ if(p.agent_navigation){if(!p.public_information)throw Error("Navigation requires
 const functions=fs.readdirSync(path.join(root,"api")).map(x=>"api/"+x).sort();
 if(JSON.stringify(functions)!==JSON.stringify([...p.runtime_functions].sort()))throw Error("Review new API source before release");
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
-for(const f of [...approved].sort()){const dest=path.join(out,f);fs.mkdirSync(path.dirname(dest),{recursive:true});if(f.endsWith(".html")&&!/^google[0-9a-f]+\.html$/.test(f)){
+for(const f of [...approved].sort()){const dest=path.join(out,f);fs.mkdirSync(path.dirname(dest),{recursive:true});if(f.endsWith(".html")&&!standalone.has(f)&&!/^google[0-9a-f]+\.html$/.test(f)){
  const html=institutionalNavigation(fs.readFileSync(path.join(root,f),"utf8"),f);
  const analytics='<script data-epistamate-analytics>(function(){if(!["epistamate.com","www.epistamate.com"].includes(location.hostname))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};const script=document.createElement("script");script.defer=true;script.src="/_vercel/insights/script.js";document.head.appendChild(script);})();</script>';
  if(!/<\/head>/i.test(html))throw Error("Missing HTML head for analytics: "+f);

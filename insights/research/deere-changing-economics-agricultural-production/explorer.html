@@ -1,0 +1,432 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Deere · Epistamate Research Explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ec;color:#183b33;font:16px/1.48 Arial,sans-serif;--deep:#103e34;--lime:#dae985;--line:#cdd5c9;--red:#a34224}header,nav,.flex,.options,.buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{position:sticky;top:0;z-index:2;padding:12px 5%;background:#fffef8;border-bottom:1px solid var(--line);justify-content:space-between}strong{font: bold 25px Georgia;letter-spacing:-1px}button,select,a{font:inherit;font-size:14px;color:inherit;cursor:pointer}button,select{border:1px solid var(--line);background:#fffef8;border-radius:7px;padding:9px 13px}button:hover,a:hover{background:#e9efc6;color:#153b30}button[aria-pressed=true],.dark{background:var(--deep);color:white}button:disabled{opacity:.45}a{padding:7px}main{max-width:1360px;margin:auto;padding:30px 5% 70px}small,.tag{font:bold 11px/1.4 Arial;letter-spacing:1.5px;text-transform:uppercase;color:#536c5e}h1,h2,h3,p{margin:0 0 14px}h1,h2,h3{font:normal 42px/1.08 Georgia;letter-spacing:-1px}h2{font-size:29px}h3{font-size:23px}.hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;background:var(--deep);color:white;border-radius:16px;overflow:hidden}.hero>div{padding:32px}.hero h1{font-size:clamp(38px,3.7vw,55px);margin:18px 0}.hero p{color:#e3efe6;font-size:17px}.hero small,.dark small{color:var(--lime)}.hero svg{width:100%;height:100%;min-height:300px}.start{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card,.paper,aside,dialog{border:1px solid var(--line);border-radius:13px;background:#fffef9;color:inherit;padding:24px}.card{text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:12px}.card b{font:24px/1.2 Georgia}.card span{font-size:15px}.card i{font-style:normal;color:#34604b;font-weight:bold}.flex{justify-content:space-between;margin:20px 0}.work{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(295px,1fr);gap:20px;align-items:start}aside{background:#e6ebdf;padding:20px}.options{margin-bottom:17px;gap:12px}label{flex:auto;font-size:13px;font-weight:bold}select{display:block;width:100%;margin-top:4px}.result{background:var(--deep);color:white;border-radius:10px;padding:20px;margin:15px 0}.result h2{color:var(--lime);margin-bottom:7px}.result p:last-child{margin:0}.strip{display:flex;height:12px;border-radius:4px;background:#e9ded1;overflow:hidden;margin:10px 0}.strip i{background:#8ec4a0}.strip em{background:#f3b559}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:13px;margin:12px 0}.numbers b{display:block;font-size:22px;font-weight:500}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}tr.active,.new{background:#eef3ce}td button{border:none;background:transparent;text-decoration:underline;padding:3px;text-align:left}.scroll{overflow:auto}.neg{color:var(--red)}.pos{color:#176746}.muted,details{font-size:14px;color:#50635b}details{margin-top:15px}summary{cursor:pointer;font-weight:bold;margin:8px 0}aside p{font-size:15px;margin:12px 0 20px}aside .card{width:100%;margin-top:10px;padding:15px;gap:6px}aside .card b{font-size:19px}.line{height:12px;background:linear-gradient(to right,transparent 49.6%,#a5b6a9 49.6% 50.4%,transparent 50.4%);position:relative}.line i{position:absolute;height:100%}dialog{width:min(760px,95%);max-height:85vh}dialog::backdrop{background:#092e28aa}.tree{border-left:1px solid #789083;padding-left:12px;margin:7px 0}.tree button{text-align:left;width:100%}.tree .tree{margin-left:6px}button:focus-visible,select:focus-visible{outline:3px solid #cc801c;outline-offset:2px}.note{border-left:3px solid #b0be52;padding-left:14px;margin:18px 0}article{padding:17px 0;border-bottom:1px solid var(--line)}article p{max-width:60ch}.sub{max-width:82ch}.hero button{background:var(--lime);color:#123d30;border:0;font-weight:bold}.backline{font-size:14px;color:#486356;margin-bottom:12px}
+@media(max-width:950px){.work,.hero{grid-template-columns:1fr}.hero svg{height:240px;min-height:0}.start{grid-template-columns:1fr}header{position:static}.hero>div{padding:26px}main{padding:18px 4%}.paper,aside{padding:15px}h1{font-size:34px}.numbers b{font-size:17px}.numbers{font-size:12px}button,select{padding:9px;font-size:13px}td,th{font-size:12px;padding:7px 3px}.tree{padding-left:3px}.tree .tree{margin-left:0}.hero svg{height:auto}.options{gap:8px}nav{gap:4px}.flex{margin:13px 0}}
+details p{margin-top:10px}details a{display:inline-block}article p{margin-top:6px}.hero p{font-size:16px}.jump{display:none}@media(max-width:950px){.jump{display:block;margin-bottom:12px}}.card b{font-size:22px}aside .card b{font-size:19px}.buttons{margin:10px 0}.buttons button{flex:auto}.paper>details{margin-bottom:15px}details[open] summary{margin-bottom:15px}.paper article{padding:10px 0}.hero h1{font-size:clamp(34px,3.45vw,51px)}.work>*{min-width:0}h1:focus{outline:none}details a{overflow-wrap:anywhere}header{position:static}@media(min-width:950px){header{position:sticky}aside{position:sticky;top:85px;max-height:calc(100vh - 100px);overflow:auto}}@media(max-width:950px){.hero svg{display:none}.hero>div{padding:20px}.card{padding:16px;gap:5px}.options label{min-width:0;max-width:100%}.paper{overflow-wrap:anywhere}select{max-width:100%}}
+</style>
+<header><strong>Epistamate <small> / Deere</small></strong><nav><button id=prev onclick="restore(pos>=0?log[pos].parent:-1)">← Back</button><button onclick="visit('home')">Overview</button><button onclick="menu()">Questions</button><button onclick="trail()">Map & trail</button><a href="https://epistamate.com/insights/research/deere-changing-economics-agricultural-production/" target=_blank rel=noopener>Report ↗</a></nav></header>
+<main id=stage></main><dialog id=modal></dialog>
+<template id=opening><div class=hero><div><small>Deere　 /　 Research companion · Edition 1.2</small><h1>What if better farming means fewer sales?</h1><p>Deere already helps customers upgrade, repair and use machines differently. Better advice could also lead a farm to defer a purchase or hire someone else.</p><p>Explore how those choices change who earns, who stays ready and which work becomes possible.</p><button onclick="visit('renewal')">Which sale was really at stake? →</button></div>
+<svg viewBox="0 0 500 410" role="img" aria-label="Possible links, not financial flows, around a farm connected to a contractor, dealer, manufacturer, financier and practice payer">
+<defs><pattern id=rows width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V11" stroke="#bed987" stroke-width="3"/></pattern></defs>
+<path fill="#28614a" d="M110 0H500V410H0V220Z"/><path fill="url(#rows)" opacity=".36" d="M250 0H500V220L340 145ZM0 245L175 305L145 410H0Z"/><path fill="#8ba956" opacity=".5" d="M340 285L500 224V410H302Z"/>
+<g stroke="#dbe897" stroke-width="1.6" fill="none"><path d="M115 75L231 210L380 75M108 328L231 210L382 328M115 75H380M108 328H382" stroke-dasharray="6 5"/><path d="M231 210H421"/></g>
+<g text-anchor="middle" font-family="Arial" font-size="16" fill="#fff"><g fill="#123f35"><rect x="43" y="55" width="144" height="40" rx="20"/><rect x="317" y="55" width="126" height="40" rx="20"/><rect x="40" y="308" width="136" height="40" rx="20"/><rect x="315" y="308" width="134" height="40" rx="20"/><rect x="350" y="190" width="142" height="40" rx="20"/></g><text x="115" y="81">Manufacturer</text><text x="380" y="81">Dealer</text><text x="108" y="334">Financier</text><text x="382" y="334">Contractor</text><text x="421" y="216">Practice payer</text><circle cx="231" cy="210" r="56" fill="#dae985"/><text x="231" y="218" fill="#153e31" font-size="24" font-family="Georgia">Farm</text></g></svg></div>
+<div class=flex><h2 style="margin:0">Three ways farming can change</h2><small>Choose a question · Edition 1.2</small></div><div class=start id=entries></div>
+<p class=note>In <em>Deere and the Changing Economics of Agricultural Production</em>, Abhishek Sinha examines how machinery, knowledge and commercial relationships shape agricultural work. Better execution and better investment choices can still leave a farmer unable to act. Which additional commitments would make the work possible, and who could sustain them?</p>
+<p class=muted>Epistamate Research · Edition 1.2 · December 2026 · Principally North American evidence through 12 December. Epistamate developed these illustrative USD comparisons after publication. They extend the report and show their assumptions here. For the fullest experience, use a desktop or laptop. They do not represent actual contracts or Deere margins. Report, journal and commission links require internet access.</p><details><summary>How large is the conventional business?</summary>Combined equipment segment operating profit moved from $12.16bn in FY2023 to $4.91bn in FY2025 and $5.02bn in FY2026 (Edition 1.2 executive brief, evidence through 12 December 2026). <p>Subsequent confirmation for this Explorer. Deere’s <a href="https://www.sec.gov/Archives/edgar/data/315189/000110465926138268/de-20261101x10k.htm" target="_blank" rel="noopener">FY2026 Form 10-K</a>, filed 17 December 2026, confirms combined operating profits of $4.906bn for FY2025 and $5.022bn for FY2026 across the three equipment segments.</p> This scale gives context. The constructed cases cannot estimate any share of these earnings.</details></template>
+<script>
+const days=[5.7,5.7,5.7,5.6,5.5,5.7,5.9],plans=['individual_used','existing_low_cost','shared_one','shared_two','shared_reserve','shared_reserve_proactive'],names=['Four used sets','Existing ownership','One shared machine','Two shared machines','Deadline reserve','Proactive reserve'];
+const ann=(p,r,n)=>p*r/(1-(1+r)**(-n));const pv=(v,t,r)=>v/(1+r)**t;const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function capacity(plan,x){let {weather,window,loss,reserve,rate,avail,residual,variable}=x,owned=plans.indexOf(plan)<2,old=plan===plans[1],fleet=owned?4:plan===plans[3]?2:1,backup=plans.indexOf(plan)>=4;if(old)avail=.8;let jobs=Array.from({length:4},(_,i)=>({release:window==='compressed'?1:i,due:window==='compressed'?3:i+2,rem:750,late:0,on:0}));let base=0,res=0;for(let w=0;w<7;w++){let per=days[w]*weather*12*9.4*avail*(owned?1:.9),eligible=jobs.filter(j=>j.release<=w);function apply(cap,js){let used=0;for(let j of js){let n=Math.min(j.rem,Math.max(0,cap-used));j.rem-=n;used+=n;if(w<=j.due)j.on+=n}return used}base+=owned?eligible.reduce((s,j)=>s+apply(per,[j]),0):apply(per*fleet,eligible);if(backup)res+=apply(per*reserve,eligible.filter(j=>plan===plans[5]||j.due<=w));for(let j of jobs)if(j.due<=w)j.late+=j.rem}let done=base+res,unfinished=Math.max(0,3000-done),late=jobs.reduce((s,j)=>s+j.late,0),on=jobs.reduce((s,j)=>s+j.on,0),delay=late*loss,rv=owned?140000:residual,fixed=ann(305000-rv/1.08**5,.08,5)+.01*(305000+rv)/2,fee=backup?10000:0,cost=owned?fleet*(old?18000:fixed)+(old?32:25)*done:fleet*fixed+variable*base+(backup?7500+65*res:0),cash=owned?0:rate*done+fee,farmer=(owned?cost:cash)+delay,provider=owned?0:cash-cost;return{owned,fleet,done,unfinished,late,on,delay,cost,fee,farmer,provider,capital:old?null:fleet*305000,min:!owned&&done?(cost-fee)/done:null,max:!owned&&unfinished<1e-6?(168000-fee-delay)/done:null,res,exposure:unfinished*876}}
+function life(plan,x){let {refurb,oldrepair,downtime,markdown,price,oldtrade,coord,oemMargin=.2,discount=.08}=x,def=plan!=='conventional',schedule=def?[3]:[0,5],ref=724951,terminal=(def?.39:.5)*ref*(1-markdown),rows=Array.from({length:9},()=>({f:0,e:0,d:0,o:0,n:0,wh:0,draw:0,principal:0,interest:0,days:0})),balance=0,payment=0;function repair(row,bill){row.d+=bill*(1-.45-.35);row.o+=bill*.45*.3}for(let t=0;t<=8;t++){let row=rows[t];if(schedule.includes(t)){let trade=(t===0?230000:t===3?oldtrade:ref*.39)*(1-markdown),net=price-trade,draw=net*.8;row.f-=net;row.e-=net+balance-draw;row.principal+=balance;balance=draw;payment=ann(draw,.075,5);row.draw=draw;let wholesale=price*.9;row.wh=wholesale;let hold=def?45:90;row.d+=price-wholesale+trade*1.08*(1-markdown)-trade-5000-trade*.08*hold/365-(def?coord:0);row.days+=trade*hold;row.o+=wholesale*oemMargin}if(t===0&&def){row.f-=refurb;row.e-=refurb;repair(row,refurb)}if(t<8){let old=def&&t<3,bill=old?oldrepair:24000,op=55000+bill+(old?downtime:0),next=rows[t+1];next.f-=op;next.e-=op;repair(next,bill);if(balance>1e-6){let i=balance*.075,p=Math.min(balance,Math.max(0,payment-i));next.interest+=i;next.principal+=p;next.e-=p+i;next.n+=i-balance*.055;balance-=p}}else{row.f+=terminal;row.e+=terminal-balance;row.principal+=balance;balance=0}}let out={};for(let k of ['f','e','d','o','n','wh'])out[k]=rows.reduce((s,r,t)=>s+pv(r[k],t,discount),0);return {...out,rows,terminal,peak:Math.max(...rows.map(r=>r.draw)),initial:rows[0].e,loanError:rows.reduce((s,r)=>s+r.draw-r.principal,0),cashError:rows.reduce((s,r)=>s+r.e-r.f+r.interest,0)}}
+const abase={plan:'shared_one',weather:1,window:'staggered',loss:12,reserve:.4,rate:55,avail:.9,residual:140000,variable:28,comparator:'existing_low_cost'},bbase={refurb:60000,oldrepair:40000,downtime:7000,markdown:0,price:600000,oldtrade:170000,coord:3000,capture:0,benefit:0,charge:0,cost:0,dealerPay:0};let a={...abase},b={...bbase};
+const fmt=(n,d=0)=>Number(n).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d}),money=(n,d=0)=>n==null?'—':(n<-.00001?'−':'')+'$'+fmt(Math.abs(n),d),signed=n=>(n>0?'+':'')+money(n),pct=n=>fmt(n*100,1)+'%',num=n=>fmt(n),label=(name,value,sub)=>`<div class="metric"><small>${name}</small><b>${value}</b><small>${sub||''}</small></div>`;
+function evalA(plan,x){let r=capacity(plan,x),comp=capacity(x.comparator,x),ceiling=!r.owned&&r.unfinished<1e-6&&comp.unfinished<1e-6?(comp.farmer-r.fee-r.delay)/r.done:null,hard=r.on>=3000-1e-6,financial=ceiling!==null&&r.min<=ceiling+1e-8,selected=financial&&x.rate>=r.min-1e-8&&x.rate<=ceiling+1e-8;return{...r,comp,ceiling,hard,financial,selected}}
+function evalB(x){let c=life('conventional',x),v=life('defer_refurb',x),factor=Array.from({length:8},(_,i)=>pv(1,i+1,.08)).reduce((s,n)=>s+n,0),raw={f:v.f-c.f,d:v.d-c.d,o:v.o-c.o,n:v.n-c.n};return{c,v,raw,factor,netService:(x.benefit-x.cost)*factor}}
+
+const research={
+ "harvest": [
+  "Harvest access",
+  "Can four farms share a harvest?",
+  "Four farms each need 750 acres of corn combined. Compare a contractor’s promise with what the farms could do independently.",
+  "Constructed harvest comparison after Edition 1.2. The comparison tests the farms’ own alternative. Weekly medians from central Iowa form a synthetic season. The 80% and 60% stresses scale every week. No weather probabilities. Each farm has three weeks from release. Ties go in farm order. Across seven weeks the model counts 12 h/day × 9.4 acres/h × 90% availability (80% existing), with another 90% factor for shared travel. A $305,000 set carries to $140,000 in five years at 8% plus housing and insurance. Existing costs $18,000 per set + $32/acre, used purchase costs annual fixed expense + $25/acre. Provider variable cost $28/acre. Delay is valued at $12 per overdue acre-week by assumption. Zero and $30 are stresses. $18.396 applies a gross 0.3% daily loss for seven days to 219 bushels at $4 before offsets such as lower drying cost. Reserve buys 40% of a second set for $7,500 + $65/backup acre, billing farms $10,000 extra in total. Same weather applies. No guarantee of crews or enforceable priority.",
+  {
+   "Farmer": "A collective saving can conceal which farm waits. Ask whose fields are released first and who is compensated for lateness.",
+   "Contractor": "Idle capacity costs money. A second set can protect a deadline while pushing the required rate beyond the farms’ alternative.",
+   "Manufacturer": "One used set replacing four possible used purchases says little about lost new sales. Identify what the owners would actually buy."
+  }
+ ],
+ "renewal": [
+  "Replacement",
+  "Who gains from three more years?",
+  "One high-use farm already owns an unencumbered combine. Compare eight years of equal service with the same headers. The harvest group plays no part here.",
+  "Constructed replacement comparison after Edition 1.2 · lifecycle cash flows and sensitivity grid. Replace at years 0 and 5 or refurbish now and replace at 3. $600,000 new, trade $230,000 now or $170,000 at 3. Later trade 39% of $724,951. Year 8 residual at 50% or 39% of that reference respectively, debt retired. 80% of net purchase financed over five years at 7.5%. Funding and credit proxy 5.5%. Annual common expense $55,000, new repair $24,000. Dealer holds trades 90 vs 45 days with $3,000 coordination on deferral. 10% new dealer margin, 20% manufacturer wholesale contribution. Repair allocates 45% to parts at 30% contribution and 35% to direct nonparts cost. Illustrative pre-overhead contributions, no tax or factory redeployment.",
+  {
+   "Farmer": "Less cash today can mean a larger loan later. Check the peak draw and the cost of downtime before treating delay as affordable.",
+   "Dealer": "More repair work competes with lost sales margin. Faster trade placement releases capital but coordination has a cost.",
+   "Manufacturer": "Parts contribution accompanies repairs. Compare it with forgone wholesale contribution only where the next sale was genuinely available.",
+   "Financier": "A larger single advance can still earn less across the full term. Timing and the number of financed purchases both matter."
+  }
+ ],
+ "terms": [
+  "Service terms",
+  "Which sales would Deere have won?",
+  "Would the farm pay for service if it could defer replacement anyway? Compare the same offer across different sales and financing relationships. The replacement assumptions here stay fixed.",
+  "Constructed illustration after Edition 1.2. Farm choices include replacing now and deferring without service. Both are assumed practicable. The other three parties are compared with their specified conventional transactions. Their best alternatives have not been established. Eight annual year-end amounts discounted at 8%. Count only incremental benefits beyond ordinary operation. Dealer payment is net of delivery expense. Fee and dealer payment each capped at $30,000 per year.",
+  {
+   "Farmer": "Would I need the service to keep the machine working? This example assumes I can defer without it. Any dependency would need separate evidence.",
+   "Dealer": "Would the trade have followed the new sale? Check the actual used buyer and proceeds before claiming a compensation shortfall.",
+   "Manufacturer": "Check competing offers and delivery obligations. A customer buying from another Deere dealer can still generate factory income.",
+   "Financier": "The loan can move even if the machine sale stays. No fee transfer here repairs a lender shortfall."
+  }
+ ],
+ "retrofit": [
+  "Compatibility",
+  "What makes an older machine worth buying?",
+  "A used sprayer can open a new production choice. The attachment a farmer wants may determine which machine is worth acquiring.",
+  "Edition 1.2 §1, reference 1, independent agronomy example (39) and executive brief p. 1. Reported individual experience, without a matched return estimate. The combine replacement calculation concerns another machine and farm.",
+  {
+   "Farmer": "The factory option exceeded this farmer’s budget. Selective and broadcast treatments still had to be combined as field conditions changed.",
+   "Dealer": "Almost two weeks of installation tie up workshop capacity. Compatibility on paper does not secure a slot before spraying.",
+   "Manufacturer": "An upgrade can reach a buyer outside the new-machine market. How many such sales are additional remains unknown.",
+   "Used buyer": "The machine is worth more to me only if compatibility, licence transfer and workshop time are real. Verify all three before valuing the trade.",
+   "Specialist": "An independent upgrade can displace an original kit yet extend the useful life of the underlying machine. Who will support the interface?"
+  }
+ ],
+ "practice": [
+  "Qualifying work",
+  "Who pays for a different farming practice?",
+  "An external payment can change the case for a cover crop even without an immediate yield gain. A payer, a farm and a dealer need different things from the same field record.",
+  "Edition 1.2 pp. 19–22 and executive brief p. 2, references 41–42 and preceding Illinois comparison. Group averages cannot isolate a causal cost. No payment amount, eligibility decision or environmental outcome is simulated.",
+  {
+   "Farmer": "Check whether cash arrives before the next input bill and whether qualifying work fits the planting calendar.",
+   "Dealer": "Support may involve transferring records as well as setting up equipment. Whose permission covers each use?",
+   "Payer": "A completed operation may qualify under a contract. An environmental outcome would require separate evidence.",
+   "Insurer": "Reconciled records can reduce reporting effort. They do not price correlated weather exposure or establish cover."
+  }
+ ],
+ "choice": [
+  "Better productive choices",
+  "What if better advice means selling less?",
+  "A farmer can use the same field records to refine a treatment, decide against it or redirect the investment. Choose what matters to this decision.",
+  "Edition 1.2 §§1 and 3, ref. 21 and the discussion of JD and independent agronomy. The additional cost and yield comparison below comes from a fresh reading of the cited study, beyond the published account. Illustrative decisions are not observed customer responses.",
+  {
+   "Farmer": "A lower bill this year matters. Which future control costs and field history might overturn the saving?",
+   "Dealer": "An honest deferral may cost a sale today. Can field support earn its own return without assuming future loyalty?",
+   "Manufacturer": "Count the next-best sale that was actually within reach. Better advice can lower utilisation without protecting future revenue.",
+   "Agronomist": "Field history can guide an independent recommendation. Check weed pressure, local conditions and authority to use the records."
+  }
+ ],
+ "repair": [
+  "Better execution",
+  "Who keeps a machine working when every hour matters?",
+  "Compare four repair situations and the skills, parts and commitments each may require. Actual availability and turnaround remain open questions.",
+  "Edition 1.2, chapter 5, references 5 and 27–32. In July 2026 the FTC, five states and Deere sought court entry of a negotiated order covering phased access to functionally equivalent repair resources on fair and reasonable terms. Deere agreed to comply pending entry or rejection. Subsequent confirmation for this Explorer. In its <a href='https://www.sec.gov/Archives/edgar/data/315189/000110465926138268/de-20261101x10k.htm' target='_blank' rel='noopener'>Form 10-K filed 17 December 2026</a>, Deere reported that the 8 July settlement still required court approval. On 30 December the FTC register still showed its July listing. Later court action remains unconfirmed. This account establishes neither misconduct nor parity.",
+  {
+   "Farmer": "Self-repair may avoid a wait. Can you diagnose the fault, obtain the part and verify a safe return to work before the window closes?",
+   "Dealer": "Fewer routine hours may free scarce technicians or weaken cost recovery. What mix of parts, complex jobs and standby work sustains the workshop?",
+   "Manufacturer": "Would a customer pay for speed and quality if another provider had equivalent tools? Separate service value from the effects of restricted choice.",
+   "Specialist": "A mixed fleet may support independent expertise. Which diagnostic rights, stock and escalation commitments would you need to accept a deadline?"
+  }
+ ]
+}
+const stories={
+ "retrofit": [
+  [
+   "Reported choice",
+   "Wisconsin farmer Tyler Troiola traded a Hagie for a used 2018 Deere R4038. Its compatibility with See & Spray Premium mattered to the purchase."
+  ],
+  [
+   "Work behind the sale",
+   "Sloan Implement fitted 36 cameras over nearly two weeks. The farmer then had to learn where selective spraying suited the crop."
+  ],
+  [
+   "Commercial possibility",
+   "A dealer might coordinate compatible stock, installation and training. Establish actual workshop time, customer alternatives and support revenue first."
+  ]
+ ],
+ "practice": [
+  [
+   "Reported collaboration",
+   "Cargill and Deere announced a route into RegenConnect using equipment information and dealer support. Qualifying practices include cover cropping."
+  ],
+  [
+   "What must happen",
+   "The farm needs access to machinery at the right time, permission to share records and evidence that meets the payer’s terms."
+  ],
+  [
+   "Open question",
+   "Could a contractor supply both timely work and acceptable documentation? No Deere payment share or environmental gain follows from the announcement."
+  ]
+ ],
+ "choice": [
+  [
+   "Decision boundary",
+   "The Arkansas experiment compared spray programmes. It did not test foregoing treatment or the JD assistant."
+  ]
+ ],
+ "repair": [
+  [
+   "Standing",
+   "A separate class settlement received preliminary approval. Its administrator listed a final approval hearing for 19 January 2027 when checked on 30 December 2026. This is distinct from the FTC action."
+  ]
+ ]
+}
+
+const openings=[
+ ['Who keeps the fleet ready?','If farmers can repair more themselves, what still pays for specialist capacity?'],
+ ['When is less spending a better decision?','Compare this season’s savings with the pressure on future crops.'],
+ ['Who makes new work worthwhile?','Test whether payment, evidence and capacity bring additional acres into production.']]
+const questions={
+ harvest:'Which farms would actually replace their machines, and whose priority would the contractor honour in a short week?',
+ renewal:'Which customers would replace now, keep the machine or buy elsewhere? Compare actual trade offers and loan choices at the decision date.',
+ terms:'Which customers might stay for a service they value? Establish the alternative sale, delivery obligations, authority to contract and each party’s willingness before treating a positive figure as an opportunity.',
+ practice:'Would commitments from several farms fund reliable capacity, and would any additional acres actually be planted?',
+ retrofit:'Which installed machines can take the upgrade, who could install it in time, and what would each customer have bought instead?'
+}
+const probes={
+ practice:[
+ ['Demand','A buyer commits to pay','Cargill’s programme describes payments for completed qualifying practices. Deere and Cargill announced a route using dealer support and equipment records.','If a farm already intended to plant, a payment may change income alone. If several farms would commit only with payment, their combined demand might support a specialist contractor.','Compare intended practice before the offer with signed acreage, eligibility and payment dates.'],
+ ['Capacity','A contractor needs committed acres','The report identifies access to planting and termination services as a possible constraint. It documents no combined regional contract.','Several farms could justify a contractor’s equipment investment. Coincident weather windows could still defeat the promise. Deere could supply machinery without operating the service.','Check release dates, crews, fallback rights and the return needed to keep capacity available.'],
+ ['Finance','Payment arrives after expenditure','The report distinguishes a payer’s commitment from the farm’s ability to fund work. No loan or insurance cover for this arrangement is established.','A lender might finance the interval if the claim is credible. A failed eligibility test or correlated crop losses could leave the farm exposed. An insurer must decide which risks it can accept.','Inspect payment contingencies, credit terms, exclusions and who bears a rejected claim.'],
+ ['Evidence','A record must serve another enterprise','Farmers Mutual Hail described reconciling mixed-brand records. RCIS connected to Operations Center. These are insurance reporting precedents.','A payer could require different evidence. An insurer’s reporting workflow does not establish practice eligibility, cheaper cover or environmental gain.','Identify consent, correction rights and who validates completion. Test whether verification costs outweigh the value of participating.']
+ ],
+ retrofit:[
+ ['Compatibility','The upgrade changes the purchase','Tyler Troiola chose a used Deere R4038 that could take a selective spraying system. A factory-equipped purchase exceeded his budget.','A compatible installed base may generate demand for upgrade kits even when a factory sale is out of reach. An incompatible machine may need replacement or another supplier.','Separate customers adding capability from those substituting an upgrade for a new order.'],
+ ['Workshop','An installation needs skilled time','Sloan Implement installed 36 cameras over nearly two weeks in this case. That duration is not a general labour estimate.','A dealer could match used stock and installation slots. Seasonal demand competes with ordinary repair work. More kit sales might require technicians to be available earlier.','Compare training, workshop schedules, displaced repairs and the support margin after installation.'],
+ ['Field judgement','A technically successful upgrade may see limited use','Troiola combined broadcast and selective treatment. Separately, the report describes Omnia agronomy integration and Deere’s JD assistant for investigating operating records.','Independent agronomy and easier access to history could help a farm decide when to spray differently or avoid an intervention. More queries do not establish better decisions.','Check field outcomes over seasons, permissions and the cost of validating an answer. Would better judgement support a different investment?']
+ ]}
+function inquiry(s){
+ const k=s.k,rows=probes[k],i=s[k],q=rows[i]
+ return '<small>Examine a dependency</small><div class=buttons style="margin:10px 0 20px">'+rows.map((x,j)=>'<button id=dep'+j+' aria-pressed="'+(i===j)+'" onclick="push({...now(),[now().k]:'+j+'},now().why,this.id)">'+x[0]+'</button>').join('')+'</div><div aria-live=polite><h2>'+q[1]+'</h2><article><small>Published basis</small><p>'+q[2]+'</p></article><article><small>Possible commercial effect</small><p>'+q[3]+'</p></article><p class=note>'+q[4]+'</p></div><details><summary>Original case and limits</summary>'+stories[k].map(x=>'<p><b>'+x[0]+'</b> · '+x[1]+'</p>').join('')+'</details>'
+}
+function nextStudy(s){
+ return '<div class=note><small>What would warrant closer examination?</small><p>'+(s.k=='terms'?channels[s.t.channel][0]+' · Could the farm defer independently? Which transactions would move, and what evidence supports '+money(s.t.benefit)+' of extra benefit?':questions[s.k])+'</p><details><summary>Commissioned research at Epistamate</summary><p>An independent investigation could examine a specific equipment population, customer alternatives and the commitments needed from each enterprise. This illustration uses no private Deere customer records.</p><a href="https://epistamate.com/commissioned-research.html" target=_blank rel=noopener>Discuss an independent research commission ↗</a></details></div>'
+}
+function compare(s){
+ if(s.k=='renewal')return '<p class=note><b>Was the next sale Deere’s to lose?</b> This comparison credits the conventional supplier with both purchases and their financing. A customer who would switch suppliers changes the commercial question.</p><button class=dark onclick="visit(\'terms\',\'Test the sales alternative at reference repair costs.\')">Examine retention and service terms →</button>'
+}
+
+probes.choice=[
+ ['Current crop','The treatment bill favours targeting','At the lowest sensitivity the trial reported lower programme cost and higher mean yield than broadcast. Yield differences remain hard to explain.','If local savings justify equipment and support, compare an upgrade with buying new. If the farm already has access, the relevant choice may be a setting rather than a purchase.','Check treated area, subscription, speed and existing hardware before assigning a return.'],
+ ['Several seasons','What survives to the next crop?','At the lowest sensitivity, weed counts at application rose across years. Palmer amaranth escapes at harvest also averaged 1,380/ha versus 268 for broadcast and 343 at high sensitivity.','If future control is the constraint, compare higher sensitivity and conventional treatment. This can change the preferred programme even when immediate cost favours less spraying.','What do local scouting, crop rotation and future control options imply? The trial supplies no long-run financial crossover.'],
+ ['Keep what works','A new bundle may add little','Across 570 Kansas farms in 2002–22, most of 17 precision technology combinations lacked an overall positive efficiency association. Guidance alone and yield monitoring with grid sampling were exceptions.','Some less efficient farms benefited in the analysis. A farm with adequate existing guidance could retain it, choose a narrower upgrade or defer. This observational study does not evaluate modern AI.','Compare avoided work and actual field results with the current method before attributing value to adoption.'],
+ ['Change the task','What if the intervention itself is in doubt?','Deere’s JD assistant lets farmers investigate records. The reported Omnia integration illustrates how independent agronomy can inform operations. Neither establishes a treatment decision.','A farm could pay for independent advice, investigate a different practice or decline an unnecessary pass. Better judgement may reduce purchases. No retention gain follows automatically.','Which field observations, professional checks and permitted records would justify changing course?']
+]
+probes.repair=[
+ ['Farm can repair','The customer takes on routine work','RDO helped a 17-machine customer choose individual PRO Service licences. A dealer helped enable self-repair.','Routine work can move to the farm while diagnostics, parts and complex repairs remain commercial opportunities. A transferred job is not additional demand.','Check the skills and downtime avoided. What paid work still needs the dealer?'],
+ ['Specialist has tools','Access widens. Who has the part?','The proposed US order addressed access to repair resources. The report distinguishes that access from parts, skill and local capacity.','A specialist can compete on diagnosis yet depend on a dealer for stock or escalation. If no one has the part, another diagnostic option cannot keep the promise.','Compare independent turnaround with dealer response under equivalent access. Who verifies completion?'],
+ ['Older mixed fleet','A lower-priced part can keep an asset working','Deere offers Essentials for value-conscious owners. In Europe ExtraParts with Kramp extends dealer sourcing beyond Deere equipment.','A lower-priced part could replace a premium sale, win an independent purchase or prevent retirement. Only the last directly changes whether the asset stays productive.','Ask the next owner what they would pay and which alternative they would choose.'],
+ ['Peak demand','A workshop can exist and still be unavailable','Greenway reported 92% absorption in May 2025. Its parts and service contribution after specified costs was measured against fixed expenses. This is one dealer’s measure, neither profit nor a network average.','Losing jobs could free technicians or weaken funding for stock and training. A reserved response agreement or independent backup would need someone to pay for readiness before trouble occurs.','Check concurrent calls, priority, stock, staffing and financing through a downturn. A restriction is not justified by this possibility.']
+]
+questions.choice='Which purchases would customers decline with better information, and what independent value would remain for the supplier?'
+questions.repair='Who pays to maintain the capability between jobs, and who has priority when several customers call?'
+const weed='<h3>Three seasons in Arkansas</h3>'+ 
+ '<p class=muted>Keiser soybean plots, 2022–24. All received broadcast treatment at planting. Rows compare post-emergence programmes. Cost and yield are means across years.</p>'
+function study(){
+ return weed+table(['Method','US$/ha','Yield kg/ha','Δ germination¹'],[row(['Broadcast','227.22','4,220','+783']),row(['High sensitivity','140.89','4,350','+1,077']),row(['Low sensitivity','118.57','4,480','+2,246'])].join(''))+
+ '<p>The authors caution that the 260 kg/ha yield advantage over broadcast may not justify the larger Palmer amaranth seedbank. At low sensitivity, all-weed density at treatment averaged <b>867 → 2,870 → 11,300 plants/ha</b> across timings in successive years.</p><p class=muted>¹ Change in Palmer amaranth germination per m² of sampled soil, a seedbank proxy. The results give positive numerical changes even where the abstract reports no increase. Do not treat each change as statistically established.</p><details><summary>Study design, cost basis and funding</summary>Randomised blocks, six replicates, one tilled, bedded site and a small-plot sprayer. Costs include equipment efficiency, application, subscription and chemicals under budget assumptions. They are not farm profits. Figure 6 groups broadcast B, high sensitivity AB and low sensitivity A. Only low versus broadcast differs significantly in the least-squares means (Tukey HSD, 5%). No general yield advantage follows. Plot contamination was possible. Blue River Technology (Deere) and United Soybean Board funded the work. Authors declared no competing interests. <a href="https://doi.org/10.1017/wet.2025.10056" target=_blank rel=noopener>Weed Technology · Figs 1, 6–7 and Table 4 ↗</a></details>'
+}
+const tests={
+ retrofit:['The factory machine exceeds budget','No installation slot before spraying','Field response differs by crop'],
+ practice:['Payment offered','Shared planting window','Cash due before payment','Records need reconciliation']}
+function consequence(s){
+ let {k}=s,i=s[k]
+ if(k=='choice'&&i<2)return study()
+ if(!tests[k])return ''
+ let pairs=k=='retrofit'?[['A compatible used purchase may become possible.','Seek an independent kit or keep the current sprayer. No factory order can be assumed lost.'],['A dealer with a slot could install the kit.','Delay the upgrade or contract the work. Matching the machine alone has not delivered capability.'],['A verified field benefit supports selective use.','Retain conventional treatment where warranted. More use is not the objective.']]:[['A credible commitment might unlock additional work.','The farm would plant anyway. The payment redistributes income without adding acres.'],['Committed acres could support a specialist.','Simultaneous calls exhaust capacity. Contracting moves work between providers without guaranteeing more work.'],['A lender could bridge the interval subject to eligibility.','Payment arrives too late and no credit is available. A worthwhile practice can remain out of reach.'],['Accepted records could support a claim.','A payer disputes the evidence. Insurance reporting alone cannot release payment.']]
+ return '<div class=note><b>Test the alternative</b><div class=buttons>'+['Enabling condition','Constraint or substitution'].map((x,j)=>'<button id=alt'+j+' aria-pressed="'+(s.flags[k]===j)+'" onclick="edit(\'flags\',\''+k+'\','+j+',this.id)">'+x+'</button>').join('')+'</div><p aria-live=polite>'+pairs[i][s.flags[k]]+'</p></div>'
+}
+
+// Separate price sensitivity derived from life. All other cash mechanics retained.
+function priceLife(plan,x){let {refurb,oldrepair,downtime,markdown,price,oldtrade,coord,oemMargin=.2,discount=.08}=x,def=plan!=='conventional',schedule=def?[3]:[0,5],ref=x.path=='flat'?600000:724951,terminal=(def?.39:.5)*ref*(1-markdown),rows=Array.from({length:9},()=>({f:0,e:0,d:0,o:0,n:0,wh:0,draw:0,principal:0,interest:0,days:0})),balance=0,payment=0;function repair(row,bill){row.d+=bill*(1-.45-.35);row.o+=bill*.45*.3}for(let t=0;t<=8;t++){let row=rows[t];if(schedule.includes(t)){price=x.path=='trend'?600000*(724951/600000)**(t/5):x.path=='discount'?500000:600000;let trade=(t===0?230000:t===3?oldtrade:ref*.39)*(1-markdown),net=price-trade,draw=net*.8;row.f-=net;row.e-=net+balance-draw;row.principal+=balance;balance=draw;payment=ann(draw,.075,5);row.draw=draw;let wholesale=price*.9;row.wh=wholesale;let hold=def?45:90;row.d+=price-wholesale+trade*1.08*(1-markdown)-trade-5000-trade*.08*hold/365-(def?coord:0);row.days+=trade*hold;row.o+=wholesale*oemMargin}if(t===0&&def){row.f-=refurb;row.e-=refurb;repair(row,refurb)}if(t<8){let old=def&&t<3,bill=old?oldrepair:24000,op=55000+bill+(old?downtime:0),next=rows[t+1];next.f-=op;next.e-=op;repair(next,bill);if(balance>1e-6){let i=balance*.075,p=Math.min(balance,Math.max(0,payment-i));next.interest+=i;next.principal+=p;next.e-=p+i;next.n+=i-balance*.055;balance-=p}}else{row.f+=terminal;row.e+=terminal-balance;row.principal+=balance;balance=0}}let out={};for(let k of ['f','e','d','o','n','wh'])out[k]=rows.reduce((s,r,t)=>s+pv(r[k],t,discount),0);return {...out,rows,terminal,peak:Math.max(...rows.map(r=>r.draw)),initial:rows[0].e,loanError:rows.reduce((s,r)=>s+r.draw-r.principal,0),cashError:rows.reduce((s,r)=>s+r.e-r.f+r.interest,0)}}
+const paths={base:'Paid $600k · list $725k',flat:'Both bases $600k',discount:'Paid $500k · original list',trend:'Purchase rises to list by year 5'}
+const channels={
+ legacy:['Narrow case · multi-brand dealer retains margin',0,1,1,'A multi-brand dealer earns equivalent new and trade contribution even where Deere and its lender lose business. This narrow sensitivity does not describe an exclusive dealer.'],
+ rival:['Rival brand, dealer and lender',1,1,1,'The entire linked conventional sale, trade and financing move outside the group for this share.'],
+ branch:['Another Deere dealer',1,0,0,'The local dealer loses sale and trade. Deere and its lender keep the business.'],
+ bank:['Independent lender',0,0,1,'Only the financing relationship moves. The same machine and trade remain.'],
+ trade:['Rival sale, local trade retained',2,1,1,'The local dealer handles the used asset on equivalent terms but misses the new margin. Manufacturing and finance move elsewhere.']
+}
+function revised(x){
+ if(x.path){
+ let c=priceLife('conventional',x),v=priceLife('defer_refurb',x),raw={}
+ for(let k of ['f','d','o','n'])raw[k]=v[k]-c[k]
+ return {c,v,raw}
+ }
+ let y=evalB(x),[,dealer,oem,bank]=channels[x.channel||'rival'],{c,v,raw,factor}=y
+ let margin=60000*(1+1/1.08**5),linked=c.rows[0].d+(c.rows[5].d-4800)/1.08**5
+ let d=x.capture*(dealer==1?linked:dealer==2?margin:0),o=x.capture*oem*c.wh*.2,n=x.capture*bank*c.n
+ let farm=farmTest(raw.f,factor,x.benefit,x.charge)
+ let adj={f:farm.gain,d:raw.d+d+x.dealerPay*factor,o:raw.o+o+(x.charge-x.cost-x.dealerPay)*factor,n:raw.n+n}
+ let dealerMin=Math.max(0,-(raw.d+d)/factor),feeMin=Math.max(0,x.cost+dealerMin-(raw.o+o)/factor),feeMax=Math.min(30000,farm.ceiling)
+ return {...y,farm,adj,d,o,n,dealerMin,feeMin,feeMax,bounded:dealerMin<=30000&&feeMin<=feeMax&&adj.n>=-1e-6,benefitFloor:farm.required}
+}
+function offer(x,y){
+ let {adj,dealerMin,feeMin,feeMax,bounded,benefitFloor,netService}=y
+ return serviceVerdict(x,y)+
+ table(['Farm alternative','PV vs replacement'],row(['Replace now','$0'])+row(['Defer without service',signed(y.raw.f)])+row(['Defer with service',signed(y.farm.packagePV)],true))+
+ '<p class=muted>Eight years at 8%. Both alternatives are assumed practicable. No evidence here establishes that service is needed to defer. The linked rival example is illustrative, not an estimate of switching.</p>'+
+ '<div class=options>'+select('t','channel','Where would conventional business go?',Object.keys(channels),k=>channels[k][0])+select('t','capture','Share moving',[0,.45,.6],pct)+select('t','benefit','Additional benefit / year',[0,5000,6000,10000,20000,30000],v=>money(v))+'</div><p>'+channels[x.channel][4]+'</p><p class=muted>Share of the conventional transaction contribution, not a customer probability. Same farm economics and equivalent financing terms assumed. Repairs and proposed service stay local. A used purchase or no purchase would require another cash schedule.</p>'+
+ '<div class=options>'+select('t','charge','Annual fee',[0,10000,20000,30000],v=>money(v))+select('t','cost','Delivery / year',[12000,20000,30000],v=>money(v))+select('t','dealerPay','Dealer net / year',[0,9000,15000],v=>money(v))+'</div>'+
+ table(['Share moving','Dealer','Manufacturer','Financier'],[0,.45,.6].map(v=>{let a=revised({...x,capture:v}).adj;return row(['<button id=cap'+v*100+' onclick="edit(\'t\',\'capture\','+v+',this.id)">'+pct(v)+'</button>',signed(a.d),signed(a.o),signed(a.n)],v==x.capture)}).join(''))+
+ '<p class=note>Against a fully retained sale, this alternative removes '+money(y.d)+' of local dealer contribution, '+money(y.o)+' of manufacturing contribution and '+money(y.n)+' of finance contribution from the benchmark. These are not payments to the service provider.</p><p class=muted>Eight-year contribution changes at unchanged service terms. Only the conventional alternative changes across rows.</p><p>At the minimum annual dealer payment of '+money(dealerMin,2)+', the required fee is '+money(feeMin,2)+' or more against a farm ceiling of '+money(feeMax,2)+'. '+(adj.n<0?'Finance still loses regardless of fee. ':'')+'Continuous test capped at $30,000 each for fee and dealer payment.</p><details><summary>What is additional?</summary>The reference farm spends $60,000 on refurbishment, then $40,000 on annual repairs and $7,000 on annual downtime for three years before replacement. The original $20,000 is a constructed annual benefit. Count only extra output or costs genuinely avoided beyond the repairs and downtime already counted. At zero there is no incremental benefit. The manufacturer funds delivery and dealer compensation. The reference replacement case stays fixed. Positive tests do not imply consent, authority or operational readiness.</details>'
+}
+function perspective(s){
+ let {k,p,h,t,r}=s,v=''
+ if(k=='terms'){let y=revised(t),key='fdon'[people(k).indexOf(p)];v=(key=='f'?'Against the better alternative · '+farmLabel(y)+' · ':'Against conventional business · ')+signed(y.adj[key])+'. '+(key=='f'?'Benefit needed each year '+money(y.benefitFloor,2):'Conventional contribution assumed unavailable '+money(y[key]))}
+ if(k=='renewal'){let y=revised(r);v=({Farmer:'Peak borrowing '+money(y.c.peak)+' → '+money(y.v.peak),Dealer:'Trade holding time 90 → 45 days. Contribution '+signed(y.raw.d),Manufacturer:'One fewer new unit. Contribution '+signed(y.raw.o),Financier:'Peak draw '+money(y.v.peak)+'. Contribution '+signed(y.raw.n)})[p]}
+ if(k=='harvest'){let u=evalA(h.plan,h);v=p=='Farmer'?fmt(u.on,1)+' acres on time. Collective bill with delay '+money(u.farmer):p=='Contractor'?'Surplus '+signed(u.provider)+' with '+money(u.capital)+' committed':'Used sets committed to the contract · '+u.fleet}
+ return (v?'<p><b>'+v+'</b></p>':'')+'<p>'+research[k][4][p]+'</p>'
+}
+
+function farmTest(deferPV,factor,benefit,fee){
+ const best=Math.max(0,deferPV),gap=best-deferPV
+ const packagePV=deferPV+(benefit-fee)*factor
+ return {best,packagePV,gain:packagePV-best,ceiling:benefit-gap/factor,required:fee+gap/factor}
+}
+function farmLabel(y){return y.adj.f===0?'indifferent':y.adj.f>0?'better off':'worse off'}
+function serviceVerdict(x,y){
+ const ok=Object.values(y.adj).every(v=>v>=0)
+ const title=ok?(y.adj.f===0?'The farm is indifferent. The other tests pass.':'The farm gains and the other tests pass.'):(y.bounded?'This offer falls short. Other terms could work.':'No common offer within these limits')
+ const comparison=y.adj.f===0?'The farm gains nothing extra from adding service.':'The farm is '+money(Math.abs(y.adj.f))+' '+farmLabel(y)+' than with its better alternative.'
+ const business={rival:'conventional sales, trades and financing',legacy:'conventional manufacturing and financing business',branch:'the local dealer’s conventional business',bank:'conventional financing',trade:'conventional new-machine sales and financing'}[x.channel]
+ const assumption='This verdict assumes '+Math.round(x.capture*100)+'% of '+business+' would otherwise move elsewhere. '
+ return result(ok?title+' '+assumption:title,(ok?'':assumption)+comparison+' At this fee, the farm needs '+money(y.benefitFloor)+' of extra annual benefit to break even. Service benefit less delivery cost has a present value of '+signed(y.netService)+'. Fees and dealer payments transfer income.')
+}
+
+const $=id=>document.getElementById(id),log=[],modal=$('modal'),keys=['repair','choice','practice','retrofit','renewal','terms','harvest']
+let pos=-1
+const now=()=>log[pos],people=k=>Object.keys(research[k][4]),nameOf=p=>names[plans.indexOf(p)]
+const initial={choice:0,repair:0,flags:{retrofit:0,practice:0},retrofit:0,practice:0,k:'home',h:{...abase},r:{...bbase,path:'base'},t:{...bbase,channel:'rival',capture:.6,benefit:20000,charge:20000,cost:12000,dealerPay:9000},p:'Farmer'}
+function routes(s){
+ let {k,p,h,r,t}=s,u=evalA(h.plan,h),v=revised(r),w=revised(t),list=[],seen=new Set()
+ for(let i=s.parent;i>=0&&log[i].k!='home';i=log[i].parent)seen.add(log[i].k)
+ function add(to,why){if(!list.some(x=>x[0]==to))list.push([to,why])}
+ if(k=='choice'){
+ if(s.choice==1)add('practice','A longer horizon may change the practice itself. Who could help fund a transition?')
+ if(s.choice==2)add('renewal','What does keeping the current asset do to sales and borrowing?')
+ if(s.choice==3)add('practice','A different practice may require a buyer as well as better advice.')
+ if(p=='Manufacturer')add('terms','Which sales would have occurred anyway?')
+ add('retrofit','A used platform can put a justified upgrade within reach.')
+ add('repair','Deferral depends on keeping existing equipment working.')
+ }else if(k=='repair'){
+ if(s.repair==3)add('harvest','Compare the pressure of coincident deadlines on another shared resource.')
+ if(s.repair==2)add('retrofit','Keeping the asset usable may open an upgrade opportunity.')
+ if(s.repair==1)add('choice','Independent specialists can influence investment choices too.')
+ if(p=='Dealer')add('terms','Can payment support dealer participation? The illustration does not price a workshop guarantee.')
+ add('renewal','What if reliable repair lets a customer defer replacement?')
+ add('choice','When might a better choice reduce sales?')
+ }else if(k=='harvest'){
+ if(p=='Manufacturer')add('renewal','A shared used machine tells us little about displaced sales. Examine a specified replacement schedule.')
+ if(p=='Contractor'&&u.hard)add('terms','Compare the cost of readiness with what a customer can pay.')
+ if(!u.hard)add('practice','A missed date matters twice if completing the work also qualifies a farm for payment.')
+ else if(!u.financial)add('renewal','A high service floor makes the cost of keeping an existing machine consequential.')
+ else if(!u.selected)add('terms','There is room to change price. What happens when a deal must also support a dealer and lender?')
+ else add('retrofit','Access can avoid a purchase. Compatibility can also give a farmer a reason to buy used.')
+ if(h.plan.includes('reserve'))add('repair','A reservation buys access only if someone can keep resources ready.')
+ if(p=='Contractor')add('terms','A service fee has to fund the ability to perform.')
+ if(u.financial&&!u.hard)add('terms','Commercial overlap has not secured delivery. What obligations would another deal leave open?')
+ add('renewal','What would the owner spend to keep a machine available?')
+ add('practice','A separate payer can change which work is worthwhile.')
+ }else if(k=='renewal'){
+ if(p=='Dealer')add('repair','What sustains the workshop while purchases are delayed?')
+ if(p=='Manufacturer')add('retrofit','Can an upgrade reach a customer outside the new sales market?')
+ if(p=='Farmer'&&r.path=='discount')add('choice','A different purchase price has shifted the balance. Which activity justifies the investment?')
+ if(p=='Financier')add('terms','Test the assumption that the lender would have financed both purchases.')
+ if(v.raw.f<0)add('harvest','Expensive ownership raises a different question. Could a farm buy timely access?')
+ else add('terms','The farm gains. Can a service agreement address the other participants’ shortfalls at reference costs?')
+ add('retrofit','Longer service can mean doing different work on the same asset.')
+ add('terms','Compare a separate reference deal with service income.')
+ }else if(k=='terms'){
+ if(w.adj.f<0)add('renewal','The fee consumes more than the service adds. What does the farm gain by deferring on its own?')
+ if(w.adj.f===0&&p=='Farmer')add('choice','The farm is indifferent on price. Could it decline the service without losing capability?')
+ if(t.channel=='branch')add('repair','When a sale moves within the network, which local capability still earns its keep?')
+ if(t.channel=='rival'||t.channel=='trade')add('retrofit','Would a compatible used machine keep the customer even if the new sale leaves?')
+ if(t.benefit===0)add('choice','If no extra work is valuable, could the farm simply keep its current method?')
+ if(p=='Financier')add('renewal','Check the actual timing of advances behind the financing comparison.')
+ if(p=='Dealer')add('retrofit','What work and training would a dealer actually supply?')
+ if(w.adj.f<0)add('practice','Would another party have a reason to fund the work?')
+ else if(w.bounded&&Object.values(w.adj).some(n=>n<0))add('practice','Room for different terms remains. What evidence would justify paying for work?')
+ else if(Object.values(w.adj).every(n=>n>=0))add('harvest','Passing these tests leaves the delivery promise untested. Examine a separate deadline problem.')
+ else add('renewal','Trace the missing contribution to the timing of replacement and finance.')
+ add('practice','Who could verify that the extra work was performed?')
+ add('renewal','Inspect the underlying replacement choices in their own setting.')
+ }else if(k=='retrofit'){
+ if(s.flags.retrofit)add('repair','Compatibility without local support leaves the owner exposed.')
+ if(s.retrofit==1)add('harvest','A scarce workshop slot has a parallel in competing harvest windows.')
+ if(s.retrofit==2)add('choice','Compare immediate savings with later weed pressure.')
+ if(s.retrofit==2)add('practice','A field record can inform a treatment decision. Can it also justify payment?')
+ if(p=='Manufacturer')add('terms','Was the factory sale ever available to lose?')
+ if(p=='Dealer')add('harvest','Installation slots, like harvest slots, may be needed simultaneously.')
+ add('renewal','Test ordinary life extension separately from adding a capability.')
+ add('practice','Who might pay for a new use of the machinery?')
+ }else{
+ if(s.flags.practice)add('choice','If a commitment fails to change the work, which intervention is worth buying?')
+ if(s.practice==1)add('harvest','Test competing deadlines in a separate combining case. No cover-crop capacity is inferred.')
+ if(s.practice==2)add('renewal','See how a smaller initial outlay can coexist with a larger loan in a separate financing case.')
+ if(s.practice==3)add('retrofit','What else must a field record establish before it changes a productive choice?')
+ if(p=='Payer')add('terms','Distinguish gross benefit from the transfer that funds a service.')
+ if(p=='Dealer')add('retrofit','Compare support for records with physical installation.')
+ add('harvest','Eligibility cannot put machinery in the field on time.')
+ add('terms','Can a payment cover a provider’s costs while leaving the farm better off?')
+ }
+ return [list[0],list.slice(1).find(x=>!seen.has(x[0]))||list[1]]
+}
+function push(s,why='',focus=''){
+ s={...s,parent:pos,why};s.links=s.k=='home'?[]:routes(s);log.push(s);pos=log.length-1;remember();render(focus)
+}
+function visit(k,why=''){modal.close();const s=now()||initial;push({...s,k,p:k!='home'&&people(k).includes(s.p)?s.p:'Farmer'},why)}
+function edit(g,key,value,id){let s=now();push({...s,[g]:{...s[g],[key]:value}},s.why,id)}
+function restore(j){if(j<0)return;modal.close();pos=j;remember();render()}
+function select(g,key,title,values,display=x=>x){
+ let id=g+key;return '<label>'+title+'<select id="'+id+'" onchange="edit(\''+g+'\',\''+key+'\','+(typeof values[0]=='number'?'+':'')+'this.value,this.id)">'+values.map(x=>'<option value="'+x+'" '+(now()[g][key]===x?'selected':'')+'>'+display(x)+'</option>').join('')+'</select></label>'
+}
+const grid=(...arr)=>'<div class=numbers>'+arr.map(([l,v])=>'<div>'+l+'<b>'+v+'</b></div>').join('')+'</div>'
+const result=(title,body)=>'<div class=result><h2>'+title+'</h2>'+body+'</div>'
+const table=(labels,rows)=>'<div class=scroll tabindex=0><table><thead><tr>'+labels.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'
+const row=(arr,active=false)=>'<tr class="'+(active?'active':'')+'">'+arr.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+function preset(i){push({...now(),h:{...abase,...[{}, {window:'compressed'}, {weather:.8,plan:'shared_reserve'}][i]}})}
+function harvest(h){
+ let u=evalA(h.plan,h),diff=u.comp.farmer-u.farmer
+ let title=u.ceiling==null?'The work is incomplete':!u.hard?(u.financial?'Prices overlap. Deadlines fail.':'Late work and no common rate'):!u.financial?'On time, but too costly':u.selected?'On time and within both limits':'Another rate could work'
+ let perFee=u.fee/u.done
+ let why=u.ceiling==null?'A lower bill for fewer acres cannot establish savings. Gross crop exposure of '+money(u.exposure)+' is separate from loss.':(u.financial?'The contractor needs at least '+money(u.min+u.fee/u.done,2)+' per acre. The farms can pay up to '+money(u.ceiling+u.fee/u.done,2)+'.':'The contractor needs '+money(u.min+u.fee/u.done,2)+' per acre, above the farms’ '+money(u.ceiling+u.fee/u.done,2)+' limit.')+' At '+money(h.rate+perFee,2)+', farms '+(diff>=0?'save ':'pay an extra ')+money(Math.abs(diff))+' together versus '+nameOf(h.comparator).toLowerCase()+'.'
+ if(u.financial)why+=' The chosen rate '+(u.selected?'fits both limits.':'falls outside the interval.')
+ return  result(title,why+(u.fee?' All-in prices include the $10,000 reserve fee.':'')+'<div class=strip><i style="width:'+u.on/30+'%"></i><em style="width:'+Math.max(0,u.done-u.on)/30+'%"></em></div>'+grid(['On time · acres',fmt(u.on,1)],['Late · acres',fmt(u.done-u.on,1)],['Unfinished · acres',fmt(u.unfinished,1)]))+
+ '<div class=buttons><button onclick="preset(0)">Staggered</button><button onclick="preset(1)">Same deadline</button><button onclick="preset(2)">Wet with reserve</button></div>'+
+'<div class=options>'+select('h','window','Three-week windows',['staggered','compressed'],x=>x=='compressed'?'All start week 2':'Starts in weeks 1–4')+select('h','weather','Workable days',[1,.8,.6],x=>x*100+'% of profile')+select('h','comparator','Farm alternative',plans.slice(0,2),nameOf)+'</div><div class=options>'+select('h','plan','Contract',plans.slice(2),nameOf)+select('h','rate','Rate per delivered acre',[46.05,55,65],x=>money(x,2))+select('h','loss','Delay / overdue acre-week',[0,12,18.396,30],x=>money(x,x===18.396?3:0))+'</div>'+
+ grid(['Farm cost incl. delay',money(u.farmer)],['Contractor surplus',money(u.provider)],['Overdue acre-weeks',fmt(u.late,1)])+
+ '<h3>Change the promise</h3><p class=muted>Choose a row to examine it at the same rate. Costs cover all farms before terminal risk. Table limits include any fee per delivered acre. Selected contract bills '+money(h.rate,2)+'/acre plus '+money(u.fee)+' fixed, equivalent to '+money(h.rate+u.fee/u.done,2)+'/acre before delay.</p>'+
+ table(['Arrangement','On time¹','Farm cost','All-in floor','All-in ceiling'],[h.comparator,...plans.slice(2)].map((x,i)=>{let z=evalA(x,h);return row([i?'<button id=plan'+i+' onclick="edit(\'h\',\'plan\',\''+x+'\',this.id)">'+nameOf(x)+'</button>':nameOf(x),fmt(z.on,1),money(z.farmer),money(z.owned?null:z.min+z.fee/z.done,2),money(z.ceiling==null?null:z.ceiling+z.fee/z.done,2)],x==h.plan)}).join(''))+
+ '<p class=muted>¹ Acres by deadline. A reserve joins at the deadline or proactively from release. Both add a $10,000 farm fee. No ceiling for unfinished work. Limits use unrounded values.</p><details><summary>Capital, dispatch and delay</summary>Shared capital '+money(u.capital)+' before contracted reserve. '+fmt(u.res,1)+' backup acres. Each week overdue acres accumulate another '+money(h.loss,h.loss===18.396?3:0)+' each, here '+money(u.delay)+' in total. Unfinished acres carry $876 each in gross exposure. Existing ownership has no modelled purchase requirement. Four used sets require $1.22m. Prices compare collective costs, without guaranteeing individual savings.</details>'
+}
+function lifeView(s){
+ let deal=s.k=='terms',x=deal?s.t:s.r,{raw,adj,c,v,netService,threshold}=revised(x),vals=deal?adj:raw,scale=Math.max(...Object.values(vals).map(Math.abs),1)
+ let fields=deal?'':select('r','path','Purchase and resale basis',Object.keys(paths),k=>paths[k])+
+ select('r','refurb','Refurbish now',[30000,60000,90000],v=>money(v))+select('r','oldrepair','Old repairs / year',[25000,40000,55000],v=>money(v))+select('r','downtime','Lost time / year',[0,7000,20000],v=>money(v))
+ let chart=Object.entries(vals).map(([key,value],i)=>{let w=Math.abs(value)*50/scale;return row([people(s.k)[i],'<div class=line><i style="background:'+(value<0?'#ba623f':'#348268')+';width:'+w+'%;left:'+(value<0?50-w:50)+'%"></i></div>','<b class='+(value<0?'neg':'pos')+'>'+signed(value)+'</b>'],people(s.k)[i]==s.p)}).join('')
+ let extra=deal?'':'The farmer '+(raw.f>=0?'saves ':'spends an extra ')+money(Math.abs(raw.f))+' in present terms. Initial equity outlay moves from '+money(-c.initial)+' to '+money(-v.initial)+', but peak borrowing rises from '+money(c.peak)+' to '+money(v.peak)+'.'
+ return (deal?offer(x,revised(x)):result(raw.f<0?'Delay costs the farm more':'The farm gains. Who gives up income?',extra)+'<div class=options>'+fields+'</div><p class=muted>Original values use a fixed $724,951 list benchmark for later trades and residuals, distinct from the paid price. The rising-price test moves purchases from $600,000 to $724,951 by year 5. The common $600,000 test also resets the residual benchmark. Terminal credits are asset values, not confirmed sales.</p>')+
+ (deal?'<h3>What changes for each participant?</h3><p class=muted>Farm versus its better alternative. Others versus their stated conventional business. Their best available alternatives remain unknown. Eight-year present values in USD at 8%.</p>':'<h3>Refurbish now vs replace now</h3><p class=muted>Eight-year change · USD present value at 8% · positive favours deferral</p>')+table(['Participant','← Loss　　　 Gain →','Change'],chart)+
+ (deal?'':
+ '<p class=note>Replace now and again in year 5, or refurbish and buy once in year 3. The dealer trades less often. Repair and parts income partly offset forgone sales.</p>'+grid(['Equity cash PV change',signed(v.e-c.e)],['Year 8 value · replace',money(c.terminal)],['Year 8 value · defer',money(v.terminal)])+'<details><summary>Annual cash flows · before discounting</summary>Cash to the farm after borrowing, repayments and terminal credit. Draws shown separately.'+table(['Year','Replace','Defer','Draw · replace','Draw · defer'],v.rows.map((y,i)=>row([i,money(c.rows[i].e),money(y.e),money(c.rows[i].draw),money(y.draw)])).join(''))+'</details>')+
+ '<p class=muted>Farmer bar measures economic value before financing. Other bars measure contribution. Do not sum these as system welfare. Positive figures establish neither willingness nor delivery capability.</p>'
+}
+function summary(s){
+ let {k,h,r,t,p}=s
+ if(k=='home')return 'Research overview'
+ let label=research[k][0]+' · '+p+' · '
+ if(k=='harvest'){let u=evalA(h.plan,h);return label+money(h.loss,h.loss===18.396?3:0)+'/late acre-week · '+nameOf(h.plan)+' vs '+nameOf(h.comparator)+', '+h.window+', '+h.weather*100+'% days, '+money(h.rate+u.fee/u.done,2)+'/acre all-in. '+fmt(u.on,1)+' acres on time. '+(u.ceiling==null?'Incomplete.':'Floor '+money(u.min+u.fee/u.done,2)+', ceiling '+money(u.ceiling+u.fee/u.done,2)+'. '+(u.selected?'Selected rate fits.':u.financial?'Another rate fits.':'No overlap.'))}
+ if(stories[k])return label+(tests[k]?['Enabling · ','Constraint · '][s.flags[k]]:'')+probes[k][s[k]][1]+' · '+research[k][4][p]
+ let deal=k=='terms',x=deal?t:r,y=revised(x)
+ return label+(deal?channels[t.channel][0]+' · benefit '+money(t.benefit)+' · share '+pct(t.capture)+', fee / cost / dealer net '+[t.charge,t.cost,t.dealerPay].join(' / '):paths[r.path]+' · refurbishment / repair / downtime '+[r.refurb,r.oldrepair,r.downtime].join(' / '))+(deal?'. Farm versus best alternative ('+farmLabel(y)+'), others versus conventional. PV changes ':'. PV changes ')+Object.values(deal?y.adj:y.raw).map((v,i)=>people(k)[i]+' '+signed(v)).join(', ')
+}
+function panel(title,body){modal.innerHTML='<div class=flex><h2>'+title+'</h2><button onclick="modal.close()">Close ×</button></div>'+body;modal.showModal();modal.scrollTop=0}
+function menu(){panel('Choose a question',keys.map(k=>'<p><button onclick="visit(\''+k+'\')">'+research[k][1]+' →</button></p>').join('')+'Settings stay with each examination during this session.')}
+function trail(brief=false){
+ let nodes=log.map((s,i)=>'<div class=tree><button aria-pressed="'+(pos==i)+'" onclick="restore('+i+')"><small>#'+i+(pos==i?' · here':'')+(i?'　from #'+s.parent:'')+'</small><br>'+summary(s)+'</button>')
+ for(let i=nodes.length-1;i>0;i--)nodes[log[i].parent]+=nodes[i]+'</div>'
+ let path=[];for(let i=pos;i>=0;i=log[i].parent)path.unshift('<article>'+summary(log[i])+'</article>')
+ panel(brief?'This branch':'Exploration map','<button onclick="trail('+!brief+')">'+(brief?'Show all branches':'Summarise this branch')+'</button><p class=muted>'+(brief?'Comparisons encountered · illustrative USD · no inference of agreement.':'Select a state to restore it. Earlier branches stay available until the tab reloads.')+'</p>'+(brief?path.join(''):nodes[0]+'</div>'))
+}
+function render(focus){
+ let s=now(),{k,p}=s,stage=$('stage');$('prev').disabled=pos==0
+ if(k=='home'){
+ stage.innerHTML=$('opening').innerHTML
+ $('entries').innerHTML=['repair','choice','practice'].map((key,i)=>'<button class=card onclick="visit(\''+key+'\')"><small>0'+(i+1)+' / '+['Better execution','Better productive choices','Additional practicable activities'][i]+'</small><b>'+openings[i][0]+'</b><span>'+openings[i][1]+'</span><i>Explore →</i></button>').join('')
+ }else{
+ let [label,q,intro,basis,lenses]=research[k],prior=log[s.parent].links
+ let side='<small>Whose concern?</small><div class=buttons>'+people(k).map((v,i)=>'<button id=lens'+i+' aria-pressed="'+(v==p)+'" onclick="push({...now(),p:\''+v+'\'},now().why,this.id)">'+v+'</button>').join('')+'</div>'+perspective(s)+'<h3>Where this leads</h3>'+s.links.map(([to,why],i)=>{let old=prior.some(y=>y[0]==to);return '<button class="card '+(old?'':'new')+'" onclick="visit(now().links['+i+'][0],now().links['+i+'][1])"><small>'+(prior.length?old?'Still relevant':'New here':'Follow the question')+' ↗</small><b>'+research[to][1]+'</b><span>'+why+'</span></button>'}).join('')+'<p class=muted>Perspectives highlight different stakes without changing the underlying case. Separate cases keep their own settings.</p>'
+ stage.innerHTML='<div class=flex><small>'+label+' / '+(stories[k]?'Edition 1.2 · cases & new interpretation':k=='terms'?'Constructed service comparison · USD':'Constructed comparison · USD')+'</small><button onclick="panel(\'Evidence & limits\',research[now().k][3])">Evidence & limits</button></div>'+(s.why?'<div class=backline>↳ '+s.why+'</div>':'')+'<h1>'+q+'</h1><p class=sub>'+intro+'</p><button class=jump onclick="$(\'roles\').scrollIntoView()">Perspectives & next questions ↓</button><div class=work><section class=paper>'+(k=='harvest'?harvest(s.h):stories[k]?inquiry(s)+consequence(s):lifeView(s)+(k=='renewal'?compare(s):''))+'<p class=muted>Could Deere supply one capability, organise the work, finance it or leave it to others? Each role needs its own return and authority.</p></section><aside id=roles>'+side+nextStudy(s)+'</aside></div>'
+ }
+ if(s.k!='home')document.querySelector('h1').tabIndex=-1
+ if(focus&&$(focus))$(focus).focus({preventScroll:true});else {window.scrollTo(0,0);document.querySelector('h1').focus({preventScroll:true})}
+}
+const pageToken=Date.now()
+function remember(){try{history[pos===0?'replaceState':'pushState']({pageToken,pos},'')}catch(e){}}
+window.onpopstate=e=>{if(e.state?.pageToken===pageToken&&log[e.state.pos]){modal.close();pos=e.state.pos;render()}}
+visit('home')
+
+</script></html>

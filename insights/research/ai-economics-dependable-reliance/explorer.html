@@ -1,0 +1,373 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AI and the Economics of Dependable Reliance · Epistamate</title>
+<style>
+*{box-sizing:border-box}body{--sea:#83ebd4;--gold:#ffda96;--line:#ffffff26;--mist:#c0cedb;margin:0;background:#0c192b;color:#f5f7fa;font:16px/1.43 system-ui,sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column;color-scheme:dark}header,nav,.row,.bar,.roles,footer{display:flex;align-items:center;gap:8px}.row,nav{flex-wrap:wrap}header,.spread,.bar{justify-content:space-between}header{padding:9px 3vw;border-bottom:1px solid var(--line)}strong{font:23px Georgia}strong:before{content:'◈ ';color:var(--sea)}button,a,summary,select{background:transparent;border:none;font:600 14px/1.3 system-ui;color:inherit;cursor:pointer;text-decoration:none;padding:10px;border-radius:7px}select,option{background:#22354b}button:hover,a:hover,summary:hover{background:#ffffff16}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--gold);outline-offset:1px}button[aria-pressed=true],.primary{background:var(--sea);color:#092932}.primary{font-size:16px;padding:15px 22px}.primary:hover{background:#cbffef}h1,h2,h3,p{margin:0 0 12px}h1,h2,h3{font:normal clamp(26px,2.4vw,42px)/1.09 Georgia;letter-spacing:-.02em}h2{font-size:clamp(25px,2vw,34px);color:var(--gold)}h3{font-size:22px}small{display:block;text-transform:uppercase;letter-spacing:.13em;color:var(--sea);font:700 11px/1.5 system-ui}.muted,#limit,#context{font-size:14px;color:var(--mist)}main{min-height:0;flex:1;display:flex;flex-direction:column;background:radial-gradient(ellipse at 30% 42%,#173b4b,transparent 60%),#0c192b}
+[hidden]{display:none!important}#welcome{overflow:auto;margin:auto;width:100%;padding:4vw}.cover{max-width:1240px;margin:auto;display:grid;grid-template-columns:1.08fr 1fr;gap:6%;align-items:center}.cover h1{font-size:clamp(42px,4.6vw,78px);margin:16px 0}.lead{font:24px/1.3 Georgia;color:var(--gold)}.ink{border:1px solid var(--line);padding:6%;border-radius:22px;background:#0d2336}.ink svg{width:100%;margin:18px 0}
+#room{min-height:0;display:flex;flex-direction:column;flex:1}.bar,footer{padding:9px 3vw;border-bottom:1px solid var(--line);background:#101f33}.roles{position:relative;border:1px solid var(--line);border-radius:10px;padding:3px;gap:0}.roles:before{content:'';position:absolute;inset:3px 50% 3px 3px;background:var(--sea);border-radius:7px;transition:transform .3s}.right .roles:before{transform:translateX(100%);background:var(--gold)}.roles button{flex:1;z-index:1;min-width:150px;background:none}#room .roles button[aria-pressed=true]{background:none;color:#082536}
+#field{overflow:auto;min-height:0;flex:1;display:flex;flex-direction:column;scrollbar-width:thin}#content{margin:auto;width:min(1400px,100%);padding:2vh 3vw}.columns{display:grid;grid-template-columns:1.1fr 1fr;gap:4%;align-items:center}#context{margin-bottom:10px;border-left:2px solid var(--sea);padding-left:10px}#opening{color:#d9e6ed}#art{background:radial-gradient(ellipse at 20% 50%,#59efcf15,transparent 66%),radial-gradient(#92bec326 1px,transparent 1px);background-size:auto,16px 16px;border-radius:14px;padding:10px 0}.right #art{background-position:12vw 0,0 0}#art svg{display:block;width:100%;max-height:174px}.focus0,.focus1{transition:opacity .25s,fill .25s}.focus0{fill:var(--sea)}.focus1{fill:var(--gold)}.right .focus0,#room:not(.right) .focus1{fill:#263b50}.right .txt1,#room:not(.right) .txt0{fill:#092536}
+#prompt{font-size:17px;color:var(--sea);margin:8px 0}.right #prompt{color:var(--gold)}#general{font:21px/1.25 Georgia;color:white}#analogy{padding:7px 0;color:var(--mist);text-decoration:underline;text-underline-offset:4px}
+.choices,.choice2{margin:8px 0 14px}.choices button,.choice2 button{border:1px solid #79909c}.metric{font:28px Georgia;color:var(--sea)}#limit{border-top:1px solid var(--line);padding-top:9px;margin-top:10px}#visual{font-size:14px}#visual p{margin:6px 0}input{display:block;width:100%}footer{border-top:1px solid var(--line);gap:16px}#paths{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1}.path{text-align:left;display:block;width:100%;padding:12px 16px;background:#1c3148;border:1px solid var(--line);font-weight:400}.path:hover{border-color:var(--sea)}.path b{display:block;margin-bottom:4px;font-size:16px}.path b:before{content:'↗ ';color:var(--sea)}.path span{color:var(--mist)}dialog{background:#11273b;color:white;border:1px solid #526675;border-radius:16px;width:min(760px,96%);max-height:90dvh;padding:20px}dialog::backdrop{background:#030e1dba;backdrop-filter:blur(6px)}dialog>.row{position:sticky;top:-20px;background:#11273b;padding:10px 0;z-index:2}dialog .path{margin:7px 0}.entry{display:grid;grid-template-columns:1fr 1fr;gap:8px}article{padding:12px 0}article h2{margin-top:10px}#short{display:none}
+@media(max-height:800px){#content{padding-block:12px}#art svg{max-height:135px}body{font-size:15px}}
+@media(max-width:850px){.cover,.columns{display:block}.ink{margin-top:22px}header{padding:5px 3vw;flex-wrap:wrap;gap:2px}nav{width:100%;gap:0;justify-content:space-between}nav button,nav a,.bar button{font-size:13px;padding:10px 5px}strong{font-size:18px}.bar{display:block;padding:5px 4vw}.bar>.row{justify-content:space-between}.bar small{letter-spacing:.06em}.roles button{min-width:0}.roles{margin-bottom:3px}#content{padding:14px 4vw}#art{padding:0}#art svg{max-height:115px}#general{font-size:19px}#prompt{font-size:15px}.choices button,.choice2 button{font-size:13px;padding:9px 7px}.choices,.choice2{gap:6px}footer{padding:8px 3vw}footer>small,#paths span,#opening{display:none}#short{display:block;color:var(--mist);margin:5px 0 10px}#paths{gap:6px}.path{padding:9px}#paths b{font-size:14px}.entry{display:block}dialog{padding:12px}dialog>.row{top:-12px}#welcome{padding:6vw}.cover h1{font-size:40px}.lead{font-size:21px}#analogy{padding:6px 0}h1{margin-bottom:6px}#context{font-size:13px}#result{margin-bottom:6px}#reveal{display:none}}
+@media(max-height:520px){header strong,footer>small,#paths span{display:none}header,.bar,footer{padding-block:1px}.bar{display:flex}.roles{flex:1}#paths b{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#title:focus{outline:none}#title{font-size:clamp(26px,2.7vw,44px)}#room .roles button:hover{box-shadow:inset 0 0 0 1px var(--sea)}
+@media(max-width:850px){#field{font-size:14px}#prompt{font-size:14px;margin:4px 0}#art svg{max-height:87px}#general{font-size:17px}#analogy{font-size:13px}#content{padding:10px 4vw}#title{font-size:23px}#result{font-size:22px}#short{margin-bottom:3px}.choices{margin:4px 0 8px}.bar>.row{flex-wrap:nowrap}#context{font-size:12px}.roles button{min-height:35px}#tag{max-width:55%}}
+#room{position:relative}#more{position:static;align-self:center;margin:2px;flex:none;background:#29475d;box-shadow:0 0 0 1px #739ab2;font-size:12px;padding:5px 9px}
+body{--sea:#125e54;--gold:#9b4121;--mist:#4e5d60;--line:#d7d3c6;background:#faf8f2;color:#202f33;color-scheme:light}main{background:radial-gradient(ellipse at 22% 30%,#f3efe3,transparent 67%),#fcfbf7}header,.bar,footer,dialog,dialog>.row,select,option{background:#fffdf8;color:#213638}header{padding-block:6px}strong{letter-spacing:-.03em}button:hover,a:hover,summary:hover{background:#ebe8dc}.path,.path span,#opening,#general{color:#223438}.path{background:white}.path span{color:#475956}.primary,button[aria-pressed=true],#room .roles button[aria-pressed=true]{color:white}.primary:hover{background:#0d443e}.choices button,.choice2 button{border-color:#bdb9ad}.right .roles:before{background:#a04726}.right #prompt{color:#8a371b}.ink{background:#164c48;color:white;border:none}.ink small,.ink .muted{color:#e0efe5}.cover h1{font-size:clamp(37px,3.9vw,62px)}.cover{gap:5%}.cover .lead{font-size:22px}.cover p{margin-bottom:11px}#welcome{padding:2vw 4vw}.starters{display:grid;gap:0;margin:12px 0;border-top:1px solid var(--line)}.starters button{text-align:left;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;color:#11594f;font:19px Georgia}.starters button:before{content:'↗  ';color:#a04726}.roles:before{transition:transform .24s}.metric{color:#0b5c51}.path b:before{color:#a04726}#paths .path{border-left:3px solid #a4b4aa}#paths .fresh{border-left-color:#b2512b;background:#fff1df}#paths small{color:#795130;letter-spacing:.07em;margin-bottom:3px}#paths b{font-family:Georgia;font-weight:normal;font-size:20px}#paths span{font-size:14px}#context{font-size:13px}#limit{color:#5d4a38}#more{color:white}#room #art{background:#fffdf8;border:1px solid #d7d3c6;padding:12px;margin:10px 0;border-radius:12px}.actors{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actors button{text-align:left;padding:10px;border:1px solid var(--line);color:#294344;background:#f9f7f1}.actors button[aria-pressed=true]{background:#e2f1eb;border-color:#146055;color:#11574c}.actors #actor1[aria-pressed=true]{background:#f9e6d9;color:#863619;border-color:#a44b25}.actors em{display:block;font:normal 14px/1.35 system-ui;margin-top:4px}.actors button:before{content:'○ ';font-size:14px}.actors button[aria-pressed=true]:before{content:'● '}.relation{font:17px Georgia;text-align:center;margin:12px 0 0;color:#314b46}.relation b{font:600 14px system-ui;color:#853817}.chain{display:flex;align-items:center;justify-content:center;gap:10px}.chain>span{flex:1;white-space:pre-line}.chain>span+span:before{content:'→ ';color:#a44b25}.claim{display:grid;grid-template-columns:1fr 75px 1fr;align-items:center}.claim svg{width:100%;height:62px}.money{display:flex;justify-content:space-evenly;gap:8px}.money span{border-bottom:3px solid #126252;padding:5px}.money span:last-child{border-color:#ad512c}#general{font-size:21px}#prompt{font-size:16px}.bar small{color:#68432a}#content{padding-block:1.5vh}.entry{gap:4px}dialog{border-color:var(--line);max-width:96vw}dialog.mapOpen{width:min(960px,96vw)}.tabs{display:flex;gap:5px;flex-wrap:wrap}.tabs button{padding:8px}.tree,.tree ul{list-style:none;padding:0;margin:0}.tree ul{position:relative;margin-left:15px;padding-left:19px}.tree ul:before{content:'';position:absolute;left:0;top:0;bottom:0;border-left:2px solid #a9beb5}.tree li{position:relative;padding-top:6px;min-width:220px}.tree ul li:before{content:'→';color:#316859;position:absolute;left:-19px;top:20px}.tree ul li:last-child:after{content:'';position:absolute;left:-20px;top:36px;bottom:0;width:4px;background:#fffdf8}.branches{overflow:auto;padding:4px;max-height:55vh}.tree .path{margin:0;padding:9px}.tree .path b:before{content:''}.tree .path[aria-current=true],article [aria-current=true]{background:#e1f0e9;border:2px solid #126353}.tree .path small{color:#854528}.tree details{margin:2px 0;font-size:14px}.tree summary{padding:5px;color:#496663}.tree details p{margin:3px 10px}.tree .path span{font-size:13px}textarea{font:16px/1.45 system-ui;width:100%;height:54vh;padding:12px;background:#fffdf8;color:#183b37}#title{font-size:clamp(26px,2.4vw,38px)}.tabs button[aria-pressed=true]{background:#13574e}#paths{min-width:0}#paths .path{padding:10px 13px}
+@media(max-width:850px){#welcome{padding:5vw}.cover h1{font-size:36px}.starters button{font-size:17px}#paths b{font:600 13px/1.25 system-ui;margin:0}#paths small{font-size:10px}#paths .path{padding:7px}#title{font-size:22px}#general{font-size:17px}#prompt{font-size:14px;margin:6px 0}.actors button{padding:7px;font-size:13px}.actors em{font-size:13px}#room #art{padding:6px;margin:6px 0}.relation{font-size:15px;margin-top:6px}.relation b{font-size:13px}.claim svg{height:42px}nav button,nav a{font-size:12px;padding:9px 3px}.tabs button{padding:7px 5px;font-size:12px}#tools{max-width:79%}.tree ul{padding-left:14px;margin-left:6px}.tree ul li:before{left:-14px}dialog>.row{flex-wrap:nowrap}#context{font-size:12px}.bar>.row{gap:3px}.bar button{font-size:13px}.bar small{font-size:10px}#limit{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.roles:before{transition:none}}
+#room .choice2 button[aria-pressed=true],#room .choices button[aria-pressed=true]{background:#125e54;color:white}
+@media(max-width:850px){.columns{display:flex;flex-direction:column;align-items:stretch}.columns section:first-child{display:contents}#general{order:3;margin-top:9px}#analogy{order:4;text-align:left}#prompt{margin-bottom:10px}.bar small{font-size:11px}#paths small{letter-spacing:.04em}}
+#meaning,#answer{padding:8px 12px;background:#e5f0ea;border-left:3px solid #126252;margin:8px 0;font-size:15px}.right #meaning{background:#f7e9dc;border-color:#a84421}#answer{background:#fff3dc;border-color:#b47b20}#bridge{background:#e1eee7;color:#104a43;text-align:left;margin:6px 0}#bridge:hover{background:#c6e4d5}#ref{font-size:17px;padding:10px;margin:8px 0;background:white;color:#183431;border:1px solid #667a72}header strong small{display:inline;margin-left:9px}#tag{max-width:none}.bar{padding-block:1px}.bar>.row{width:100%;justify-content:space-between}.roles{display:none}#room .actors button:focus-visible{outline:3px solid #833411}#room .actors button:hover{border:1px solid #195b53}#visual{margin-top:7px}.starters{margin:5px 0}.starters button{padding:7px 0}#welcome{padding-block:14px}#paths .path{padding-block:8px}
+@media(max-width:850px){nav{gap:0}nav button,nav a{font-size:12px;padding:8px 2px}#meaning,#answer{font-size:14px}.bar>.row{flex-wrap:wrap}#tag{max-width:56%}#bridge{font-size:13px;padding:7px}#saving{font-size:10px}header strong{font-size:16px}#content{padding-top:6px}.bar button{padding-block:6px}.actors button{min-height:44px}}
+@media(max-height:730px) and (min-width:851px){#content{padding-block:6px}#context{margin-bottom:4px}#title{font-size:27px}#meaning{font-size:14px}#paths b{font-size:17px}.choices{margin:5px 0}.bar button{padding-block:5px}}
+@media(max-width:850px){header{position:relative}nav a{position:absolute;right:3vw;top:1px}nav{gap:1px}nav button{font-size:13px}header strong{padding-top:2px}#room .bar{display:flex}.bar .row{width:100%}#room #art{margin-block:4px}#tag{letter-spacing:.03em}}
+.flowline{display:grid;align-items:center;grid-template-columns:1fr 1fr 1fr;font:600 14px/1.22 system-ui}.flowline svg{width:100%;height:48px}#art .flowline b{display:block;margin-top:4px;font-size:13px}#art .flowline span{padding:2px}#art .flowline span:last-child{color:#874324}
+</style>
+<header><strong>Epistamate <small>Research Explorer</small></strong><nav><button id=prev onclick="back()">← Back</button><button onclick="go('home')">Overview</button><button onclick="choose()">Questions</button><button onclick="trail()">Trail</button><button onclick="trail('summary')">Summary</button><button onclick="reference()">Case Code<span id=saving hidden> · saved</span></button><a href="https://epistamate.com/insights/research/ai-economics-dependable-reliance/">Exit Explorer ↗</a></nav></header>
+<main><div id=welcome></div><div id=room hidden>
+<div class=bar><div class=row><small id=tag></small><button onclick="basis()">Case & evidence ↗</button></div></div>
+<div id=field tabindex=0 role=region aria-label="Explore this comparison"><div id=content>
+<div id=context></div><div class=columns><section>
+<h1 id=title tabindex=-1></h1><div id=opening></div><div id=short></div>
+<button id=bridge hidden onclick="follow(2)"></button><div id=art></div><p aria-live=polite id=prompt></p>
+<div id=general></div><button id=analogy onclick="elsewhere()"></button>
+</section><section>
+<small>Change the circumstances</small><div id=choices></div>
+<div aria-live=polite><h2 id=result></h2><div id=answer hidden></div><div id=reason></div></div><div id=meaning></div><div aria-live=polite id=visual></div><div id=limit></div>
+</section></div></div></div>
+<button id=more hidden onclick="$('#field').scrollBy(0,this.textContent.includes('↑')?-9999:$('#field').clientHeight*.65)">More below ↓</button><footer><small>Follow a<br>connection</small><div aria-live=polite id=paths></div></footer></div></main>
+<dialog aria-label="Explore further"><div class="row spread"><div id=tools></div><button onclick="modal.close()">Close ×</button></div><article></article></dialog>
+<script>
+const [R,T,P,Q]=[{"warning": {"label": "Early warning", "question": "Would two more weeks change our options?", "reference": "§8 · Exhibit 3 · [37]", "opening": "A wholesaler still delivers on time, but its replenishment arrangements are weakening. Your workshop needs motors by a fixed date. A replacement source takes four weeks to qualify and supply them. Assume immediate action, credible information and enough capacity.", "choices": [{"label": "Five weeks", "result": "One week to spare", "reason": "The ordinary route fits. You can also use that week to compare switching with helping the wholesaler recover. Waiting for the first missed delivery could remove both choices."}, {"label": "Three weeks", "result": "One week too late", "reason": "The ordinary route misses the deadline. A bridge supply, faster qualification, repair or a legitimate change to customer commitments might still work."}, {"label": "Four weeks", "result": "No margin for delay", "reason": "With immediate action the ordinary route just fits. Any further delay matters. This is an illustrative boundary of the published comparison."}], "questions": ["Which commitment has the earliest deadline? Count qualification, approvals and delivery.", "Which change in restocking or staff coverage would a customer need to hear about now?"], "limit": "Time alone cannot establish the value or reliability of a warning. A premature alarm can induce costly switching.", "evidence": "The 2019 and 2024 New Jersey utility orders preserved opportunities to review continued participation [13–15]. A review date does not ensure an alternative exists.", "links": {"disclosure": "An early warning depends on what the supplier has reason to share.", "fallback": "Check whether another buyer has already counted on your alternative."}, "predict": "With three weeks left, have we lost every option?", "reconsider": "Which route did you rule out? A conventional lead time says nothing about a bridge."}, "spare": {"label": "Outsourcing", "question": "Can we stop holding our own spare?", "reference": "§§1–2 · Exhibits 1–2 · [1, 3–5, 37]", "opening": "Six workshops each hold a motor. A wholesaler offers same-day dispatch. Imagine a month with no orders. Has the arrangement done anything of value?", "choices": [{"label": "Keep the spare", "result": "Local control has a price", "reason": "You can allocate your own compatible motor when needed. Capital and maintenance stay tied up. Ask whether removing obsolete stock would free resources anyway."}, {"label": "Rely on supply", "result": "Even an idle service can change investment", "reason": "A workshop can equip another repair bay or make a faster service promise before drawing a motor. Paying customers can help the wholesaler maintain stock. Count both parties’ costs and check the delivery terms."}, {"label": "Buy it back a year later", "result": "The old spare meets the old requirement", "reason": "If the new bay brought extra work, one motor may no longer protect today’s promises. Keeping selected critical spares alongside the service could help. The intervening gains may still justify the original decision."}], "questions": ["What would a missed dispatch prevent you from completing today?", "Who can allocate scarce stock, and which subscriptions cover the cost of maintaining it?"], "limit": "A dispatch commitment leaves transit and installation to examine. Compensation cannot operate the repair bay.", "evidence": "Metso reported 37% less customer inventory capital in five months at Harjavalta [3]. Auditing and removal of obsolete stock also changed. Supplier holdings and system savings remain unknown. Air New Zealand reported compensation alongside continuing disruption [4–5].", "links": {"fallback": "Several businesses may have chosen the same backup.", "price": "Someone still has to finance an available motor."}, "predict": "Does buying one motor back restore the old protection?", "reconsider": "Compare today’s workload with the one the original motor served."}, "fallback": {"label": "Shared capacity", "question": "Is our backup really independent?", "reference": "§7 · [1, 9, 34]", "opening": "Six workshops and their wholesaler each name the same nearby source. Assume one suitable motor is available there. Compare the calls on that stock.", "choices": [{"label": "One request", "result": "Sharing can work", "reason": "One urgent request could be covered if allocation rights, transport and compatibility align. A shared specialist can be economical when peaks differ."}, {"label": "Two together", "result": "One request must wait", "reason": "If both need a motor immediately and no substitute exists, one available unit cannot cover both. Seven recovery plans tell you little about allocation priority."}, {"label": "Separate stock", "result": "Look for the next common constraint", "reason": "Suppose each caller has a reserved motor. If both depend on one installation crew, test its availability too. This extension illustrates a possible dependency."}], "questions": ["Which competing claim has priority during a common disruption?", "Which commitments draw on the same depot, crew or carrier, even across different contracts?"], "limit": "Shared supply can outperform isolated holdings. These cases establish neither the likelihood of simultaneous demand nor an optimal stock level.", "evidence": "Section 7 distinguishes a shared source from independent capacity. The cited inventory model [34] and banking principles [9] do not measure these workshops.", "links": {"review": "A shared specialist can be the scarce resource too.", "warning": "Securing genuinely separate capacity takes time."}, "predict": "Do separate agreements guarantee separate capacity?", "reconsider": "Trace the physical resource behind each claim and ask who can allocate it."}, "disclosure": {"label": "Disclosure", "question": "Why might bad news arrive late?", "reference": "§9 · [20, 24, 36]", "opening": "The wholesaler sees weakening supplies. The workshop has quietly taken on faster repairs. Neither sees why a previously tolerable delay now matters.", "choices": [{"label": "Automatic penalty", "result": "Early disclosure may become costly", "reason": "If reporting a remediable issue always triggers punishment, the supplier may hesitate. Silence can consume the time needed to correct it."}, {"label": "Joint review", "result": "A different response becomes possible", "reason": "Share relevant lead times and exposure within lawful limits. Coordinated demand or financing a repair may preserve service. Withdrawal can still be necessary."}, {"label": "Everyone switches", "result": "A warning can change what happens next", "reason": "Customers chasing the same alternative can exhaust it. Lost revenue may also impair the original supplier’s recovery. Check who else will act."}], "questions": ["Which new customer promise changes the urgency of an apparently small delay?", "What can you disclose early enough for correction while protecting confidential information?"], "limit": "These are possible incentives. Disclosure duties and accountability still apply. No observed behaviour or penalty effect is estimated.", "evidence": "The information economics cited in [24] concerns specific risk-sharing conditions. The workshop application is a constructed comparison.", "links": {"warning": "Measure the option lost while news is withheld.", "price": "Can a qualified commitment remain commercially attractive?"}, "predict": "Will tougher terms always bring earlier news?", "reconsider": "Compare the incentive to report with the obligation to report."}, "price": {"label": "Supplier economics", "question": "Will customers pay for readiness?", "reference": "§§3, 6, 10 · [23, 31–33]", "opening": "Two suppliers achieved the same delivery record. One funds extra stock and qualified staff. The other offers a cheaper unconditional guarantee. What could change a buyer’s choice?", "choices": [{"label": "Pass certificate", "result": "Both may clear the minimum", "reason": "A certificate can answer a legitimate narrow question while hiding differences under simultaneous demand. Repeated assessments can share the same blind spot."}, {"label": "Test peak demand", "result": "The service limit becomes informative", "reason": "Check replenishment, competing claims and who can act on a late shift. A qualified promise may justify a higher price if it supports a decision the buyer values. Participation may fund readiness."}, {"label": "Tailor with AI", "result": "A different service might become viable", "reason": "Comparing equipment histories and delivery constraints could make differentiated terms affordable. Compare existing reputation and conventional checks. Include validation, negotiation, upkeep and the cost of meeting those terms."}], "questions": ["What purchase or investment would change if the evidence were better?", "Can the extra revenue sustain the capability after paying for verification and delivery?"], "limit": "Evidence cannot furnish missing equipment. A technically possible offer can still be uneconomic. The full feedback from assurance to revenue to capacity remains prospective.", "evidence": "Akerlof [32] and Lizzeri [33] illuminate quality and disclosure incentives under particular assumptions. They supply no estimate of a premium for this service.", "links": {"spare": "The buyer’s productive use gives readiness its value.", "disclosure": "Contract terms change the incentive to report deterioration."}, "predict": "Will stronger evidence always justify a premium?", "reconsider": "Identify the decision that would change and the cost of keeping the promise."}, "refund": {"label": "AI attribution", "question": "Did AI free the money?", "reference": "§§3–4 · [1, 10]", "opening": "One of 1,000 refunds of $100 is disputed. A whole-batch hold protects the exposure. Assume the other 999 are verified, the dispute can be protected separately and the transaction can be executed. What changes if only the processing technology changes?", "choices": [{"label": "Conventional · hold", "result": "The entire batch waits", "reason": "Processing speed alone leaves the restriction in place."}, {"label": "AI · hold", "result": "The same restriction applies", "reason": "Faster identification of the disputed item gives no permission to release the rest."}, {"label": "Conventional · split", "result": "The rule can be sufficient", "reason": "With legitimate authority to split, a conventional process may already meet the promise. The disputed $100 stays protected."}, {"label": "AI · split", "result": "Now compare cost and capacity", "reason": "Under equal authority the same principal can move. AI may make diverse exceptions affordable to examine at scale. Test errors and the cost of sustaining both routes."}], "questions": ["What productive use depends on earlier receipt, and what would you pay to obtain it?", "What does the payer give up in float or protection? Could the process have omitted obligations?"], "limit": "Earlier principal is not wealth created. Split authority, reliable evidence and working execution must coexist. The rule and technology may be complementary.", "evidence": "The UK Ombudsman in DRN-4221331 accepted initial protection and questioned excess retention [10]. This separate case supplies no AI effect or batch rule.", "links": {"protection": "What if the rule itself serves a continuing purpose?", "dispatch": "When does evidence arrive soon enough to change what can be done?"}, "predict": "Can AI alone release the 999 payments under the hold?", "reconsider": "Compare both hold cases, then both split cases. Which change affects permission?"}, "dispatch": {"label": "Operating authority", "question": "The payment settled. Can we ship?", "reference": "§1 · [1]", "opening": "Payment has settled. A ready warehouse needs confirmation before its dispatch cutoff. Compare what the team can do without changing settlement.", "choices": [{"label": "In time · authorised", "result": "The shipment can leave", "reason": "Evidence reaches someone who can act in time. Test staffing on future shifts before selling this as a continuing service."}, {"label": "After cutoff", "result": "The same evidence arrives too late", "reason": "Reconciliation is still useful, but today’s dispatch opportunity has passed."}, {"label": "No authority", "result": "Time remains but release is blocked", "reason": "A fast signal cannot release goods when nobody available has the right to act."}, {"label": "Manual check", "result": "A conventional route may work", "reason": "Assume an ordinary reconciliation supplies adequate confirmation in time. Compare availability and the work displaced before attributing an advantage to AI."}], "questions": ["When would another day’s delay affect the promise you made downstream?", "Who can act across shifts and what else depends on that person?"], "limit": "A single timely release cannot establish the ability to deliver a continuing service under future demand.", "evidence": "Section 1 uses a constructed dispatch example. These variations separate the availability of evidence, authority and action. No measured improvement is implied.", "links": {"review": "What else depends on the same authorised person?", "warning": "Earlier knowledge has value only through available action."}, "predict": "Is confirmation before cutoff enough?", "reconsider": "Look for a person who can act and a warehouse that can deliver."}, "review": {"label": "Professional capacity", "question": "Can one specialist cover every exception?", "reference": "§§5, 7, 9 · [1, 16–20]", "opening": "Three settlement batches arrive ten minutes before cutoff. All need the same authorised reviewer. Which payments can you safely promise?", "choices": [{"label": "Shared reviewer", "result": "Throughput is unknown", "reason": "Look for service times, dependencies, prior work and priority rules. Three assignments do not prove that three reviews fit. Pooling can still help when demand varies."}, {"label": "Move other work", "result": "A local gain can shift delay", "reason": "Expediting settlements can displace another deadline. Check the consequences for the people whose cases were moved."}, {"label": "Change allocation", "result": "Test the whole arrangement", "reason": "Suppose routine cases are routed differently. Preserve competent exception handling and compare quality, duties, learning and total workload under the same conditions."}], "questions": ["Which obligation suffers when your case gets priority?", "Who maintains the judgement needed for rare exceptions when routine practice disappears?"], "limit": "No service times or arrival distribution are specified. A throughput estimate would require new assumptions.", "evidence": "MASAI compared a combined AI-supported reading arrangement with double reading (§5). Screen readings fell by 48,444 (44.2%). Interval-cancer non-inferiority met the specified criterion. This does not establish superiority, net savings or a transferable staffing ratio.", "links": {"fallback": "A single resource can support many nominal backups.", "dispatch": "What happens if the authorised person is unavailable at a cutoff?"}, "predict": "Can you promise all three batches will clear?", "reconsider": "Which missing fact would let you establish a feasible sequence?"}, "protection": {"label": "Protective rules", "question": "Could we release more and still protect people?", "reference": "§4 · [8, 10–15]", "opening": "A reserve protected customers when transactions were disputed. The exposure has since changed. Before asking for a better prediction, ask why the original restriction continues.", "choices": [{"label": "Missing records", "result": "Establish the remaining exposure", "reason": "Reliable reconciliation could identify which obligations remain. Compare the cost of examining exceptions with a simpler rule and the harm of over-retention."}, {"label": "Missing authority", "result": "A correct amount can still be unusable", "reason": "A better estimate cannot confer a right to release. Determine who may vary the restriction, what must be protected first and what can be reviewed later."}, {"label": "Weak incentive", "result": "Who bears the cost of waiting?", "reason": "If the party holding funds bears little delay cost, cheaper examination alone may change little. This is a hypothesis. A uniform rule may also limit arbitrary decisions or costly disputes."}], "questions": ["What recourse is available if the original restriction continues after the exposure falls?", "How would a narrower restriction protect third parties and ensure consistent treatment?"], "limit": "No cause is attributed to the actual reserve holder. Binding protections constrain every option. This is an analytical comparison, not advice about a particular dispute.", "evidence": "In DRN-4221331 the Ombudsman accepted the initial restriction. By final submissions the records supported holding at most £16,140. The decision directed release of the excess [10]. The diagnoses here are separate hypotheticals.", "links": {"refund": "Compare the same authority with and without AI.", "dispatch": "Formal authority still needs someone available to act."}, "predict": "Would better reconciliation necessarily shorten the hold?", "reconsider": "Check whose rights, authority and incentives could keep the restriction in place."}, "common": {"label": "Common intelligence", "question": "If each workshop gets better advice, who gets supplied?", "opening": "Workshops are choosing backup suppliers. Checking and adapting shared advice takes work. Capacity and allocation rights are unknown.", "reference": "§7 · p. 9 and §9 · p. 11 · [1, 21, 34–35]", "choices": [{"label": "Separate searches", "result": "Separate choices can still converge", "reason": "Workshops may find different suppliers or favour the same one. Even independent advice need not produce independent decisions. The same urgent need can also arise at several workshops at once."}, {"label": "Same advice", "result": "Good advice can draw orders to one supplier", "reason": "Each workshop might find a better fallback. If several follow the same recommendation, their orders could exceed what that supplier can deliver together. Nothing has to break for this to happen."}, {"label": "Coordinate requests", "result": "Seeing competing needs could improve allocation", "reason": "A shared service could compare deadlines and alternatives, avoid duplicate searches and suggest a different allocation. Participants would still have to agree, have authority to act and find enough suitable supply."}, {"label": "Common disruption", "result": "Different suppliers can lose the same support", "reason": "Suppose separate sources depend on one dispatch facility and it fails. Both routes may be impaired even if the buyers received different advice. Examine the shared operational dependency before attributing the outcome to recommendations."}, {"label": "Shared blind spot", "result": "A second opinion can repeat the same omission", "reason": "Separate assessments could both omit competing claims if each relies on the same incomplete information. A check using different evidence could help. Agreement alone cannot show whether either assessment is sound."}], "questions": ["What competing orders might change the value of the recommendation for your workshop?", "Which requirements could be compared lawfully, and who could authorise a different allocation?"], "limit": "Qualitative illustration. Common advice can concentrate demand or help coordination. Neither capacity, willingness, authority nor fulfilment follows from the advice.", "evidence": "Edition 1.0 distinguishes shared provision, coincident demands, common failure and common intelligence. The selection model [35] is a theoretical analogy, not a workshop estimate. The dispatch facility and omitted claim are editorial illustrations. See §9 for the limits of observed success.", "links": {"fallback": "What resource actually stands behind the recommended alternatives?", "disclosure": "Which competing requirements can participants share in time?", "review": "Who can weigh simultaneous claims when professional attention is scarce?", "price": "Could several checks repeat the same blind spot?"}, "predict": "If each workshop receives a better recommendation, must the group be better served?", "reconsider": "Compare separate orders with coordinated requests. What changes when demand becomes visible?"}}, [], {}, {"warning": ["With three weeks left, have we lost every option?", "Which route did you rule out? A conventional lead time says nothing about a bridge."], "spare": ["Does buying one motor back restore the old protection?", "Compare today’s workload with the one the original motor served."], "fallback": ["Do separate agreements guarantee separate capacity?", "Trace the physical resource behind each claim and ask who can allocate it."], "disclosure": ["Will tougher terms always bring earlier news?", "Compare the incentive to report with the obligation to report."], "price": ["Will stronger evidence always justify a premium?", "Identify the decision that would change and the cost of keeping the promise."], "refund": ["Can AI alone release the 999 payments under the hold?", "Compare both hold cases, then both split cases. Which change affects permission?"], "dispatch": ["Is confirmation before cutoff enough?", "Look for a person who can act and a warehouse that can deliver."], "review": ["Can you promise all three batches will clear?", "Which missing fact would let you establish a feasible sequence?"], "protection": ["Would better reconciliation necessarily shorten the hold?", "Check whose rights, authority and incentives could keep the restriction in place."], "common": ["If each workshop receives a better recommendation, must the group be better served?", "Compare separate orders with coordinated requests. What changes when demand becomes visible?"]}], $=s=>document.querySelector(s),modal=$('dialog')
+const intro=`<div class="split cover"><section><small>Research companion · Edition 1.0</small><h1>AI and the Economics of Dependable Reliance</h1>
+<p class=lead>What can a business responsibly promise?</p>
+<p>A supplier’s promise can free capital and change what you invest in today, even if you never call on it. Better understanding may help you commit, qualify the terms, keep a fallback or decline.</p>
+<p>Could frontier AI help you spot weakening capacity in time to act? Would an ordinary check or a different contract do as much at lower cost?</p>
+<p class=muted>This companion to Jason McGill and Abhishek Sinha’s research lets you test constructed comparisons against the published argument. A laptop or desktop gives the fullest view.</p><small>Begin exploration</small><div class=starters><button data-to=spare onclick="go('spare')">Could we give up a capability we own?</button><button data-to=warning onclick="go('warning')">How much warning would we need?</button><button data-to=refund onclick="go('refund')">Would AI get money to people sooner?</button><button data-to=common onclick="go('common')">What if everyone follows the same AI advice?</button></div><button class=primary onclick="choose()">All questions →</button><p class=muted style="margin-top:12px"><a href="https://epistamate.com/insights/research/ai-economics-dependable-reliance/" target="_blank" rel="noopener noreferrer">Report &amp; executive note ↗</a></p><p class=muted>Adapted from the joint research © 2026 Jason McGill and Abhishek Sinha, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Wording, diagrams and interactive variations are adaptations. Branding excluded.</p></section>
+<section class=ink><small>Illustration · No calls for spares</small>
+<svg viewBox="0 0 420 264" role=img aria-label="A manufacturer replenishes a wholesaler. Six workshops draw on its stock and can offer repairs to customers. Subscriptions can fund readiness.">
+<defs><g id="shop" stroke="#ade7d1" stroke-width="1.6" fill="#174752"><path d="M0 18L24 4 48 18V53H0Z"/><path d="M8 53V26H40V53M8 32H40M8 38H40M8 44H40" fill="none"/></g></defs>
+<g stroke="#81c7b4" stroke-width="1.5" fill="none"><path d="M12 62V28L37 15V28L62 15V28L87 15V62Z M20 44H78M20 52H78M98 40H179l-7 -5m7 5-7 5"/><path d="M198 62V21L240 4 282 21V62Z M207 62V29H273V62M228 29V62M251 29V62M207 45H273"/><path d="M240 93V118H36V144M36 118H376M104 118V144M172 118V144M240 118V144M308 141V118H376V141"/></g>
+<g fill="#ffdb99"><path d="M210 48h15v12h-15zm21 0h17v12h-17zm23 0h16v12h-16zm-44-16h15v10h-15zm21 0h17v10h-17z"/></g>
+<g fill="white" font-size="14" text-anchor="middle"><text x="54" y="83">Manufacturer</text><text x="140" y="28" font-size="12">Restocks</text><text x="240" y="83">Wholesaler</text><text x="328" y="110" fill="#ffdb99">Access to stock</text>
+${Array.from({length:6},(_,i)=>'<use href="#shop" x="'+(12+i*68)+'" y="140"/>').join('')}
+<text x="206" y="215">Six independent workshops</text><text x="206" y="248" fill="#ffdb99" font-size="17">↓ &nbsp; Faster repairs for customers?</text></g></svg>
+<p>A workshop could use the capital tied up in a spare motor to equip another repair bay. Subscription revenue could keep the wholesaler ready.</p><div class=muted>Same-day dispatch still leaves a question. Who gets the motor installed in time?</div></section></div>`
+const entries={spare:'Could we give up a capability we own?',price:'Who pays to keep a supplier ready?',warning:'How late can we leave a change of supplier?',refund:'Would AI get money to people sooner?',fallback:'What if everyone calls on the same backup?',dispatch:'Can the warehouse release the shipment?'}
+const transfer={
+common:['Understanding can be reused without being used up. Stock is scarce, and shared advice can change demand.','Would separate technology buyers choose the same recovery provider after consulting one ranking? Actual capacity, contracts and decision rights require separate checks.'],
+spare:['Access can change investment before use.','If a managed service frees engineers for a new product, could the former internal team still cover the larger estate? Skills may take time to rebuild.'],
+price:['Readiness needs a continuing source of income.','Would a customer pay to reserve incident responders? A named team still needs cover for absences and competing calls.'],
+warning:['Work backwards from the last useful action.','Could a bank switch processors in time once data migration and approval are included? An available vendor may still need qualification.'],
+fallback:['Count independent resources behind the contracts.','Do two cloud services share a recovery region or identity provider? Check the actual architecture and failover rights.'],
+disclosure:['The response to bad news can affect when it travels.','Would a logistics partner flag a staffing gap before a shipment fails? Mandatory reporting still applies.'],
+refund:['Separate speed from permission.','Could a claims team settle the undisputed portion sooner under existing rules? Policy terms and claimant protections matter.'],
+dispatch:['Evidence has a useful life for a particular decision.','Can a laboratory result reach an authorised clinician before a treatment decision? Clinical urgency and safeguards differ.'],
+review:['A promise of access competes with other work.','When several clients need the same partner to sign off an audit, which deadlines can move? Independence rules may limit substitution.'],
+protection:['Revisit the purpose of a continuing restriction.','What would justify releasing a construction retention after repairs? Contract rights and remaining defects need separate examination.'],
+}
+
+const edges={
+spare:['price','fallback','disclosure|Does the wholesaler know what your new workload now requires?'],
+price:['fallback|Would both suppliers cope if several customers called together?','disclosure','refund|Before crediting AI, try holding the commercial rule fixed in a different service.'],
+fallback:['warning','review','review'],
+warning:['disclosure','fallback','dispatch|At the deadline, could the person receiving evidence act on it?'],
+disclosure:['warning','price','fallback|If everyone switches, whose claim on the alternative comes first?'],
+refund:['protection','protection','dispatch','review|Could the people handling exceptions sustain the promised speed?'],
+dispatch:['review','warning','protection|Who can change a restriction when the evidence is already adequate?','refund|Can an ordinary process match automation under equal authority elsewhere?'],
+review:['dispatch','fallback','price|Who finances access to qualified staff when demand varies?'],
+protection:['refund','refund','disclosure|How might the terms affect the holder’s incentive to report a change?'],
+}
+const defaults={common:1,spare:1,warning:1,refund:1,fallback:1,price:1}
+let log=[],pos=-1
+const now=()=>log[pos], desc=s=>R[s.k]?R[s.k].label+' · '+R[s.k].choices[s.i].label+(s.k==='warning'&&s.i===1?' · '+late[s.l]:''):'Overview'
+const late=['Faster route','Interim supply','Neither established']
+function panel(a,b){$('#tools').innerHTML=a;$('article').innerHTML=b;modal.showModal();modal.scrollTop=0}
+function options(f,arr,secondary=false){return '<div class="row '+(secondary?'choice2':'choices')+'">'+arr.map((x,i)=>`<button id="${f+i}" aria-pressed="${now()[f]===(i)}" onclick="change('${f}',${i},this.id)">${x}</button>`).join('')+'</div>'}
+function routes(s){
+ const {k,i,p,l}=s,v=R[k],native=Object.keys(v.links)
+ if(k==='common'){
+ let order=[['fallback','disclosure'],['fallback','review'],['disclosure','review'],['fallback','disclosure'],['price','review']][i]
+ if(p)order.reverse()
+ return order.map(t=>[t,v.links[t]])
+ }
+ let first=edges[k][i]
+ if(k==='warning'&&i===1)first=['fallback','price|Who would keep a bridge supply ready for a single week?','disclosure'][l]
+ const [a,b]=first.split('|'),seen=new Set()
+ for(let j=s.parent;j>=0&&R[log[j].k];j=log[j].parent)seen.add(log[j].k)
+ const alt=native.filter(x=>x!==a).sort((x,y)=>Number(seen.has(x))-Number(seen.has(y)))
+ // Change the second invitation when a particular dependency comes into view.
+ const extra={
+  'warning1':l===2?['price','If there is no adequate late route, who would pay for standing readiness?']:null,
+  'warning0':['spare','With time to choose, is it worth keeping some capability in house?'],
+  'fallback0':['price','Sporadic calls can still require continuous funding.'],
+  'fallback2':['dispatch','Even with separate stock, could a release wait for one authorised person?'],
+  'refund1':['dispatch','Would an earlier signal help if nobody could act on it?'],
+  'spare0':['warning','How long would a replacement take if you used your reserve?'],
+  'review1':['dispatch','Which other commitment becomes impossible when a cutoff passes?'],
+  'disclosure1':['spare','What productive investment would a successful repair preserve?']
+ }[k+i]
+ const lens={spare:'price',price:'disclosure',warning:'disclosure',fallback:'review',refund:'dispatch',dispatch:'review',review:'fallback',protection:'dispatch',disclosure:'price'}
+ let r=[[a,b||v.links[a]],[alt[0],v.links[alt[0]]]]
+ if(extra && extra[0]!==a)r[1]=extra
+ if(p){let t=lens[k];r=[[t,v.links[t]],...r.filter(x=>x[0]!==t)].slice(0,2)}
+ if(seen.has(r[1][0])){
+  const fresh=native.find(x=>x!==r[0][0]&&!seen.has(x))
+  if(fresh)r[1]=[fresh,v.links[fresh]]
+ }
+ return r
+}
+function follow(i){let [k,why]=now().shown[i];go(k,why)}
+function visual({k,i,l}){
+ if(k==='warning'&&i===1)return '<p>What if another route remains?</p>'+options('l',late,true)+'<p>'+['Faster qualification might help if the source can deliver. Check competing claims.','Interim provision could cover a gap. Who would maintain it and on what terms?','No adequate late route has been identified. That does not prove none exists.'][l]+'</p>'
+ if(k==='refund')return '<p class=muted>Earlier principal is not profit. Its value depends on financing costs, productive use and effects on the payer.</p>'
+ return ''
+}
+function ancestor(s){let j=s.parent;while(log[j].k===s.k)j=log[j].parent;return j}
+const lenses={
+common:['Workshop','Sourcing service','Requests','Coordination',[],'Workshops are selecting backup suppliers. Capacity and allocation rights are unknown.','Technology sourcing'],
+spare:['Workshop','Wholesaler','Capital','Readiness',['Own spare','Supply access','Buyback'],'Six workshops each hold a spare. A wholesaler offers same-day dispatch. No orders this month.','Managed services'],
+fallback:['Workshop','Stock provider','Competing claims','Allocation',['One call','Two calls','One crew?'],'Six workshops and the wholesaler name one source with one motor. What if stock is reserved separately?','Cloud recovery'],
+warning:['Workshop','Wholesaler','Deadline','Restocking',['5 weeks','3 weeks','4 weeks'],'Supply is weakening. Switching takes four weeks. Assume credible notice, immediate action and capacity.','Banking'],
+price:['Buyer','Supplier','Investment','Upkeep',['Certificate','Peak test','Tailored terms'],'Same delivery record. One supplier funds extra stock and staff. The other offers a cheaper guarantee.','Incident response'],
+disclosure:['Workshop','Wholesaler','New promises','Supply gap',['Penalty','Joint review','Withdrawal'],'The supplier sees weakening supply. The workshop has taken on faster repairs. Each has only part of the picture.','Logistics'],
+refund:['Beneficiary','Payer','Earlier use','Protection',['Batch held','Batch held','Split allowed','Split allowed'],'One of 1,000 × $100 refunds is disputed. Assume verification of the rest, separate protection and working execution.','Insurance claims'],
+protection:['Claimant','Reserve holder','Recourse','Obligations',['Records?','Authority?','Incentive?'],'The exposure behind a reserve has changed. What might keep the original restriction in place?','Construction'],
+dispatch:['Customer','Warehouse','Delivery','Release right',['In time','Too late','No authority','Manual check'],'Payment has settled. A ready warehouse needs confirmation before its cutoff.','Clinical decisions'],
+review:['Batch owner','Review team','Priority','Attention',['One reviewer','Reprioritise','Reallocate'],'Three batches arrive ten minutes before cutoff. One authorised reviewer. Review times unknown.','Audit services'],
+}
+const set=(id,x)=>$(id).textContent=x
+const views={
+ common:['Which backup suits our deadline?','What if other workshops act too?'],
+ spare:['Could the capital equip another bay?','Who finances and maintains ready stock?'],
+ price:['What would justify paying more?','Could extra revenue cover readiness?'],
+ disclosure:['The workshop has taken on faster repairs.','The wholesaler sees weaker supply.'],
+ warning:['Which deadline matters first?','What might restocking reveal before a miss?'],
+ fallback:['Who else could call on the source?','Who can allocate scarce supply?'],
+ review:['Which payments need a decision first?','Can the authorised time cover competing work?'],
+ refund:['When can the funds be used?','What may be released under the rule?'],
+ protection:['Can excess retention be challenged?','Which obligations remain protected?'],
+ dispatch:['Which promise depends on today’s shipment?','Who can act before cutoff?']}
+function drawing(s){
+ const {k,i,p}=s,a=lenses[k],chain=(...xs)=>'<div class=chain>'+xs.map(x=>'<span>'+x+'</span>').join('')+'</div>'
+ let body=''
+ if(k==='common'){
+ const shapes=['M5 9H115M5 39H115','M5 24L50 7L115 24L50 41Z','M5 7L60 24L115 7M5 41L60 24L115 41','M5 9L60 24L115 9M5 39L60 24L115 39','M5 24L115 7M5 24L115 41']
+ const [left,mid,right]=signal[i]
+ body=`<div class=flowline><span>${left}</span><span><svg aria-hidden="true" viewBox="0 0 120 48"><path d="${shapes[i]}" stroke="#176958" stroke-width="2" fill="none" ${i===0?'stroke-dasharray="5 3"':''}/>${i===3?'<path d="M52 16l16 16m0-16L52 32" stroke="#a54425" stroke-width="5"/>':i===2?'<circle cx="60" cy="24" r="6" fill="#176958"/>':i===1?'<circle cx="114" cy="24" r="6" fill="#a54425"/>':''}</svg><b>${mid}</b></span><span>${right}</span></div>`
+ }else if(k==='fallback'||k==='review'){
+ const n=k==='review'?3:i?2:1
+ body='<div class=claim><span>'+ (k==='review'?'Three batches':i===2?'Two reserved motors':i?'Two requests':'One request')+'</span><svg aria-hidden="true" viewBox="0 0 80 60">'+Array.from({length:n},(_,j)=>'<path d="M3 '+(30+(j-(n-1)/2)*24)+' Q35 30 73 30" fill="none" stroke="#166b61" stroke-width="2"/>').join('')+'<circle cx="73" cy="30" r="6" fill="#a14b28"/></svg><b>'+(k==='review'?'One reviewer · time unknown':i===2?'One crew?':'One motor')+'</b></div>'
+ }else if(k==='warning')body='<div class=muted>Time left / four weeks needed</div>'+[ [5,3,4][i],4].map(n=>'<div class=track style="grid-template-columns:repeat(5,1fr)"><span style="grid-column:1 / span '+n+'">'+n+' weeks</span></div>').join('')
+ else if(k==='refund')body='<div class=money><span>Release <b>'+(i<2?'$0':'$99,900')+'</b></span><span>Held <b>'+(i<2?'$100,000':'$100')+'</b></span></div>'
+ else if(k==='disclosure')body=['Penalty · Would the warning travel?','Joint review · Can both sides share enough?','Switching · Who else needs the alternative?'][i]
+ else if(k==='price')body=chain('Staff + stock',['Certificate','Peak demand','Tailored terms'][i],'Revenue for readiness?')
+ else if(k==='spare')body=[chain('Local stock','Capital tied up'),chain('Paid access','Capital available','Another bay?'),chain('Old stock level','New workload?')][i]
+ else if(k==='dispatch')body=chain('Settled',['Timely proof','Late proof','Timely proof','Manual check'][i],['Release possible','Cutoff missed','No authority','In time'][i])
+ else body=chain('Reserve',['Records?','Right to vary?','Cost of delay?'][i],'Justified amount?')
+ return '<div class=actors role=group aria-label="Select a viewpoint">'+views[k].map((x,j)=>`<button id=actor${j} aria-pressed="${p===j}" onclick="change('p',${j},this.id)">${a[j]}<em>${x}</em></button>`).join('')+'</div><div class=relation>'+body+'</div>'
+}
+function invitations(s){
+ let previous=log[s.parent],same=previous&&previous.k===s.k&&s.kind==='edit',before=same?previous.shown:[],r=s.shown.slice(0,2)
+ $('#paths').innerHTML=r.map(([t,why],j)=>{
+ let n=before.findIndex(x=>x[0]===t),fresh=same&&n<0,tag=!same?'Follow':fresh?'New here':before[n][1]!==why?'New reason':n>j?'Now first':'Still relevant'
+ return `<button class="path ${fresh?'fresh':''}" data-to="${t}" onclick="follow(${j})"><small>${tag}</small><b>${R[t].question}</b><span>${why}</span></button>`
+ }).join('')
+}
+function snapshot(s){s.shown=R[s.k]?routes(s):[];if(bridge[s.k]&&(s.k!=='warning'||s.i===1)&& (s.k!=='disclosure'||s.i===2))s.shown.push(['common',bridge[s.k]])
+ log.push(s);pos=log.length-1;navigate(pos===0)}
+function restore(j){modal.close();pos=j;navigate();render()}
+function label(s){return desc(s)+(R[s.k]?' · '+lenses[s.k][s.p]:'')}
+function brief(){
+ const groups=new Map()
+ for(const s of log)if(R[s.k]){if(!groups.has(s.k))groups.set(s.k,new Map());groups.get(s.k).set(label(s),s)}
+ let lines=['AI and the Economics of Dependable Reliance','What can a business responsibly promise?','Jason McGill and Abhishek Sinha · Edition 1.0','https://epistamate.com/insights/research/ai-economics-dependable-reliance/','','Constructed illustrations from this exploration, including earlier branches. These do not assess your enterprise.']
+ for(let s of log.filter(x=>x.kind==='entry'&&R[x.k]))lines.push('Starting concern · '+R[s.k].question)
+ for(let [k,g] of groups){
+ const v=R[k];lines.push('',v.question,transfer[k][0])
+ for(let [name,s] of g){
+ let x=v.choices[s.i].result
+ if(k==='refund'&&s.i>=2)x+=' · $99,900 of principal could be available sooner. The benefit depends on time gained, borrowing costs avoided or productive use, and the cost to the payer.'
+ lines.push('• '+name+' — '+x)
+ }
+ lines.push(v.limit,...[...new Set([...g.values()].map(s=>v.questions[s.p]))])
+ }
+ return lines.join('\n')
+}
+function trail(mode='trail'){
+ const visited=new Set(log.map(s=>s.k)),children=log.map(()=>[]),roots=[]
+ log.forEach((s,j)=>{if(!R[s.k])return;if(s.kind==='entry')roots.push(j);else children[s.parent].push(j)})
+ function card(j){const s=log[j];return `<button class=path data-pos="${j}" aria-current="${j===pos}" onclick="restore(${j})"><small>${j===pos?'Here · ':''}#${j} · ${s.kind==='entry'?'Starting point':(s.kind==='edit'?'Change within':'Followed from')+' #'+s.parent}</small><b>${label(s)}</b>${s.kind==='follow'?'<span>'+s.why+'</span>':''}</button>`}
+ function node(j){const s=log[j];return `<li data-parent="${s.kind==='entry'?'root':s.parent}">${card(j)}<details><summary>Offered here · ${s.shown.map(x=>R[x[0]].label).join(' / ')}</summary>${s.shown.map(([k,w])=>'<p>→ '+R[k].question+' · '+(children[j].some(m=>log[m].k===k)?'followed here':visited.has(k)?'examined elsewhere':'not examined')+'<br>'+w+'</p>').join('')}</details>${children[j].length?'<ul>'+children[j].map(node).join('')+'</ul>':''}</li>`}
+ const tabs=['Trail','Summary','Map','Network'].map(t=>`<button aria-pressed="${mode===t.toLowerCase()}" onclick="trail('${t.toLowerCase()}')">${t}</button>`).join('')
+ let body=''
+ if(mode==='network'){
+ const offered=new Set(log.flatMap(s=>s.shown.map(x=>x[0])))
+ body='<h2>Research index</h2><p>Directed links in the expanded cases. Conditional invitations are recorded on the map. Select a question to start fresh.</p>'+Object.entries(R).map(([k,v])=>`<button class=path onclick="go('${k}')"><small>${visited.has(k)?'Examined':offered.has(k)?'Offered only':'Not offered or examined'}</small><b>${v.question}</b>→ ${Object.keys(v.links).map(t=>R[t].label).join(' / ')}</button>`).join('')
+ }else if(!roots.length)body='<p>Choose a question to begin. Your branches will appear here.</p>'
+ else if(mode==='map')body='<p>Each branch grows from its parent. Select a moment to restore it. Expand its invitations to see what was offered.</p><div class=branches tabindex=0><ul class=tree>'+roots.map(node).join('')+'</ul></div>'
+ else if(mode==='trail')body='<p>Latest first · select to restore</p>'+log.map((s,j)=>R[s.k]?card(j):'').reverse().join('')
+ else body='<p>Grouped by question across branches. Select the text to copy it.</p><textarea readonly aria-label="Inquiry summary"></textarea><button onclick="$(\'textarea\').select()">Select text</button>'
+ panel('<div class=tabs>'+tabs+'</div>',body+'<button onclick="clearAll()">Clear trail & start afresh</button>')
+ if($('textarea'))$('textarea').value=brief()
+ if(mode==='map'&&$('.tree [aria-current=true]'))$('.tree [aria-current=true]').scrollIntoView({block:'nearest'})
+}
+function push(s,id){snapshot({...s,kind:id?'edit':s.why?'follow':'entry'});render(id)}
+const positions={
+spare:['You can compare the spare with work the released capital could support. A new bay may change what you would have to replace.','A buyer’s new commitments may be invisible to you. Check what subscriptions fund and what several urgent orders would require.'],
+warning:['You can count back from customer deadlines. Deliveries so far may conceal weakening replenishment.','You may see supply weaken before a delivery fails. Without the workshop’s current commitments, you may misjudge the cost of waiting.'],
+disclosure:['You know the faster repairs you have promised. Without restocking information you may miss the point at which delay matters.','You see weakening supply. You may need the workshop’s revised deadlines to judge how quickly a repair must work.'],
+fallback:['A name on your recovery plan says little about your priority among callers. Check access when your own customer needs it.','You may know competing reservations. Check which promises can be honoured together and who has allocation rights.'],
+price:['A premium matters if readiness changes what you can undertake. Ask whether the same test would miss the same risk at both suppliers.','Maintaining stock and qualified people costs money even without orders. Can buyers distinguish that service well enough to fund it?'],
+refund:['Earlier receipt could fund other work. The value depends on what waiting would prevent.','You may lose use of the funds sooner. Check that the disputed amount and all other obligations remain protected.'],
+dispatch:['The delivery deadline can matter even after settlement. Which customer promise depends on this dispatch?','You need usable evidence and a person authorised to release goods in time. A manual check may displace other work.'],
+protection:['What evidence would let you challenge excess retention while protecting other parties?','Which obligations remain and who may vary the hold? Better records alone may leave those rights unchanged.'],
+review:['Priority for your batch may delay another obligation. The queue alone does not reveal how long review will take.','Routine work can sustain judgement for exceptions. If work is rerouted, examine where practice or new learning will occur.'],
+common:['You may see a suitable source without seeing who else will act on the same advice.','You could compare competing needs only with adequate information. Advising the workshops does not give you power to assign stock.']}
+const paired=[
+ ['Different advice may still lead you to the same source as a neighbour.','Separate orders may conceal a coincidence of deadlines until requests arrive.'],
+ ['Your recommended source might be attractive before others order. Check whether it can still serve you afterwards.','Your recommendations may change the demand they were based on. Check the combined requirements before relying on the ranking.'],
+ ['Sharing your actual deadline may reveal a workable alternative. Would it still protect your customer?','With suitable permission you could match requests to alternatives. Who may approve priorities and who can deliver?'],
+ ['A different supplier name may still leave you reliant on the failed facility.','Trace which routes use the facility. Changing recommendations may leave that constraint intact.'],
+ ['Ask whether another assessment checked competing commitments independently.','Check the inputs that all assessments share. Sampling overlooked cases may reveal a gap.']]
+const bridge={
+ fallback:'Could the same sourcing advice bring everyone here?',
+ disclosure:'What if customers act on the same recommendation?',
+ price:'Could different assessments share a blind spot?',
+ warning:'Who else might receive the same fallback advice?'}
+const signal=[
+ ['Separate searches','Separate orders','Same source?'],
+ ['One ranking','Separate orders','Demand may converge'],
+ ['Shared requirements','Compare deadlines','Proposed allocation'],
+ ['Separate sources','Shared facility fails','Both routes exposed'],
+ ['Same missing fact','Separate checks','Possible common error']]
+function focusCase(s){
+ const {k,i,p}=s
+ set('#meaning',lenses[k][p]+' · '+(k==='common'?paired[i][p]:k==='price'&&i===0?['AI may make genuine checks cheaper and persuasive claims cheaper too. Ask what the certificate actually tests before changing an investment.','A polished certificate may leave your extra readiness invisible. What evidence could buyers check without relying on the same omissions?'][p]:positions[k][p]))
+ $('#bridge').hidden=s.shown.length<3
+ if(s.shown.length>2)set('#bridge',s.shown[2][1]+' ↗')
+}
+const prompts={
+ warning:['A replacement takes four weeks to qualify and supply. Three weeks remain. The ordinary route is too late.','The four weeks describe only ordinary supply. Look for an adequate bridge or faster route before valuing the warning.'],
+ refund:['One of 1,000 refunds is disputed. The other 999 are verified. A rule holds the whole batch and AI identifies the exception faster.','Finding the exception sooner leaves the hold in force. Compare the two split cases under equal authority.'],
+ common:['Workshops use one intelligent sourcing service. Each receives a better assessment of its most attractive backup.','Advice can change the demand facing the recommended supplier. Compare acting separately with coordinating requests.']}
+function enter(k,why='',answer=''){
+ modal.close();push({k,i:defaults[k]||0,l:0,p:why?now().p:0,why,parent:pos,answer})
+}
+function go(k,why=''){
+ if(!Object.hasOwn(prompts,k)||log.some(s=>s.k===k))return enter(k,why)
+ panel('<small>Optional first judgement</small>','<p>'+prompts[k][0]+'</p><h2>'+Q[k][0]+'</h2><div class=row><button class=primary id=yes>Yes</button><button class=primary id=no>No</button><button id=skip>Show the comparison →</button></div>')
+ for(let id of ['yes','no','skip'])$('#'+id).onclick=()=>enter(k,why,id==='skip'?'':id)
+ $('#yes').focus()
+}
+let run=Date.now(),slot='epistamate.reliance.public1',remember=false
+function token(s){
+ if(!R[s.k])return ''
+ const a=[s.k,s.i,s.p]
+ if(s.k==='warning'&&s.i===1)a.push(s.l)
+ return '#DRP1-'+a.join('-')
+}
+function recall(t){
+ const [prefix,k,...nums]=t.trim().split('-'),[i,p,a]=nums.map(Number)
+ if(prefix!=='#DRP1'||!Object.hasOwn(R,k)||!Number.isInteger(i)||!R[k].choices[i]||![0,1].includes(p))return false
+ const s={k,i,p,l:0,parent:pos,why:'',kind:'entry'}
+ if(k==='warning'&&i===1&&[0,1,2].includes(a))s.l=a
+ if(token(s)!==t.trim())return false
+ modal.close();push(s);return true
+}
+function retain(){
+ if(remember&&R[now().k])try{localStorage.setItem(slot,token(now()))}catch{remember=false}
+ $('#saving').hidden=!remember
+}
+function navigate(replace=false){
+ const data={run,pos,from:replace?null:history.state?.pos}
+ history[replace?'replaceState':'pushState'](data,'')
+ retain()
+}
+function back(){
+ const j=now().parent
+ if(j<0)return
+ if(history.state?.from===j){history.back();return}
+ pos=j;navigate(true);render()
+}
+window.addEventListener('popstate',e=>{
+ modal.close()
+ if(e.state?.run===run&&log[e.state.pos]){pos=e.state.pos;retain();render()}
+ else{pos=0;render()}
+})
+function clearAll(){
+ try{localStorage.removeItem(slot)}catch{}
+ remember=false;run=Date.now();log=[];pos=-1;enter('home')
+}
+function reference(){
+ let saved=''
+ try{saved=localStorage.getItem(slot)||''}catch{}
+ panel('<small>One examination</small>',`<h2>Return to this comparison</h2><p>Copy the code below. A colleague needs the same edition of this Explorer. Paste it here or append it to the local file address before opening. No trail or judgement travels with it.</p><label>Examination code<input id=ref autocomplete=off></label><div class=row><button onclick="$('#ref').select()">Select code</button><button class=primary id=loadRef>Open code</button></div><p id=msg role=status></p><hr><p>By default the trail lasts only until reload. Your browser may restrict local storage. On shared devices leave saving off.</p><button id=remember>${remember?'Stop saving and forget':'Remember last case on this browser'}</button>${saved?'<button id=resume>Resume saved case</button>':''}<p class=muted>Only the latest case and settings are saved, never the branch history. Clearing the trail also removes this saved case. Browser history and copied codes are separate.</p>`)
+ $('#ref').value=token(now())
+ $('#loadRef').onclick=()=>{if(!recall($('#ref').value))set('#msg','Unrecognised code. Check the version and settings.')}
+ if(saved)$('#resume').onclick=()=>{if(!recall(saved))set('#msg','Saved code unavailable.')}
+ $('#remember').onclick=()=>{
+ try{
+ if(remember){localStorage.removeItem(slot);remember=false}
+ else{if(!R[now().k])return set('#msg','Open a case before enabling saving.');localStorage.setItem(slot,token(now()));remember=true}
+ retain();reference()
+ }catch{set('#msg','Storage unavailable. Keep a copy of the code instead.')}
+ }
+}
+function change(f,v,id){if(now()[f]!==v)push({...now(),[f]:v,parent:pos,answer:''},id||f+v)}
+function choose(){panel('<small>Enter anywhere</small>','<h2>Which promise is on your mind?</h2><div class=entry>'+[...Object.keys(entries),...Object.keys(R).filter(k=>!entries[k])].map(k=>`<button class=path data-to="${k}" onclick="go('${k}')"><small>${R[k].label}</small><b>${entries[k]||R[k].question}</b></button>`).join('')+'</div>')}
+function basis(){let v=R[now().k];panel('<small>Edition 1.0 · research context</small>',`<h2>${v.question}</h2><p>${v.opening}</p><h3>${v.predict}</h3><p>${v.reconsider}</p><small>${v.reference}</small><p>${v.evidence}</p><p>${v.limit}</p><p>Numbers in brackets refer to the report bibliography. These comparisons are constructed illustrations. Analogies do not establish equivalent outcomes.</p><a href="https://epistamate.com/insights/research/ai-economics-dependable-reliance/" target="_blank" rel="noopener noreferrer">Read the original research ↗</a>`)}
+function elsewhere(){let {k}=now();panel('<small>Illustration only · '+lenses[k][6]+'</small>',`<h2>${transfer[k][0]}</h2><p>${transfer[k][1]}</p>Which condition would differ in your setting? No equivalent outcome is assumed.`)}
+function move(el){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)el.animate([{opacity:.35,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:230})}
+let last={}
+function overflow(){
+ const f=$('#field'),m=$('#more')
+ m.hidden=f.scrollHeight-f.clientHeight<=1; m.textContent=f.scrollHeight-f.clientHeight-f.scrollTop<12?'Back to case ↑':'More below ↓'
+ m.style.bottom=($('footer').offsetHeight+3)+'px'
+}
+$('#field').onscroll=overflow
+new ResizeObserver(overflow).observe($('#content'))
+window.addEventListener('resize',overflow)
+function render(id){
+ const s=now(),{k,i,p}=s,v=R[k],old=last,sw=k!==old.k,physical=sw||i!==old.i||s.l!==old.l
+ last=s;$('#prev').disabled=s.parent<0;$('#room').hidden=!v;$('#welcome').hidden=!!v
+ if(!v){$('#welcome').scrollTop=0;if(pos)$('#welcome button').focus({preventScroll:true});return}
+ const a=lenses[k],c=v.choices[i],f=$('#field')
+ $('#room').classList.toggle('right',!!p)
+ if(sw){
+ set('#tag','Illustration · '+v.label)
+ set('#title',v.question);set('#opening',v.opening);set('#short',a[5]);set('#limit',v.limit)
+ set('#general',transfer[k][0]);set('#analogy','Consider '+a[6].toLowerCase()+' ↗')
+ $('#choices').innerHTML=options('i',v.choices.map(x=>x.label))
+ }
+ $('#context').hidden=!s.why
+ if(s.why){let z=log[ancestor(s)];set('#context',R[z.k].label+' · '+lenses[z.k][z.p]+' → '+a[p]+'   /   '+s.why+'  New case, separate assumptions.')}
+ set('#prompt',v.questions[p])
+ if(physical){
+ v.choices.forEach((x,j)=>$('#i'+j).setAttribute('aria-pressed',i===j))
+ $('#art').innerHTML=drawing(s)
+ set('#result',c.result)
+ set('#reason',c.reason)
+ $('#visual').innerHTML=visual(s);if(sw||old.i!==i)move($('#result'))
+ }
+ for(let j=0;j<2;j++)$('#actor'+j).setAttribute('aria-pressed',p===j)
+ focusCase(s)
+ $('#answer').hidden=!s.answer
+ if(s.answer)set('#answer',(s.answer==='yes'?'Your first judgement was yes. ':'Your first judgement was no. ')+prompts[k][1])
+ invitations(s)
+ if(id)document.querySelectorAll('#paths .fresh').forEach(move)
+ requestAnimationFrame(overflow);if(sw||!id){f.scrollTop=0;$('#title').focus({preventScroll:true});if(s.answer)$('#reason').scrollIntoView({block:'nearest'});if(sw)move($('#content'))}
+ else if(id.startsWith('p')||id.startsWith('actor')){move($('#meaning'));$('#meaning').scrollIntoView({block:'nearest'})}
+ else {let b=$('#'+id);b.focus({preventScroll:true});let top=b.getBoundingClientRect().top-f.getBoundingClientRect().top;if(top>f.clientHeight*.4||top<0)f.scrollTop+=top-24;if(id.startsWith('i'))$('#reason').scrollIntoView({block:'nearest'})}
+}
+$('#welcome').innerHTML=intro
+enter('home')
+try{remember=!!localStorage.getItem(slot);retain()}catch{}
+function importHash(){if(location.hash.startsWith('#DRP1-')){
+ const code=location.hash
+ try{history.replaceState(history.state,'',location.href.split('#')[0])}catch{}
+ if(!recall(code))reference()
+}}
+importHash();window.addEventListener('hashchange',importHash)
+</script></html>
