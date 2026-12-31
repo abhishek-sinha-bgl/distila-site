@@ -234,7 +234,56 @@ for p in ROOT.rglob("*.html"):
     if nav:
         check(nav.group(1).count('href="/insights/research/"')==1,"Missing or duplicate Research navigation: "+str(rel))
         check(nav.group(1).count('href="/intellectual-network.html"')==1,"Missing or duplicate Network navigation: "+str(rel))
-check(any(a.get('href')=='/insights/research/' and set(a.get('class','').split()) & {'btn-primary','btn-secondary'} for a in Page(ROOT/'index.html').elements('a')), 'Homepage research action missing')
+class ActionFragment(HTMLParser):
+    """Parse actual anchor/button elements, rather than matching a URL in scripts."""
+    def __init__(self,html):
+        super().__init__();self.actions=[];self.current=None;self.feed(html)
+    def handle_starttag(self,tag,attrs):
+        if tag in ("a","button"):
+            self.current=[tag,dict(attrs),""];self.actions.append(self.current)
+    def handle_data(self,data):
+        if self.current:self.current[2]+=data
+    def handle_endtag(self,tag):
+        if self.current and self.current[0]==tag:self.current=None
+
+def named_action(actions,tag,text,destination=None,css_class=None):
+    matches=[]
+    for t,a,label in actions:
+        if t!=tag or " ".join(label.split())!=text:continue
+        if destination is not None and a.get("href")!=destination:continue
+        if css_class and css_class not in a.get("class","").split():continue
+        if a.get("target","_self")!="_self" or "disabled" in a or "hidden" in a or a.get("aria-disabled")=="true" or a.get("aria-hidden")=="true" or a.get("tabindex")=="-1":continue
+        if a.get("aria-label",text)!=text:continue
+        matches.append(a)
+    return len(matches)==1
+
+def home_research_action(raw):
+    scopes=re.findall(r'<div\b[^>]*class="hz-actions"[^>]*>([\s\S]*?)</div>',raw)
+    return len(scopes)==1 and named_action(ActionFragment(scopes[0]).actions,"a","Read our research →",BASE)
+
+def explorer_navigation(raw,origin):
+    headers=re.findall(r'<header\b[^>]*class="ep-nav(?: [^"]*)?"[^>]*>([\s\S]*?)</header>',raw)
+    if len(headers)!=1:return False
+    header=headers[0];actions=ActionFragment(header).actions
+    if not named_action(actions,"a","Epistamate",BASE,"ep-wordmark"):return False
+    if not named_action(actions,"a","Exit Explorer",origin,"ep-exit"):return False
+    nav=re.findall(r'<nav\b[^>]*aria-label="Explorer navigation"[^>]*>([\s\S]*?)</nav>',header)
+    if len(nav)!=1:return False
+    buttons=ActionFragment(nav[0]).actions
+    expected=["← Back","Overview","Questions","Trail","Summary","Research & evidence"]
+    actual=[" ".join(label.split()) for tag,a,label in buttons if tag=="button"]
+    if actual!=expected:return False
+    # Back may be dynamically disabled at the opening, but all other
+    # controls must be usable native buttons with the accepted labels.
+    if not all(named_action(buttons,"button",label) for label in expected[1:]):return False
+    return True
+
+home_raw=(ROOT/"index.html").read_text()
+check(home_research_action(home_raw),"Homepage research action missing or inaccessible")
+# Fail-closed regression fixtures run with the release check.
+check(not home_research_action(home_raw.replace('href="/insights/research/">Read our research','href="/about.html">Read our research')),"Homepage destination regression fixture failed")
+check(not home_research_action(home_raw.replace('>Read our research →</a>','></a>')),"Homepage accessible-name regression fixture failed")
+
 # Verify newly released PDF byte identities and metadata against the approved release manifest.
 manifest=json.loads((ROOT/"docs/industry-report-release-manifest.json").read_text())
 for slug,record in manifest.items():
@@ -295,12 +344,24 @@ for u in urls:
     page=Page(p)
     check(page.canonical==[u],"Sitemap canonical mismatch: "+u)
     check("noindex" not in page.meta.get("robots","").lower() or any(w.get("pending_release") and w["canonical_url"]==u for w in registry),"Non-indexable sitemap entry: "+u)
+# Standalone experiences are individually approved by the public boundary.
+explorer_pages={ROOT/e["path"] for e in json.loads((ROOT/"data/public-boundary.json").read_text())["research_explorers"]}
+check(explorer_pages<=footer_pages,"Approved Explorer missing from sitemap verification")
 for p in sorted(footer_pages):
     if not p.is_file(): continue
     raw=p.read_text()
-    match=re.search(r'<div class="footer-links">([\s\S]*?)</div>',raw)
-    actual=[list(x) for x in re.findall(r'<a href="([^"]+)">([^<]+)</a>',match.group(1))] if match else []
-    check(actual==footer_expected,"Footer links inconsistent: "+str(p.relative_to(ROOT)))
+    if p in explorer_pages:
+        origin="/"+p.parent.relative_to(ROOT).as_posix()+"/"
+        check(explorer_navigation(raw,origin),"Explorer institutional navigation inconsistent: "+str(p.relative_to(ROOT)))
+        for bad in (raw.replace('class="ep-wordmark" href="/insights/research/"','class="ep-wordmark" href="/about.html"'),
+                    raw.replace('class="ep-exit" href="'+origin+'"','class="ep-exit" href="/insights/research/"'),
+                    raw.replace('>Research &amp; evidence</button>','>Unavailable</button>'),
+                    raw.replace('>Questions</button>','>Unavailable</button>')):
+            check(bad!=raw and not explorer_navigation(bad,origin),"Explorer navigation regression fixture failed: "+str(p.relative_to(ROOT)))
+    else:
+        match=re.search(r'<div class="footer-links">([\s\S]*?)</div>',raw)
+        actual=[list(x) for x in re.findall(r'<a href="([^"]+)">([^<]+)</a>',match.group(1))] if match else []
+        check(actual==footer_expected,"Footer links inconsistent: "+str(p.relative_to(ROOT)))
     for a in Page(p).elements("a"):
         v=a.get("href","")
         if not v: continue

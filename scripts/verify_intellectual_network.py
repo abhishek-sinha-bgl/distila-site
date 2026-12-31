@@ -37,7 +37,10 @@ def local_checks(page,base):
  assert page.locator("form").count()==0
  href=page.get_by_role("link",name="Start a conversation").get_attribute("href")
  u=urlsplit(href);assert u.scheme=="mailto" and u.path=="hello@epistamate.com"
- assert parse_qs(u.query)["subject"]==["Epistamate intellectual network"]
+ assert parse_qs(u.query)["subject"]==["Epistamate collaborative inquiry"]
+ invitation=page.locator(".network-invitation")
+ assert invitation.get_by_role("heading",name="An inquiry can begin with a question",exact=True).count()==1
+ assert invitation.get_by_role("link",name="commissioned research",exact=True).get_attribute("href")=="/commissioned-research.html"
  assert page.locator('link[rel="canonical"]').get_attribute("href")=="https://epistamate.com/intellectual-network.html"
  assert page.locator('meta[property="og:url"]').get_attribute("content")=="https://epistamate.com/intellectual-network.html"
  assert page.locator('meta[property="og:image"]').get_attribute("content")=="https://epistamate.com/intellectual-network-social.jpg"
@@ -79,12 +82,16 @@ try:
    assert not errors and not posts,(errors,posts)
    ctx.close()
   page=browser.new_page(viewport={"width":1280,"height":900})
-  for route,selector in [("/","main .diff-section"),("/about.html","main"),("/insights/research/","#research-perspective")]:
+  for route,selector,labels in [("/","main",["Meet our network and propose an inquiry →"]),("/about.html","main",["Intellectual collaboration →","our intellectual network"]),("/insights/research/","#research-perspective",["Meet our intellectual network"])]:
    page.goto(base+route,wait_until="domcontentloaded")
-   link=page.locator(selector+" a[href='/intellectual-network.html']")
-   assert link.count()==1
-   link.click();assert urlsplit(page.url).path=="/intellectual-network.html"
-   out["links"][route]="PASS"
+   links=page.locator(selector+" a[href='/intellectual-network.html']")
+   assert [" ".join(x.inner_text().split()) for x in links.all()]==labels,route
+   for i,label in enumerate(labels):
+    page.goto(base+route,wait_until="domcontentloaded")
+    link=page.locator(selector+" a[href='/intellectual-network.html']").nth(i)
+    assert link.is_visible() and " ".join(link.inner_text().split())==label,route
+    link.click();assert urlsplit(page.url).path=="/intellectual-network.html"
+   out["links"][route]={"status":"PASS","actions":labels}
   ctx=browser.new_context(java_script_enabled=False)
   nojs=ctx.new_page();nojs.goto(base+"/intellectual-network.html")
   assert nojs.locator(".network-profile:visible").count()==len(profiles)

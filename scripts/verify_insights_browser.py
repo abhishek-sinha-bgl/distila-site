@@ -43,6 +43,37 @@ if not os.environ.get("INSIGHTS_ORIGIN"):
         (SITE/"qa").mkdir(exist_ok=True)
         shutil.copy2(ROOT/"qa/research-growth.html",SITE/"qa/research-growth.html")
 
+INSTITUTIONAL_NAV=["/commissioned-research.html",BASE,"/insights/","/intellectual-network.html","/possibilities.html","/about.html"]
+DISCOVERY_ACTIONS=[("#research-explorers","Research Explorers"),("#enterprise-research","Latest research reports"),("#research-by-industry","Research by industry")]
+def assert_institutional_nav(page,active):
+    links=page.locator(".nav-links a")
+    assert links.evaluate_all("(els)=>els.map(a=>a.getAttribute('href'))")==INSTITUTIONAL_NAV,"institutional navigation destinations/order"
+    assert page.locator('.nav-links a[aria-current="page"]').evaluate_all("(els)=>els.map(a=>a.getAttribute('href'))")==[active],"institutional active state"
+
+def assert_discovery_actions(page):
+    page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+    actions=page.get_by_role("navigation",name="Research discovery")
+    assert actions.count()==1
+    assert actions.get_by_role("link").evaluate_all("(els)=>els.map(a=>[a.getAttribute('href'),a.textContent.trim()])")==[list(x) for x in DISCOVERY_ACTIONS],"discovery action identity"
+    assert page.locator('.research-hero-link a[href="#commissioned-research"]').count()==1
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),"research horizontal overflow"
+    for anchor,label in DISCOVERY_ACTIONS:
+        link=actions.get_by_role("link",name=label,exact=True)
+        assert link.is_visible() and link.evaluate("(e)=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth}"),"initial discovery visibility: "+label
+    for anchor,label in DISCOVERY_ACTIONS:
+        page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+        link=actions.get_by_role("link",name=label,exact=True)
+        link.focus()
+        assert link.evaluate("(e)=>e===document.activeElement"),label
+        link.press("Enter")
+        page.wait_for_function("(hash)=>location.hash===hash",arg=anchor)
+        target=page.locator(anchor)
+        assert target.count()==1 and target.is_visible()
+        heading=target.locator("h2").first
+        page.wait_for_function("""(id)=>{const e=document.querySelector(id+' h2'),n=document.querySelector('body > nav.nav');if(!e)return false;const r=e.getBoundingClientRect();return r.bottom<=innerHeight&&r.top>=Math.max(0,n?n.getBoundingClientRect().bottom:0)-2}""",arg=anchor,timeout=5000)
+        assert heading.is_visible(),"destination not visible: "+label
+    page.evaluate("history.replaceState(null,'',location.pathname+location.search);window.scrollTo({top:0,behavior:'instant'})")
+
 results=[]; failures=[]; observations=[]
 with sync_playwright() as p:
     browser=p.chromium.launch(headless=True)
@@ -72,18 +103,58 @@ with sync_playwright() as p:
                 if nav_about.count()!=1: failures.append({"about_nav":name,"device":device,"count":nav_about.count()})
                 if page.locator('.nav-links a[href="/intellectual-network.html"]').count()!=1: failures.append({"network_nav":name,"device":device})
                 if name=="about":
-                    if metrics["h1"]!="The enterprise is never quite finished" or metrics["canonical"]!="https://epistamate.com/about.html": failures.append({"about_identity":device})
-                    expected_about_links=["https://abhishek-sinha-bgl.github.io/about.html","https://www.linkedin.com/in/abhishek-sinha-bgl","https://orcid.org/0009-0006-1638-9614","https://www.thinkers360.com/tl/profiles/view/33650","/insights/research/"]
-                    actual_about_links=page.locator("main article a").evaluate_all("(els)=>els.map(a=>a.getAttribute('href'))")
-                    if actual_about_links!=expected_about_links or page.locator('.nav-links a[aria-current="page"][href="/about.html"]').count()!=1: failures.append({"about_links":device,"actual":actual_about_links})
-                    if "My professional experience shapes the inquiry, while AI helps me explore unfamiliar possibilities, challenge interpretations and reconsider my own understanding." not in page.locator("main article").inner_text(): failures.append({"about_accepted_text":device})
-                    if page.locator(".professional-profiles a").evaluate_all("(els)=>els.map(a=>a.getAttribute('href'))")!=["https://www.linkedin.com/in/abhishek-sinha-bgl","https://orcid.org/0009-0006-1638-9614","https://www.thinkers360.com/tl/profiles/view/33650"]: failures.append({"professional_profiles":device})
+                    if metrics["h1"]!="Enlarging the possibilities for human inquiry." or metrics["canonical"]!="https://epistamate.com/about.html": failures.append({"about_identity":device})
+                    main=page.locator("main.institutional-about")
+                    expected_sections={
+                        "economics-title":"What becomes worth investigating?",
+                        "intelligence-title":"Understanding can have a life beyond the question that produced it.",
+                        "judgement-title":"Cumulative Intelligence. Augmented Judgement.",
+                        "learning-title":"An institution that develops through inquiry.",
+                        "founder-title":"The enterprise is never quite finished.",
+                        "network-context":"Questions worth pursuing together."}
+                    assert main.count()==1
+                    assert main.locator("section[aria-labelledby]").evaluate_all("(els)=>els.map(e=>e.getAttribute('aria-labelledby'))")==list(expected_sections)
+                    for section_id,heading in expected_sections.items():
+                        section=main.locator('section[aria-labelledby="'+section_id+'"]')
+                        assert " ".join(section.locator("h2").inner_text().split())==heading,section_id
+                        assert len(section.inner_text().split())>=35,section_id
+                    founder=main.locator('section[aria-labelledby="founder-title"]')
+                    assert "Abhishek Sinha, Founder, Epistamate" in founder.locator(".byline").inner_text()
+                    assert founder.locator(".byline a").get_attribute("href")=="https://abhishek-sinha-bgl.github.io/about.html"
+                    assert founder.locator(".professional-profiles a").evaluate_all("(els)=>els.map(a=>[a.getAttribute('href'),a.getAttribute('rel')])")==[["https://www.linkedin.com/in/abhishek-sinha-bgl","me"],["https://orcid.org/0009-0006-1638-9614","me"],["https://www.thinkers360.com/tl/profiles/view/33650","me"]]
+                    assert "Epistamate has its origins in my experience of working with enterprises" in founder.inner_text()
+                    assert main.locator('section[aria-labelledby="learning-title"] a').evaluate_all("(els)=>els.map(a=>a.getAttribute('href'))")==[BASE,"/commissioned-research.html","/intellectual-network.html"]
+                    assert main.locator('section[aria-labelledby="network-context"] a').get_attribute("href")=="/intellectual-network.html"
+                    assert_institutional_nav(page,"/about.html")
                     if errors: failures.append({"about_page_errors":device,"errors":errors})
+                    # Exercise the actual destinations in a separate tab context, leaving the
+                    # original page untouched for keyboard and footer tests.
+                    visitor=context.new_page()
+                    try:
+                        for route in (BASE,"/commissioned-research.html","/intellectual-network.html"):
+                            visitor.goto(origin+path,wait_until="domcontentloaded")
+                            link=visitor.locator('section[aria-labelledby="learning-title"] a[href="'+route+'"]')
+                            assert link.count()==1 and link.is_visible(),route
+                            link.click()
+                            assert urlsplit(visitor.url).path==route,route
+                    finally: visitor.close()
                 footer_links=page.locator('.footer-links a')
                 actual_footer=footer_links.evaluate_all("(els)=>els.map(a=>[a.getAttribute('href'),a.textContent.trim()])")
                 expected_footer=[["/commissioned-research.html","Commissioned research"],["/possibilities.html","Possibilities"],["/workshop.html","Workshop"],["/strategy.html","Strategy"],["/epistamate_demo.html","Research Workspace"],["/advisory.html","Advisory"],["/assurance.html","Assurance"],["/engine.html","How it works"],["/insights/research/","Research"],["/insights/","Insights"],["/about.html","About"],["/intellectual-network.html","Our intellectual network"],["/commissioned-research.html#enquiry","Get in touch"]]
                 if actual_footer!=expected_footer: failures.append({"footer_links":name,"device":device,"actual":actual_footer})
-                if name=="home" and page.locator('.home-entry-actions a[href="/insights/research/"]').count()!=1: failures.append({"home_research_action":device})
+                if name=="home":
+                    action=page.locator('.hz-actions').get_by_role("link",name="Read our research →",exact=True)
+                    if action.count()!=1 or not action.is_visible() or action.get_attribute("href")!=BASE:
+                        failures.append({"home_research_action":device})
+                    else:
+                        action.focus()
+                        if not action.evaluate("(e)=>document.activeElement===e"):
+                            failures.append({"home_research_focus":device})
+                        else:
+                            with page.expect_navigation(wait_until="domcontentloaded") as destination: action.press("Enter")
+                            if page.url!=origin+BASE or destination.value.status!=200:
+                                failures.append({"home_research_destination":device,"actual":page.url})
+                            page.go_back(wait_until="domcontentloaded")
                 if name=="insights":
                     first=page.locator(".hub-record").first
                     expected=sorted(sorted(REGISTRY,key=lambda p:p["title"]),key=lambda p:(p["date"][:7],p.get("pending_release")=="first_publication",p["date"]),reverse=True)[:EDITORIAL["insights_recent_limit"]]
@@ -109,7 +180,18 @@ with sync_playwright() as p:
                     if industry_links.count()!=len(INDUSTRIES)+int(any(not p["industries"] for p in REPORTS)): failures.append({"research_industry_coverage":device})
                     if page.locator("#research-by-industry .research-discovery-links").first.locator(":scope > .research-discovery-link").count()>EDITORIAL["research_industry_inline_limit"]+1: failures.append({"research_navigation_bound":device})
                     if page.locator(".research-portfolio-motif").count()!=1: failures.append({"portfolio_motif":device})
-                    if result["featured_top"]>=h: failures.append({"catalogue_feature_below_viewport":device,"y":result["featured_top"]})
+                    assert_discovery_actions(page)
+                    result["principal_discovery_actions"]="PASS"
+                    disclosure=page.locator("#research-by-industry .research-discovery-more")
+                    if disclosure.count():
+                        assert disclosure.get_attribute("open") is None
+                        disclosure.locator("summary").focus()
+                        page.keyboard.press("Enter")
+                        assert disclosure.get_attribute("open")==""
+                        assert disclosure.locator(".research-discovery-link:visible").count()>0
+                        page.keyboard.press("Enter")
+                        assert disclosure.get_attribute("open") is None
+                    page.evaluate("window.scrollTo(0,0)")
                     result["forthcoming_cards"]=page.locator(".research-forthcoming-card").count()
                     result["forthcoming_motifs"]=page.locator(".research-industry-motif svg").count()
                     if result["forthcoming_motifs"]!=0: failures.append({"industry_motifs":device})
@@ -126,9 +208,25 @@ with sync_playwright() as p:
                     if errors: failures.append({"collection_errors":name,"device":device,"errors":errors})
                 if name in ("archive","industry","automotive","telecom","automotive-article","telecom-article","older-article","cross-published"):
                     actual=page.locator(".nav-links a").evaluate_all("(els)=>els.map(a=>a.getAttribute('href'))")
-                    if actual!=["/commissioned-research.html","/possibilities.html","/#applications","/engine.html","/insights/research/","/insights/","/intellectual-network.html","/about.html"]: failures.append({"primary_nav":name,"device":device,"actual":actual})
+                    assert_institutional_nav(page,"/insights/")
+                    # The archive exercises all six links on every viewport;
+                    # every other article page exercises its primary Research route.
+                    visitor=context.new_page()
+                    try:
+                        for route in (INSTITUTIONAL_NAV if name=="archive" else [BASE]):
+                            visitor.goto(origin+path,wait_until="domcontentloaded")
+                            toggle=visitor.locator(".nav-toggle")
+                            if toggle.is_visible():toggle.press("Enter")
+                            link=visitor.locator('.nav-links a[href="'+route+'"]')
+                            assert link.is_visible(),route
+                            link.click()
+                            assert urlsplit(visitor.url).path==route,route
+                    finally:visitor.close()
                     if name=="archive" and page.locator(".article-card").count()!=sum(p["type"] in ("article","essay") for p in REGISTRY): failures.append({"archive_coverage":device})
                 if page.locator(".publication-skip").count() or name=="about":
+                    # The discovery examination deliberately focuses and activates
+                    # anchors. Test the first Tab on a genuinely fresh document.
+                    if name=="research":page.reload(wait_until="domcontentloaded")
                     page.keyboard.press("Tab")
                     result["first_tab"]=page.evaluate("document.activeElement.textContent.trim()")
                     if result["first_tab"]!="Skip to main content": failures.append({"page":name,"device":device,"keyboard":result["first_tab"]})
@@ -160,7 +258,11 @@ with sync_playwright() as p:
             top=growth.locator(".research-report-grid").bounding_box()["y"]
             inline=growth.locator(".research-discovery-links").first.locator(":scope > .research-discovery-link").count()
             all_links=growth.locator(".research-discovery-link").count()
-            if top>=h or inline>EDITORIAL["research_industry_inline_limit"]+1 or all_links<36 or growth.locator(".research-discovery-more").get_attribute("open") is not None: failures.append({"growth_nav":device,"top":top,"inline":inline,"all":all_links})
+            try:assert_discovery_actions(growth)
+            except Exception as e:failures.append({"growth_discovery":device,"error":str(e)})
+            if inline>EDITORIAL["research_industry_inline_limit"]+1 or all_links<36 or growth.locator(".research-discovery-more").get_attribute("open") is not None or growth.evaluate("document.documentElement.scrollWidth>innerWidth+2"): failures.append({"growth_nav":device,"top":top,"inline":inline,"all":all_links})
+            if growth.locator(".research-report-grid .publication-cover-link").evaluate_all("(els)=>els.map(a=>a.getAttribute('href'))")!=[p["discovery_url"] for p in LATEST]:failures.append({"growth_latest_order":device})
+            if growth.locator(".research-report-grid").evaluate("(el)=>getComputedStyle(el).gridTemplateColumns.split(' ').length")!={"desktop":4,"tablet":2,"mobile":1}[device]:failures.append({"growth_grid":device})
             growth.screenshot(path=str(OUT/"screenshots"/f"research-growth-collapsed-{device}.png"),full_page=False,animations="disabled")
             growth.locator(".research-discovery-more summary").focus();growth.keyboard.press("Enter")
             if not growth.locator(".research-discovery-more").get_attribute("open")=="" or growth.locator(".research-discovery-more .research-discovery-link:visible").count()<32: failures.append({"growth_keyboard":device})
@@ -307,6 +409,45 @@ with sync_playwright() as p:
         if not source.startswith("/blog"): continue
         r=ctx.request.get(origin+source,max_redirects=0)
         if r.status not in (301,308) or urlsplit(r.headers.get("location","")).path!=dest: failures.append({"redirect":source,"status":r.status})
+    # Each approved standalone Explorer has its own institutional navigation,
+    # rather than the standard footer. Exercise its actual research routes.
+    explorer_paths=[e["path"] for e in json.loads((ROOT/"data/public-boundary.json").read_text())["research_explorers"]]
+    for device in ("desktop","mobile"):
+        w,h=SIZES[device]
+        ec=browser.new_context(viewport={"width":w,"height":h})
+        for rel in explorer_paths:
+            ep=ec.new_page()
+            errors=[]
+            ep.on("pageerror",lambda e:errors.append(str(e)))
+            path="/"+rel
+            publication=path.rsplit("/",1)[0]+"/"
+            try:
+                response=ep.goto(origin+path,wait_until="domcontentloaded")
+                assert response.status==200
+                nav=ep.locator("header.ep-nav")
+                assert nav.count()==1
+                actions=nav.get_by_role("navigation",name="Explorer navigation")
+                for label in ("Overview","Questions","Trail","Summary","Research & evidence"):
+                    assert actions.get_by_role("button",name=label,exact=True).is_visible(),label
+                actions.get_by_role("button",name="Research & evidence",exact=True).click()
+                ep.get_by_role("button",name="Read all professional questions",exact=True).click()
+                assert ep.locator("#explorer-guide").is_visible()
+                ep.get_by_role("button",name="Return to exploration",exact=True).click()
+                assert not ep.locator("#explorer-guide").is_visible()
+                exit_link=nav.get_by_role("link",name="Exit Explorer",exact=True)
+                assert exit_link.get_attribute("href")==publication
+                with ep.expect_navigation(wait_until="domcontentloaded") as destination: exit_link.click()
+                assert ep.url==origin+publication and destination.value.status==200
+                ep.goto(origin+path,wait_until="domcontentloaded")
+                catalogue=nav.get_by_role("link",name="Epistamate",exact=True)
+                assert catalogue.get_attribute("href")==BASE
+                with ep.expect_navigation(wait_until="domcontentloaded") as destination: catalogue.click()
+                assert ep.url==origin+BASE and destination.value.status==200
+                assert not errors,errors
+                results.append({"page":rel,"device":device,"explorer_navigation":"PASS"})
+            except Exception as e: failures.append({"page":rel,"device":device,"explorer_navigation":str(e)})
+            finally: ep.close()
+        ec.close()
     browser.close()
 server.shutdown()
 summary={"renders":len(results),"results":results,"failures":failures,"observations":observations,"read_pdf_sha256":digest,"download_pdf_sha256":downloaded,"origin":origin,"limitation":"Hosted Chromium when INSIGHTS_ORIGIN is provided; otherwise local Chromium with emulated redirects. External DOI endpoints checked separately."}

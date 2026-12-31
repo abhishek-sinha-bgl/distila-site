@@ -190,8 +190,13 @@ def build():
         pid=p["canonical_url"]+"#page"
         # Preserve an explicitly supplied canonical page description across projections.
         page_description=next((x.get("description") for x in nodes if x.get("@id")==pid and x.get("@type")=="WebPage"),None)
-        nodes=[x for x in nodes if x.get("@id")!=pid]
-        nodes.append({"@type":"WebPage","@id":pid,"url":p["canonical_url"],"mainEntity":{"@id":n["@id"]},**({"description":page_description} if page_description else {}),**({"relatedLink":peers} if peers else {})})
+        page_node={"@type":"WebPage","@id":pid,"url":p["canonical_url"],"mainEntity":{"@id":n["@id"]},**({"description":page_description} if page_description else {}),**({"relatedLink":peers} if peers else {})}
+        # The Explorer companion follows the existing WebPage node in the
+        # accepted graph. Replace in place, not by removing and appending.
+        positions=[i for i,x in enumerate(nodes) if x.get("@id")==pid]
+        if len(positions)>1:raise ValueError("Duplicate publication WebPage: "+pid)
+        if positions:nodes[positions[0]]=page_node
+        else:nodes.append(page_node)
         files[p["source"]["path"]]=write_graph(html,nodes)
     research=READ("insights/research/index.html");workshop=READ("workshop.html");poss=READ("possibilities.html")
     offers=offerings(research,workshop,poss)
