@@ -75,9 +75,14 @@
     "insights/research/portfolio-motif.svg"
   ],
   "research_explorers": [
-    {"path":"insights/research/deere-changing-economics-agricultural-production/explorer.html","sha256":"d2cdd124d72b141ff27e3c0603b109222248ad9ff71a9d300e8031c4e1c34c1f"},
-    {"path":"insights/research/ai-economics-dependable-reliance/explorer.html","sha256":"e591f14915b3ecbd972408b60bf8532376b0bef4e954f9f926ab7c11c07ce01f"},
-    {"path":"insights/research/ai-automotive-engineering-manufacturing/explorer.html","sha256":"7dbdf958fe98565c75b74bc2b6ef9b67b3dd49799b9dbddda9684d6356b91a92"}
+    {"path":"insights/research/deere-changing-economics-agricultural-production/explorer.html","sha256":"edeac7b6de26ddd0338d18f9344099bd4c74985b5113f33fa12dd0ef1e0c0005"},
+    {"path":"insights/research/ai-economics-dependable-reliance/explorer.html","sha256":"5fd4af1cee059cb821d841f8beef5df5dc2703b09c716c12acd4dc1dd1c36a2e"},
+    {"path":"insights/research/ai-automotive-engineering-manufacturing/explorer.html","sha256":"31704a355846a5e86ca0b72daf8aba5c990670cd33cf7d9fcd6e75cdd0546b42"}
+  ],
+  "research_explorer_images": [
+    {"path":"insights/research/ai-economics-dependable-reliance/explorer-sharing.jpg","sha256":"25f98da02d4e1303c42bce0047ef33f0aad01541d4363382f9ccca6df36b0892"},
+    {"path":"insights/research/deere-changing-economics-agricultural-production/explorer-sharing.jpg","sha256":"78618217a5d17c14113d1675b63c4421a70fcf376a3c1aab542a2d5a46cfd8b0"},
+    {"path":"insights/research/ai-automotive-engineering-manufacturing/explorer-sharing.jpg","sha256":"c044be9a481c00e2f74286102705983f814b7b73e40e42d27aed059243b2dc2b"}
   ],
   "runtime_functions": [
     "api/research.js",

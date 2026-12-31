@@ -5,9 +5,20 @@ import crypto from "node:crypto";
 import {institutionalNavigation} from "./institutional-navigation.mjs";
 import {isPublic,publicInstitutionalArtifacts} from "./publication-expressions.mjs";
 import {reportsOf} from "./publication-discovery.mjs";
+import {projectExplorerSources,explorerGuides,projectExplorerPublication,projectExplorerSitemap} from "./research-explorer-discovery.mjs";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."), out=path.join(root,"public-build");
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),"utf8"));
 const p=read("data/public-boundary.json"), registry=read("data/publications.json"), approved=new Set();
+// Check managed discovery projections before serving approved standalone bytes.
+projectExplorerSources(root,registry,p,{check:true});
+const guides=explorerGuides(root), sitemap=fs.readFileSync(path.join(root,"sitemap.xml"),"utf8");
+if(projectExplorerSitemap(sitemap,guides)!==sitemap)throw Error("Stale Explorer sitemap projection");
+for(const work of registry.publications){
+ if(!Object.keys(guides).some(slug=>work.canonical_url==="https://epistamate.com/insights/research/"+slug+"/"))continue;
+ const actual=fs.readFileSync(path.join(root,work.source.path),"utf8");
+ if(projectExplorerPublication(work,actual,guides)!==actual)throw Error("Stale publication guide "+work.id);
+}
+
 function add(rel){
  if(typeof rel!=="string"||rel.startsWith("/")||rel.includes("\\")||rel.split("/").some(x=>!x||x==="."||x===".."||x.startsWith(".")))throw Error("Unsafe public path");
  const src=path.join(root,rel), st=fs.lstatSync(src);
@@ -22,6 +33,12 @@ for(const e of p.research_explorers||[]){
  if(!/^insights\/research\/[^/]+\/explorer\.html$/.test(e.path)||!/^[0-9a-f]{64}$/.test(e.sha256)||standalone.has(e.path)||approved.has(e.path))throw Error("Invalid standalone research explorer");
  if(hash(e.path)!==e.sha256)throw Error("Unapproved Explorer bytes "+e.path);
  standalone.add(e.path);add(e.path);
+}
+// Sharing artwork is separately approved and pinned; no unrelated assets are included.
+for(const e of p.research_explorer_images||[]){
+ if(!/^insights\/research\/[^/]+\/explorer-sharing\.jpg$/.test(e.path)||!/^[0-9a-f]{64}$/.test(e.sha256)||approved.has(e.path)||!standalone.has(e.path.replace(/explorer-sharing\.jpg$/,"explorer.html")))throw Error("Invalid Explorer sharing image");
+ if(hash(e.path)!==e.sha256)throw Error("Unapproved Explorer sharing image bytes "+e.path);
+ add(e.path);
 }
 function images(dir){for(const e of fs.readdirSync(path.join(root,dir),{withFileTypes:true})){
  const f=dir+"/"+e.name;if(e.isSymbolicLink())throw Error("Symlink "+f);

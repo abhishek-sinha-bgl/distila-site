@@ -3,6 +3,7 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {sortP,reportsOf,reportIndustries,enterpriseReports,coverInfo} from "./publication-discovery.mjs";
 import {role,isPublic,reportArtifact,validateInstitutionalArtifacts,publicInstitutionalArtifacts} from "./publication-expressions.mjs";
+import {explorerGuides,validateGuides,projectExplorerSitemap} from "./research-explorer-discovery.mjs";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
 const typeLabels={"institutional_report":"Institutional report","article":"Article","essay":"Individual essay","technical_paper":"Technical paper"};
@@ -115,7 +116,8 @@ const overview=read("insights/index.html");
 const nav=overview.match(/<nav class="nav">[\s\S]*?<\/nav>/)[0];
 const footer=overview.match(/<footer[\s\S]*?<\/footer>/)[0];
 const expected=render(data,nav,footer), target="insights/publications/index.html";
-const sitemap=read("sitemap.xml"), projectedSitemap=projectSitemap(data,sitemap);
+const sitemap=read("sitemap.xml"), guides=explorerGuides(root),projectedSitemap=projectExplorerSitemap(projectSitemap(data,sitemap),guides);
+validateGuides(guides,data,JSON.parse(read("data/public-boundary.json")));
 if(process.argv.includes("--check")){
  if(read(target)!==expected)throw Error("Generated catalogue stale; run node scripts/generate_publications.mjs");
  if(sitemap!==projectedSitemap)throw Error("Sitemap projection stale; run node scripts/generate_publications.mjs");
