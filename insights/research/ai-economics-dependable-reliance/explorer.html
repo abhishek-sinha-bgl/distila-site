@@ -25,12 +25,39 @@
 @media(min-width:1050px) and (min-height:621px){.field{padding-bottom:22px}.field-help{bottom:5px;right:15px;max-width:calc(100% - 30px);line-height:12px}}
 .protection-mobile-note{display:none}
 @media(max-width:1049px),(max-height:620px){.experience:has(#records) .protection-mobile-note{display:block;color:#d1e0dd;font-size:13px;line-height:1.4;margin:10px 0 2px;padding:9px 11px;border-left:2px solid var(--gold);background:#ffca830b}.scene .protection-qualification{display:none}}
+
+/* Institutional navigation maintenance: shell only. */
+header.ep-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;padding:6px 3vw;box-sizing:border-box;position:sticky;top:0;z-index:5}
+header.ep-nav .ep-identity{display:flex;align-items:center;gap:10px;min-width:0;flex:none}
+header.ep-nav .brand{display:flex;align-items:baseline;gap:9px;white-space:nowrap;margin:0}
+header.ep-nav .ep-wordmark{font:inherit;color:inherit;text-decoration:none}
+header.ep-nav .ep-wordmark:hover{text-decoration:underline}
+header.ep-nav .ep-title{display:inline;font:10px/1.15 system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;opacity:.8;margin:0}
+header.ep-nav .ep-actions{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;margin:0}
+header.ep-nav .ep-actions button,header.ep-nav .ep-exit{font:500 12px/1.2 system-ui,sans-serif;white-space:nowrap;min-height:30px;padding:6px 8px;box-sizing:border-box}
+header.ep-nav .ep-exit,.ep-dialog-exit{display:inline-flex;align-items:center;justify-content:center;color:inherit;border:1px solid currentColor;border-radius:4px;text-decoration:none;white-space:nowrap}
+.ep-dialog-exit{font:500 12px/1.2 system-ui,sans-serif;padding:7px 9px;margin-inline:4px}
+header.ep-nav a:focus-visible,header.ep-nav button:focus-visible,.ep-dialog-exit:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+header.ep-nav .ep-exit:hover,.ep-dialog-exit:hover{text-decoration:underline}
+.ep-research-consult{margin:10px 0}
+.ep-question-list{display:grid;gap:8px;margin:12px 0}
+.ep-question-list button{text-align:left;white-space:normal}
+@media(max-width:1190px){header.ep-nav .ep-title{display:none}}
+@media(max-width:800px){
+ header.ep-nav{height:auto!important;min-height:0;flex-wrap:wrap;gap:5px;padding:7px 12px;align-items:center;justify-content:flex-start}
+ header.ep-nav .ep-identity{width:100%;justify-content:space-between}
+ header.ep-nav .brand{font-size:21px}
+ header.ep-nav .ep-title{display:inline;font-size:9px;letter-spacing:.5px}
+ header.ep-nav .ep-actions{width:100%;flex-wrap:wrap;justify-content:flex-start;gap:4px}
+ header.ep-nav .ep-actions button,header.ep-nav .ep-exit{min-height:32px;padding:6px 8px}
+}
+@media(max-width:360px){header.ep-nav .ep-title{display:none}}
 </style></head><body>
-<header class="top"><div class="brand">Epistamate <span>Research experience · The Promise</span></div><nav class="top-right" aria-label="Explorer navigation"><span class="experiment">Research companion</span><button id="prev" onclick="back()">← Back</button><button onclick="go('home')">Overview</button><button onclick="choose()">Questions</button><button onclick="trail()">Trail</button><button onclick="trail('summary')">Summary</button><button onclick="reference()">Case code<span id="saving" hidden> · saved</span></button><button id="research">Research &amp; evidence ↗</button></nav></header>
+<header class="ep-nav top"><div class="ep-identity"><div class="brand"><a class="ep-wordmark" href="/insights/research/">Epistamate</a><span class="ep-title">The Promise</span></div><a class="ep-exit" href="/insights/research/ai-economics-dependable-reliance/">Exit Explorer</a></div><nav class="ep-actions top-right" aria-label="Explorer navigation"><button type="button" id="prev" onclick="back()">← Back</button><button type="button" onclick="go('home')">Overview</button><button type="button" onclick="choose()">Questions</button><button type="button" onclick="trail()">Trail</button><button type="button" onclick="trail('summary')">Summary</button><button type="button" id="research">Research &amp; evidence</button></nav></header>
 <main id="room" class="experience"><div class="heading"><div><div class="chapter" id="chapter"></div><h1 id="title" tabindex="-1"></h1></div><div><p class="context" id="context"></p><div class="head-lens" id="lens" aria-label="Professional perspective"></div><p class="lens-insight" id="lens-insight" hidden></p></div></div>
 <div class="field" id="field"><span class="field-note">Constructed illustration · <span class="scope">not a forecast</span><span id="connected-note" hidden> · Connected case, separate assumptions</span></span><svg id="scene" class="scene" viewBox="0 0 1150 480" role="group" aria-label="Interactive economic environment" xmlns="http://www.w3.org/2000/svg"></svg><span class="field-help">Select a highlighted element · Tab / Enter also works</span></div>
 <div><p class="protection-mobile-note">Binding protections constrain every option. No quantitative release amount is assumed.</p><div id="mobileChoices" class="mobile-choices" aria-label="Alternative circumstance controls"></div><div class="outcome"><section class="outcome-main" aria-live="polite" aria-atomic="true"><div class="result-tag" id="result-tag"></div><h2 class="result" id="result"></h2><p class="reason" id="reason"></p><p class="answer" id="answer" hidden></p><button id="details-trigger" onclick="caseDetails()">Conditions, perspective &amp; evidence ↗</button></section><section class="next"><div class="route-heading">Follow a connection</div><div id="paths" class="invitations" aria-live="polite"></div><button id="bridge" class="bridge" hidden onclick="follow(2)"></button></section></div></div></main>
-<dialog class="drawer" aria-label="Research, context and exploration record"><div class="drawer-head"><div id="tools"></div><button onclick="modal.close()">Close ×</button></div><article class="drawer-body"></article></dialog>
+<dialog class="drawer" aria-label="Research, context and exploration record"><div class="drawer-head"><div id="tools"></div><a class="ep-dialog-exit" href="/insights/research/ai-economics-dependable-reliance/">Exit Explorer</a><button onclick="modal.close()">Close ×</button></div><article class="drawer-body"></article></dialog>
 <div id="meaning" hidden></div><div class="sr-only" id="live" aria-live="polite"></div>
 <script>
 
@@ -39,7 +66,7 @@ const intro=`<div class="split cover"><section><small>Research companion · Edit
 <p class=lead>What can a business responsibly promise?</p>
 <p>A supplier’s promise can free capital and change what you invest in today, even if you never call on it. Better understanding may help you commit, qualify the terms, keep a fallback or decline.</p>
 <p>Could frontier AI help you spot weakening capacity in time to act? Would an ordinary check or a different contract do as much at lower cost?</p>
-<p class=muted>This companion to Jason McGill and Abhishek Sinha’s research lets you test constructed comparisons against the published argument. A laptop or desktop gives the fullest view.</p><small>Begin exploration</small><div class=starters><button data-to=spare onclick="go('spare')">Could we give up a capability we own?</button><button data-to=warning onclick="go('warning')">How much warning would we need?</button><button data-to=refund onclick="go('refund')">Would AI get money to people sooner?</button><button data-to=common onclick="go('common')">What if everyone follows the same AI advice?</button></div><button class=primary onclick="choose()">All questions →</button><p class=muted style="margin-top:12px"><a href="https://epistamate.com/insights/research/ai-economics-dependable-reliance/" target="_blank" rel="noopener noreferrer">Report &amp; executive note ↗</a></p><p class=muted>Adapted from the joint research © 2026 Jason McGill and Abhishek Sinha, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Wording, diagrams and interactive variations are adaptations. Branding excluded.</p></section>
+<p class=muted>This companion to Jason McGill and Abhishek Sinha’s research lets you test constructed comparisons against the published argument. A laptop or desktop gives the fullest view.</p><small>Begin exploration</small><div class=starters><button data-to=spare onclick="go('spare')">Could we give up a capability we own?</button><button data-to=warning onclick="go('warning')">How much warning would we need?</button><button data-to=refund onclick="go('refund')">Would AI get money to people sooner?</button><button data-to=common onclick="go('common')">What if everyone follows the same AI advice?</button></div><button class=primary onclick="choose()">All questions →</button><p class=muted style="margin-top:12px"><a href="https://epistamate.com/insights/research/ai-economics-dependable-reliance/" target="_blank" rel="noopener noreferrer">Open originating research in new tab ↗</a></p><p class=muted>Adapted from the joint research © 2026 Jason McGill and Abhishek Sinha, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Wording, diagrams and interactive variations are adaptations. Branding excluded.</p></section>
 <section class=ink><small>Illustration · No calls for spares</small>
 <svg viewBox="0 0 420 264" role=img aria-label="A manufacturer replenishes a wholesaler. Six workshops draw on its stock and can offer repairs to customers. Subscriptions can fund readiness.">
 <defs><g id="shop" stroke="#ade7d1" stroke-width="1.6" fill="#174752"><path d="M0 18L24 4 48 18V53H0Z"/><path d="M8 53V26H40V53M8 32H40M8 38H40M8 44H40" fill="none"/></g></defs>
@@ -204,7 +231,8 @@ function trail(mode='trail'){
  else if(mode==='map')body='<p>Each branch grows from its parent. Select a moment to restore it. Expand its invitations to see what was offered.</p><div class=branches tabindex=0><ul class=tree>'+roots.map(node).join('')+'</ul></div>'
  else if(mode==='trail')body='<p>Latest first · select to restore</p>'+log.map((s,j)=>R[s.k]?card(j):'').reverse().join('')
  else body='<p>Grouped by question across branches. Select the text to copy it.</p><textarea readonly aria-label="Inquiry summary"></textarea><button onclick="$(\'textarea\').select()">Select text</button>'
- panel('<div class=tabs>'+tabs+'</div>',body+'<button onclick="clearAll()">Clear trail & start afresh</button>')
+ panel('<div class=tabs>'+tabs+'</div>',body+'<div class="row"><button onclick="reference()">Case code<span id="saving" hidden> · saved</span></button><button onclick="clearAll()">Clear trail & start afresh</button></div>')
+ if($('#saving'))$('#saving').hidden=!remember
  if($('textarea'))$('textarea').value=brief()
  if(mode==='map'&&$('.tree [aria-current=true]'))$('.tree [aria-current=true]').scrollIntoView({block:'nearest'})
 }
@@ -273,7 +301,7 @@ function recall(t){
 }
 function retain(){
  if(remember&&R[now().k])try{localStorage.setItem(slot,token(now()))}catch{remember=false}
- $('#saving').hidden=!remember
+ if($('#saving'))$('#saving').hidden=!remember
 }
 function navigate(replace=false){
  const data={run,pos,from:replace?null:history.state?.pos}
@@ -312,7 +340,7 @@ function reference(){
 }
 function change(f,v,id){if(now()[f]!==v)push({...now(),[f]:v,parent:pos,answer:''},id||f+v)}
 function choose(){panel('<small>Enter anywhere</small>','<h2>Which promise is on your mind?</h2><div class=entry>'+[...Object.keys(entries),...Object.keys(R).filter(k=>!entries[k])].map(k=>`<button class=path data-to="${k}" onclick="go('${k}')"><small>${R[k].label}</small><b>${entries[k]||R[k].question}</b></button>`).join('')+'</div>')}
-function basis(){let v=R[now().k];panel('<small>Edition 1.0 · research context</small>',`<h2>${v.question}</h2><p>${v.opening}</p><h3>${v.predict}</h3><p>${v.reconsider}</p><small>${v.reference}</small><p>${v.evidence}</p><p>${v.limit}</p><p>Numbers in brackets refer to the report bibliography. These comparisons are constructed illustrations. Analogies do not establish equivalent outcomes.</p><a href="https://epistamate.com/insights/research/ai-economics-dependable-reliance/" target="_blank" rel="noopener noreferrer">Read the original research ↗</a>`)}
+function basis(){let v=R[now().k];panel('<small>Edition 1.0 · research context</small>',`<h2>${v.question}</h2><p>${v.opening}</p><h3>${v.predict}</h3><p>${v.reconsider}</p><small>${v.reference}</small><p>${v.evidence}</p><p>${v.limit}</p><p>Numbers in brackets refer to the report bibliography. These comparisons are constructed illustrations. Analogies do not establish equivalent outcomes.</p><a href="https://epistamate.com/insights/research/ai-economics-dependable-reliance/" target="_blank" rel="noopener noreferrer">Open originating research in new tab ↗</a>`)}
 function elsewhere(){let {k}=now();panel('<small>Illustration only · '+lenses[k][6]+'</small>',`<h2>${transfer[k][0]}</h2><p>${transfer[k][1]}</p>Which condition would differ in your setting? No equivalent outcome is assumed.`)}
 function move(el){if(!matchMedia('(prefers-reduced-motion: reduce)').matches)el.animate([{opacity:.35,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:230})}
 let last={}
@@ -516,7 +544,7 @@ const aboutText='<h2>AI and the Economics of Dependable Reliance</h2><p>What can
 function caseDetails(){
  let s=now(),v=R[s.k];if(!v){panel('<small>Research companion · Edition 1.0</small>',aboutText);return}
  let c=v.choices[s.i],p=s.p;const linkContext=s.why?'<p class="boundary"><small>Connected examination · separate assumptions</small>'+esc(s.why)+'</p>':'';
- panel('<small>Constructed case · Edition 1.0</small>', '<h2>'+esc(v.question)+'</h2>'+linkContext+'<p>'+esc(v.opening)+'</p><small>Selected circumstance · '+esc(c.label)+'</small><h3>'+esc(c.result)+'</h3><p>'+esc(c.reason)+'</p>'+visual(s)+'<div class="boundary"><small>Where the inference stops</small><p>'+esc(v.limit)+'</p></div><h3>Professional interpretations</h3>'+[0,1].map(j=>'<small>'+esc(lenses[s.k][j])+(p===j?' · selected':'')+'</small><p>'+esc(meaningFor({...s,p:j}))+'</p><p>'+esc(v.questions[j])+'</p>').join('')+'<h3>Published evidence</h3><small>'+esc(v.reference)+'</small><p>'+esc(v.evidence)+'</p><h3>Reconsider the relationship</h3><p>'+esc(v.predict)+'</p><p>'+esc(v.reconsider)+'</p><h3>Consider an analogous question</h3><p>'+esc(transfer[s.k][0])+'</p><p>'+esc(transfer[s.k][1])+'</p><p>No equivalent outcome is assumed. Numbers in brackets refer to the report bibliography.</p><h3>Compare all circumstances</h3>'+options('i',v.choices.map(x=>x.label))+'<h3>Connected research invitations</h3>'+s.shown.map(([k,w],j)=>'<button class="path" onclick="follow('+j+')"><b>'+esc(R[k].question)+'</b><span>'+esc(w)+'</span></button>').join('')+'<p><a href="'+publicReport+'" target="_blank" rel="noopener noreferrer">Read the original research ↗</a></p><p class="muted">Joint research © 2026 Jason McGill and Abhishek Sinha · Edition 1.0 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Adapted wording, diagrams and interactive variations; branding excluded.</p>');
+ panel('<small>Constructed case · Edition 1.0</small>', '<h2>'+esc(v.question)+'</h2>'+linkContext+'<p>'+esc(v.opening)+'</p><small>Selected circumstance · '+esc(c.label)+'</small><h3>'+esc(c.result)+'</h3><p>'+esc(c.reason)+'</p>'+visual(s)+'<div class="boundary"><small>Where the inference stops</small><p>'+esc(v.limit)+'</p></div><h3>Professional interpretations</h3>'+[0,1].map(j=>'<small>'+esc(lenses[s.k][j])+(p===j?' · selected':'')+'</small><p>'+esc(meaningFor({...s,p:j}))+'</p><p>'+esc(v.questions[j])+'</p>').join('')+'<h3>Published evidence</h3><small>'+esc(v.reference)+'</small><p>'+esc(v.evidence)+'</p><h3>Reconsider the relationship</h3><p>'+esc(v.predict)+'</p><p>'+esc(v.reconsider)+'</p><h3>Consider an analogous question</h3><p>'+esc(transfer[s.k][0])+'</p><p>'+esc(transfer[s.k][1])+'</p><p>No equivalent outcome is assumed. Numbers in brackets refer to the report bibliography.</p><h3>Compare all circumstances</h3>'+options('i',v.choices.map(x=>x.label))+'<h3>Connected research invitations</h3>'+s.shown.map(([k,w],j)=>'<button class="path" onclick="follow('+j+')"><b>'+esc(R[k].question)+'</b><span>'+esc(w)+'</span></button>').join('')+'<p><a href="'+publicReport+'" target="_blank" rel="noopener noreferrer">Open originating research in new tab ↗</a></p><p class="muted">Joint research © 2026 Jason McGill and Abhishek Sinha · Edition 1.0 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Adapted wording, diagrams and interactive variations; branding excluded.</p>');
 }
 function meaningFor(s){const {k,i,p}=s;return k==='common'?paired[i][p]:k==='price'&&i===0?['AI may make genuine checks cheaper and persuasive claims cheaper too. Ask what the certificate actually tests before changing an investment.','A polished certificate may leave your extra readiness invisible. What evidence could buyers check without relying on the same omissions?'][p]:positions[k][p]}
 function startLocal(){modal.close();push({k:'spare',i:0,l:0,p:0,why:'',parent:pos,answer:''})}
