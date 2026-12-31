@@ -2,50 +2,106 @@
   "ai-economics-dependable-reliance": {
     "title": "The Promise",
     "question": "What can a business responsibly promise?",
-    "description": "Examine the conditions under which businesses and their counterparts can responsibly build on a promise, including readiness, warning, authority, incentives and common intelligence.",
+    "description": "Explore 26 constructed professional questions across six territories: productive freedom, readiness, interdependence, warning, authority and economic incidence. Based on joint Edition 1.0 research; not forecasts.",
     "boundary": "The circumstances are constructed illustrations from the joint research by Jason McGill and Abhishek Sinha, not reported enterprise results or forecasts.",
     "cases": [
       {
         "key": "spare",
-        "question": "Could we give up a capability we own?",
+        "question": "Can we stop holding our own spare?",
         "context": "Six workshops each hold a motor. A wholesaler offers same-day dispatch. Imagine a month with no orders. Has the arrangement done anything of value?",
         "provenance": "Edition 1.0 · §§1–2 · Exhibits 1–2 · [1, 3–5, 37]",
         "qualification": "A dispatch commitment leaves transit and installation to examine. Compensation cannot operate the repair bay."
       },
       {
+        "key": "rationalise",
+        "question": "How much capital was really released?",
+        "context": "A customer reports lower inventory after introducing external provision, auditing and removing obsolete stock. Compare the available alternatives. Later constructed comparison grounded in Edition 1.0; not a reported enterprise outcome.",
+        "provenance": "Edition 1.0 §2 [3]",
+        "qualification": "No aggregate release amount or causal attribution follows from the reported 37% customer inventory-capital reduction in five months."
+      },
+      {
+        "key": "recovery",
+        "question": "Is compensation equivalent to restoring work?",
+        "context": "A failed external provision interrupts a productive activity. Compare a financial remedy, an available replacement and both together. Later constructed comparison grounded in Edition 1.0; not a reported enterprise outcome.",
+        "provenance": "Edition 1.0 §2 [4–5,37]",
+        "qualification": "No damage valuation or equivalence of compensation and income is inferred. The Air New Zealand FY2025 measures are distinct, not a net contractual calculation."
+      },
+      {
+        "key": "recommit",
+        "question": "Do successful promises change future exposure?",
+        "context": "A workshop uses released resources to expand repair work after a year of timely supply. Consider its fallback under changed requirements. Later constructed comparison grounded in Edition 1.0; not a reported enterprise outcome.",
+        "provenance": "Edition 1.0 §§1–2, 8 [36–37]",
+        "qualification": "Constructed feedback mechanism, not a measured causal effect or proof that reliance was a mistake."
+      },
+      {
         "key": "price",
-        "question": "Who pays to keep a supplier ready?",
+        "question": "Will customers pay for readiness?",
         "context": "Two suppliers achieved the same delivery record. One funds extra stock and qualified staff. The other offers a cheaper unconditional guarantee. What could change a buyer’s choice?",
         "provenance": "Edition 1.0 · §§3, 6, 10 · [23, 31–33]",
         "qualification": "Evidence cannot furnish missing equipment. A technically possible offer can still be uneconomic. The full feedback from assurance to revenue to capacity remains prospective."
       },
       {
-        "key": "warning",
-        "question": "How late can we leave a change of supplier?",
-        "context": "A wholesaler still delivers on time, but its replenishment arrangements are weakening. Your workshop needs motors by a fixed date. A replacement source takes four weeks to qualify and supply them. Assume immediate action, credible information and enough capacity.",
-        "provenance": "Edition 1.0 · §8 · Exhibit 3 · [37]",
-        "qualification": "Time alone cannot establish the value or reliability of a warning. A premature alarm can induce costly switching."
+        "key": "readiness",
+        "question": "What is being bought in a month without orders?",
+        "context": "No urgent motor is ordered this month. The service must remain available tomorrow. Compare ways of supporting idle readiness. Later constructed comparison grounded in Edition 1.0; not a reported enterprise outcome.",
+        "provenance": "Edition 1.0 §§1,6",
+        "qualification": "No reservation fee, margin or capacity cost is estimated. Funding is necessary but not sufficient for actual availability."
       },
       {
-        "key": "refund",
-        "question": "Would AI get money to people sooner?",
-        "context": "One of 1,000 refunds of $100 is disputed. A whole-batch hold protects the exposure. Assume the other 999 are verified, the dispute can be protected separately and the transaction can be executed. What changes if only the processing technology changes?",
-        "provenance": "Edition 1.0 · §§3–4 · [1, 10]",
-        "qualification": "Earlier principal is not wealth created. Split authority, reliable evidence and working execution must coexist. The rule and technology may be complementary."
+        "key": "tailor",
+        "question": "When does a differentiated service become worthwhile?",
+        "context": "A supplier could offer customer-specific response conditions, but understanding, validation and negotiation cost resources before any order. Later constructed comparison grounded in Edition 1.0; not a reported enterprise outcome.",
+        "provenance": "Edition 1.0 §3 [31]",
+        "qualification": "No constructed service rates or cost estimates. Technical possibility does not establish viable service economics."
+      },
+      {
+        "key": "compare",
+        "question": "Which improvement belongs to technology?",
+        "context": "Compare an existing restricted process, a conventional process given legitimate discretion, and AI under the same discretion. Later constructed comparison grounded in Edition 1.0; not a reported enterprise outcome.",
+        "provenance": "Edition 1.0 §3 comparator table, §10",
+        "qualification": "Qualitative counterfactual; neither incremental AI effect nor cost advantage is established."
       },
       {
         "key": "fallback",
-        "question": "What if everyone calls on the same backup?",
+        "question": "Is our backup really independent?",
         "context": "Six workshops and their wholesaler each name the same nearby source. Assume one suitable motor is available there. Compare the calls on that stock.",
         "provenance": "Edition 1.0 · §7 · [1, 9, 34]",
         "qualification": "Shared supply can outperform isolated holdings. These cases establish neither the likelihood of simultaneous demand nor an optimal stock level."
       },
       {
-        "key": "dispatch",
-        "question": "Can the warehouse release the shipment?",
-        "context": "Payment has settled. A ready warehouse needs confirmation before its dispatch cutoff. Compare what the team can do without changing settlement.",
-        "provenance": "Edition 1.0 · §1 · [1]",
-        "qualification": "A single timely release cannot establish the ability to deliver a continuing service under future demand."
+        "key": "common",
+        "question": "If each workshop gets better advice, who gets supplied?",
+        "context": "Workshops are choosing backup suppliers. Checking and adapting shared advice takes work. Capacity and allocation rights are unknown.",
+        "provenance": "Edition 1.0 · §7 · p. 9 and §9 · p. 11 · [1, 21, 34–35]",
+        "qualification": "Qualitative illustration. Common advice can concentrate demand or help coordination. Neither capacity, willingness, authority nor fulfilment follows from the advice."
+      },
+      {
+        "key": "priority",
+        "question": "When two customers have claims, who can receive the resource?",
+        "context": "Two urgent calls require the only available compatible motor. Ignore probabilities; vary the allocation arrangement. Later constructed comparison grounded in Edition 1.0; not a reported enterprise outcome.",
+        "provenance": "Edition 1.0 §§1,7,10",
+        "qualification": "One motor cannot meet two simultaneous immediate requirements without a substitute. No legal priority or optimal allocation is inferred."
+      },
+      {
+        "key": "dependencies",
+        "question": "Do separate reserves really provide separate recovery?",
+        "context": "Two arrangements identify separate stock. Trace the remaining dependencies before treating them as independent. Later constructed comparison grounded in Edition 1.0; not a reported enterprise outcome.",
+        "provenance": "Edition 1.0 §§2,7 [9,34]",
+        "qualification": "No reliability probability or independence estimate; a shared dependency is not necessarily a failure."
+      },
+      {
+        "key": "independence",
+        "question": "What makes a second assessment genuinely independent?",
+        "context": "Two assessments support the same supplier choice. Consider how their evidence and incentives relate. Later constructed comparison grounded in Edition 1.0; not a reported enterprise outcome.",
+        "provenance": "Edition 1.0 §§6–7 [23,35]",
+        "qualification": "Agreement is not evidence of correctness by itself. No quantitative error-correlation assumption."
+      },
+      {
+        "key": "warning",
+        "question": "Would two more weeks change our options?",
+        "context": "A wholesaler still delivers on time, but its replenishment arrangements are weakening. Your workshop needs motors by a fixed date. A replacement source takes four weeks to qualify and supply them. Assume immediate action, credible information and enough capacity.",
+        "provenance": "Edition 1.0 · §8 · Exhibit 3 · [37]",
+        "qualification": "Time alone cannot establish the value or reliability of a warning. A premature alarm can induce costly switching."
       },
       {
         "key": "disclosure",
@@ -53,6 +109,34 @@
         "context": "The wholesaler sees weakening supplies. The workshop has quietly taken on faster repairs. Neither sees why a previously tolerable delay now matters.",
         "provenance": "Edition 1.0 · §9 · [20, 24, 36]",
         "qualification": "These are possible incentives. Disclosure duties and accountability still apply. No observed behaviour or penalty effect is estimated."
+      },
+      {
+        "key": "responses",
+        "question": "When is a warning actually exercisable?",
+        "context": "Four weeks are available and ordinary replacement takes four weeks. Compare complementary conditions; no extra time is introduced. Later constructed comparison grounded in Edition 1.0; not a reported enterprise outcome.",
+        "provenance": "Edition 1.0 §8 Exhibit 3 [37]",
+        "qualification": "This qualitative equality-boundary extension introduces no new duration estimate. Four weeks is the constructed original comparator."
+      },
+      {
+        "key": "jointknowledge",
+        "question": "Who knows that deterioration is material?",
+        "context": "The supplier sees weakening replenishment; the customer sees increased dependence. Compare unilateral and connected understanding. Later constructed comparison grounded in Edition 1.0; not a reported enterprise outcome.",
+        "provenance": "Edition 1.0 §9 [36]",
+        "qualification": "No disclosure duty or severity score inferred; relevant lawful sharing and authority remain necessary."
+      },
+      {
+        "key": "evidence",
+        "question": "What does a successful record fail to show?",
+        "context": "Two operations have identical recorded reversals. Their unrecognised errors among people who never appeal may differ. Later constructed comparison grounded in Edition 1.0; not a reported enterprise outcome.",
+        "provenance": "Edition 1.0 §§5,9 [18–22,26]",
+        "qualification": "No hidden error rate, model effect or causal estimate; comparable measures do not establish equal underlying outcomes."
+      },
+      {
+        "key": "dispatch",
+        "question": "The payment settled. Can we ship?",
+        "context": "Payment has settled. A ready warehouse needs confirmation before its dispatch cutoff. Compare what the team can do without changing settlement.",
+        "provenance": "Edition 1.0 · §1 · [1]",
+        "qualification": "A single timely release cannot establish the ability to deliver a continuing service under future demand."
       },
       {
         "key": "review",
@@ -69,81 +153,286 @@
         "qualification": "No cause is attributed to the actual reserve holder. Binding protections constrain every option. This is an analytical comparison, not advice about a particular dispute."
       },
       {
-        "key": "common",
-        "question": "If each workshop gets better advice, who gets supplied?",
-        "context": "Workshops are choosing backup suppliers. Checking and adapting shared advice takes work. Capacity and allocation rights are unknown.",
-        "provenance": "Edition 1.0 · §7 · p. 9 and §9 · p. 11 · [1, 21, 34–35]",
-        "qualification": "Qualitative illustration. Common advice can concentrate demand or help coordination. Neither capacity, willingness, authority nor fulfilment follows from the advice."
+        "key": "coverage",
+        "question": "Have all the obligations been identified?",
+        "context": "A batch is presented for partial release. A record of verified included items is not necessarily a complete population of obligations. Later constructed comparison grounded in Edition 1.0; not a reported enterprise outcome.",
+        "provenance": "Edition 1.0 §3 [1]",
+        "qualification": "No omitted count or release amount beyond the existing published refund comparison. Completeness and validity are separate."
+      },
+      {
+        "key": "competence",
+        "question": "What capability remains after routine work is automated?",
+        "context": "Routine checks may fall while exceptional situations still need knowledge, authority and collaboration. Consider alternative arrangements. Later constructed comparison grounded in Edition 1.0; not a reported enterprise outcome.",
+        "provenance": "Edition 1.0 §§5,7,9 [20,28]",
+        "qualification": "No staffing or automation effect estimated. Learning improvements as well as loss of practice are plausible."
+      },
+      {
+        "key": "refund",
+        "question": "Did AI free the money?",
+        "context": "One of 1,000 refunds of $100 is disputed. A whole-batch hold protects the exposure. Assume the other 999 are verified, the dispute can be protected separately and the transaction can be executed. What changes if only the processing technology changes?",
+        "provenance": "Edition 1.0 · §§3–4 · [1, 10]",
+        "qualification": "Earlier principal is not wealth created. Split authority, reliable evidence and working execution must coexist. The rule and technology may be complementary."
+      },
+      {
+        "key": "incidence",
+        "question": "Is one participant’s saving a collective gain?",
+        "context": "A workshop reduces its holding cost under an external arrangement. Compare whether resources are eliminated, transferred or consumed by additional protection. Later constructed comparison grounded in Edition 1.0; not a reported enterprise outcome.",
+        "provenance": "Edition 1.0 §§2–3,10",
+        "qualification": "No aggregate quantified saving; equal scope, protection, time horizon and use of real resources required."
+      },
+      {
+        "key": "institution",
+        "question": "Which arrangement makes the commitment exercisable?",
+        "context": "A technically possible service requires rights, practical means to act and terms that sustain readiness. Compare incomplete and complementary arrangements. Later constructed comparison grounded in Edition 1.0; not a reported enterprise outcome.",
+        "provenance": "Edition 1.0 §§4,10 [8–12,29–31]",
+        "qualification": "No universal contractual or legal conclusion. Actual institutional arrangements and applicable law determine rights."
       }
     ],
     "datePublished": "2026-12-30",
     "dateModified": "2026-12-31",
-    "image": "insights/research/ai-economics-dependable-reliance/explorer-sharing.jpg"
+    "image": "insights/research/ai-economics-dependable-reliance/explorer-sharing.jpg",
+    "generation1Sha256": "edbed2d44e1e38fa74e77d60ace66be69e0ba68cbf1d70304640efa74e2199c7"
   },
   "deere-changing-economics-agricultural-production": {
     "title": "Seasons of Value",
     "question": "What if better farming means fewer sales?",
-    "description": "Explore how farm choices, machinery relationships and complementary capabilities could change the economics of agricultural activity.",
+    "description": "Explore 32 questions across six professional interests in the economics of agricultural production.",
     "boundary": "The interactive circumstances are constructed examinations, not reported enterprise results or forecasts. Some comparisons extend Edition 1.2 and are identified as constructed or supplementary.",
     "cases": [
-      {
-        "key": "repair",
-        "question": "Who keeps a machine working when every hour matters?",
-        "context": "Compare four repair situations and the skills, parts and commitments each may require. Actual availability and turnaround remain open questions.",
-        "provenance": "Edition 1.2, chapter 5, references 5 and 27–32. Subsequent confirmation for this Explorer: Deere’s Form 10-K filed 17 December 2026 and the FTC register.",
-        "qualification": "The negotiated order still required court approval in the sources examined. Later court action remains unconfirmed. This account establishes neither misconduct nor parity. Actual availability and turnaround remain open questions."
-      },
       {
         "key": "choice",
         "question": "What if better advice means selling less?",
         "context": "A farmer can use the same field records to refine a treatment, decide against it or redirect the investment. Choose what matters to this decision.",
-        "provenance": "Edition 1.2 §§1 and 3, ref. 21 and the discussion of JD and independent agronomy. Additional cost and yield comparison from a fresh reading of the cited study.",
+        "provenance": "Introductory examination · originating Explorer · Edition 1.2 §§1 and 3, ref. 21 and the discussion of JD and independent agronomy. Additional cost and yield comparison from a fresh reading of the cited study.",
         "qualification": "Illustrative decisions are not observed customer responses."
       },
       {
-        "key": "practice",
-        "question": "Who pays for a different farming practice?",
-        "context": "An external payment can change the case for a cover crop even without an immediate yield gain. A payer, a farm and a dealer need different things from the same field record.",
-        "provenance": "Edition 1.2 pp. 19–22 and executive brief p. 2, references 41–42 and preceding Illinois comparison.",
-        "qualification": "Group averages cannot isolate a causal cost. No payment amount, eligibility decision or environmental outcome is simulated."
+        "key": "spray",
+        "question": "When does a precision-application licence earn its cost?",
+        "context": "Distinguish billed unsprayed passes, chemical savings, fixed fee and capital; switch at 5,600 billed acres.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Deere US See & Spray · annual illustration · $5 per unsprayed acre or $28,000. Check licence scope, geography and renewals. Savings assume equal unit prices and do not establish yield effects."
+      },
+      {
+        "key": "retailer",
+        "question": "Can a retailer earn more while a farm buys less chemical?",
+        "context": "Repricing changes provider revenue mix, trial service can precede owning retrofit.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Edition 1.2 §4.2 and Greeneye retailer accounts · A purchase intention establishes neither completion nor the margin on repeat business."
+      },
+      {
+        "key": "inquiry",
+        "question": "When is another season of field research worth undertaking?",
+        "context": "Distinguish funding, data completion and actionable learning; missing observations can change choice.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Salin 2023 and 2024 soybean project reports · Six records cannot establish expected value for another season. Check replant exposure."
+      },
+      {
+        "key": "specialty",
+        "question": "Why might orchard intelligence require different industrial capability?",
+        "context": "Plant-level heterogeneous decisions and labour mean broad-acre sensing may not transfer.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Edition 1.2 §6.1 and Deere subsequent events · Detection and a timely intervention require separate verification."
+      },
+      {
+        "key": "valueinfo",
+        "question": "When is free information economically useful to the supplier?",
+        "context": "Value of inquiry may save spending, cause nonpurchase or support later transactions.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Edition 1.2 §6.4 · supplier interpretation · No measured supplier return from free advice."
+      },
+      {
+        "key": "harvest",
+        "question": "Can four farms share a harvest?",
+        "context": "Four farms each need 750 acres of corn combined. Compare a contractor’s promise with what the farms could do independently.",
+        "provenance": "Introductory examination · originating Explorer · Constructed harvest comparison after Edition 1.2. Weekly medians from central Iowa form a synthetic season.",
+        "qualification": "The comparison tests the farms’ own alternative. The 80% and 60% stresses scale every week. No weather probabilities. Same weather applies. No guarantee of crews or enforceable priority."
+      },
+      {
+        "key": "uplift",
+        "question": "Can better throughput remove the need for another machine?",
+        "context": "Productivity may remove delay yet fail hard deadline; compare cost headroom.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Iowa State field rates and illustrative dispatch · Canadian package lists 2025+ S7 600–900 and X9 1000/1100. Up to 20% is a vendor claim. No fit established for this used set. Headroom is annual and permits priced delay where work finishes."
+      },
+      {
+        "key": "retained",
+        "question": "Can retaining an older combine make enhanced shared capacity viable?",
+        "context": "Concurrent complementary capacity changes viability; zero uplift can work with mobility.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Constructed three-week comparison · Iowa State field rates · No package compatibility assumed. Check concurrent labour and hauling. Headroom is annual USD against $168,000 independent ownership."
       },
       {
         "key": "retrofit",
         "question": "What makes an older machine worth buying?",
         "context": "A used sprayer can open a new production choice. The attachment a farmer wants may determine which machine is worth acquiring.",
-        "provenance": "Edition 1.2 §1, reference 1, independent agronomy example (39) and executive brief p. 1.",
+        "provenance": "Introductory examination · originating Explorer · Edition 1.2 §1, reference 1, independent agronomy example (39) and executive brief p. 1.",
         "qualification": "Reported individual experience, without a matched return estimate. The combine replacement calculation concerns another machine and farm."
       },
       {
         "key": "renewal",
         "question": "Who gains from three more years?",
         "context": "One high-use farm already owns an unencumbered combine. Compare eight years of equal service with the same headers. The harvest group plays no part here.",
-        "provenance": "Constructed replacement comparison after Edition 1.2 · lifecycle cash flows and sensitivity grid.",
+        "provenance": "Introductory examination · originating Explorer · Constructed replacement comparison after Edition 1.2 · lifecycle cash flows and sensitivity grid.",
         "qualification": "Compare eight years of equal service. Illustrative pre-overhead contributions, no tax or factory redeployment."
+      },
+      {
+        "key": "wear",
+        "question": "When does heavy shared use erase capital savings?",
+        "context": "Higher wear can invert feasible floor vs owned cost.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Constructed harvest sensitivity · Iowa State machinery cost method · Five-year capital recovery. Higher use may affect both costs and resale. No measured wear curve."
+      },
+      {
+        "key": "repair",
+        "question": "Who keeps a machine working when every hour matters?",
+        "context": "Compare four repair situations and the skills, parts and commitments each may require. Actual availability and turnaround remain open questions.",
+        "provenance": "Introductory examination · originating Explorer · Edition 1.2, chapter 5, references 5 and 27–32. Subsequent confirmation for this Explorer: Deere’s Form 10-K filed 17 December 2026 and the FTC register.",
+        "qualification": "The negotiated order still required court approval in the sources examined. Later court action remains unconfirmed. This account establishes neither misconduct nor parity. Actual availability and turnaround remain open questions."
+      },
+      {
+        "key": "dealer",
+        "question": "What sustains a dealer when machinery sales fall?",
+        "context": "Revenue mix differs from GP mix; fixed capacity needs financing.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Titan FY2026 10-K and Greenway interview · October floorplan ratio is a separate balance-sheet snapshot. Neither identifies Deere dealer profits."
+      },
+      {
+        "key": "carry",
+        "question": "How much markdown erases faster inventory turnover?",
+        "context": "Inventory carrying gain may be outweighed by discount; stock vs flow.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Simple interest illustration · No evidence of a matched sale price. A markdown can use the entire saving."
+      },
+      {
+        "key": "rights",
+        "question": "Will the relationship last long enough to recover specialised investment?",
+        "context": "Rights, unamortized costs, repurposing and compensation affect investment horizon.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Titan 10-K exhibit 10.19 §§25.3–25.4 · Australian draft · Check prescribed reasons, mitigation and actual contract. No general right to compensation."
+      },
+      {
+        "key": "support",
+        "question": "When should paid support be a service rather than part of a machine sale?",
+        "context": "Standalone service, bundle and capacity economics differ.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "C&B US support page · checked 31 December 2026 · The provider page checked 31 December 2026 lists $500 per year for premium support. Earlier pay-per-call terms were not reverified. Compare actual service scope, staffing and current terms; no resolution is promised."
+      },
+      {
+        "key": "parts",
+        "question": "Can a less expensive part preserve a productive customer relationship?",
+        "context": "Premium substitution vs rival recapture vs avoided retirement.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Edition 1.2 §5.2 · parts alternatives · Check fit, warranty, downtime and the sale that would otherwise occur."
       },
       {
         "key": "terms",
         "question": "Which sales would Deere have won?",
         "context": "Would the farm pay for service if it could defer replacement anyway? Compare the same offer across different sales and financing relationships. The replacement assumptions here stay fixed.",
-        "provenance": "Constructed illustration after Edition 1.2. Farm choices include replacing now and deferring without service.",
+        "provenance": "Introductory examination · originating Explorer · Constructed illustration after Edition 1.2. Farm choices include replacing now and deferring without service.",
         "qualification": "Both farm choices are assumed practicable. The other three parties are compared with their specified conventional transactions. Their best alternatives have not been established. Count only incremental benefits beyond ordinary operation."
       },
       {
-        "key": "harvest",
-        "question": "Can four farms share a harvest?",
-        "context": "Four farms each need 750 acres of corn combined. Compare a contractor’s promise with what the farms could do independently.",
-        "provenance": "Constructed harvest comparison after Edition 1.2. Weekly medians from central Iowa form a synthetic season.",
-        "qualification": "The comparison tests the farms’ own alternative. The 80% and 60% stresses scale every week. No weather probabilities. Same weather applies. No guarantee of crews or enforceable priority."
+        "key": "capture",
+        "question": "What if both renewal paths lose customers?",
+        "context": "If deferred capture falls, conventional noncapture threshold moves.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Constructed contribution sensitivity · eight years, 8% PV · Deferral advantage equals deferred less conventional sales and finance plus the parts difference. No measured retention rates."
+      },
+      {
+        "key": "acquire",
+        "question": "What annual additional cash would acquired capability need to return?",
+        "context": "Compare constant cash hurdle across horizon/rate with no terminal value.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Deere FY2026 10-K · acquisitions and subsequent events · Cash paid net of acquired cash. Orchard closed after year end. USD millions, equal year-end flows, zero terminal recovery."
+      },
+      {
+        "key": "cycle",
+        "question": "How can total equipment profit recover while large agriculture falls?",
+        "context": "Segment mix, cyclicality and fixed cost exposure distinct from contribution.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Deere FY2026 10-K · segment reporting, subsequent confirmation · Financial services excluded. Changes in segment profit cannot identify returns to technology."
+      },
+      {
+        "key": "scale",
+        "question": "What would a fleet-life change mean at cohort scale?",
+        "context": "Units, wholesale cash timing and PV contribution at a specified cohort count.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Constructed renewal comparison · eight years, 8% PV · Deferred less immediate replacement. Wholesale and contribution changes overlap. Never sum them."
+      },
+      {
+        "key": "loan",
+        "question": "Can a cheaper used machine require higher annual repayments?",
+        "context": "Price and annual finance burden can point in opposite directions.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "BNDES Moderfrota tenor comparison · Seven and four years are maxima. Equal annual instalments at 12.5% are constructed. Eligibility, age, down payment and grace require a current offer."
+      },
+      {
+        "key": "residual",
+        "question": "Who bears a decline in asset value?",
+        "context": "Gross asset-value sensitivity differs from disclosed net exposure; guarantee redistributes risk.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Deere FY2026 10-K · critical estimates and lease disclosures · All leases returned at maturity under a 10% stress. Gross and net impacts are alternatives. Contract allocation remains unknown."
+      },
+      {
+        "key": "fuel",
+        "question": "Who bears a change in fuel cost after a rate is fixed?",
+        "context": "Symmetric increase leaves interval width unchanged; asymmetric squeezes provider.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Iowa State Extension · 14 September 2026 · Apply only the increment per acre to an independent annual ownership comparison. No transfer of the original harvest settings."
+      },
+      {
+        "key": "liquidity",
+        "question": "Does postponing renewal really reduce financing needs?",
+        "context": "Initial cash falls $74k→$60k but peak new draw $296k→$344k.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Constructed eight-year renewal cash flows · Compare initial equity separately from peak new advances. Amounts are dated dollars, not PV."
+      },
+      {
+        "key": "contract",
+        "question": "What makes a promise of capacity worth financing?",
+        "context": "Positive provider margin can coexist with unfinished work; penalties and backup change commitment.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Separate 25-day illustration · 9.4 acres/hour × 12 hours/day × 90% availability. Both price and delivery change between cases. No evidence of available overflow."
+      },
+      {
+        "key": "practice",
+        "question": "Who pays for a different farming practice?",
+        "context": "An external payment can change the case for a cover crop even without an immediate yield gain. A payer, a farm and a dealer need different things from the same field record.",
+        "provenance": "Introductory examination · originating Explorer · Edition 1.2 pp. 19–22 and executive brief p. 2, references 41–42 and preceding Illinois comparison.",
+        "qualification": "Group averages cannot isolate a causal cost. No payment amount, eligibility decision or environmental outcome is simulated."
+      },
+      {
+        "key": "data",
+        "question": "When can farm records support a different institution's decision?",
+        "context": "Permission, access, reconciliation, suitability and independent validation distinct.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Edition 1.2 §6.5 · FMH and RCIS · Check sharing permissions and retention with each recipient. Neither coverage nor a premium change follows from transfer."
+      },
+      {
+        "key": "aggregation",
+        "question": "When does pooling credible demand create a new service?",
+        "context": "Distinguish incremental practice demand from co-timed existing demand.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "Edition 1.2 §6.5 · demand illustration · Verify incremental work and simultaneous delivery before adding capacity."
+      },
+      {
+        "key": "complements",
+        "question": "When is cross-brand integration more valuable than exclusive supply?",
+        "context": "Specific function support and fault responsibility govern usable capacity; competitor can complement and substitute.",
+        "provenance": "Supplementary entrance · later evidence or constructed examination",
+        "qualification": "AEF ISOBUS function comparison · supplementary interpretation · Check certified combinations and software versions. A connector alone gives no support guarantee."
       }
     ],
     "datePublished": "2026-12-30",
     "dateModified": "2026-12-31",
-    "image": "insights/research/deere-changing-economics-agricultural-production/explorer-sharing.jpg"
+    "image": "insights/research/deere-changing-economics-agricultural-production/explorer-sharing.jpg",
+    "generation1Sha256": "0a2e0eb43f33a76a5d4faecc5debe1e9318a5375d954ba4b0cac2d9c03525619"
   },
   "ai-automotive-engineering-manufacturing": {
     "title": "The Possible Vehicle",
     "question": "What could we afford to engineer and manufacture next?",
-    "description": "Examine engineering inquiry, successive programmes, product and production, the establishment of an operation, complementary capability and sustained productive competence.",
+    "description": "Explore eighteen connected professional questions on engineering inquiry, accumulated competence, product and production, investment economics, complementary capabilities and continuing operational competence.",
     "boundary": "Evidence is stronger for improvements within established engineering and production arrangements than for realised changes in vehicle portfolios, profitability or competitive position. This companion examines conditional possibilities, not demonstrated transformation. Evidence is fixed from Edition 1.0 and the originating November research, with targeted corrections; not a fresh audit of every primary source.",
     "cases": [
       {
@@ -187,10 +476,95 @@
         "context": "An established industrial arrangement may remain the best basis for the next commitment. Compare information, intervention, task performance and sustained productive competence.",
         "provenance": "Edition 1.0 and originating November research; examples from the accepted evidence register: Early defect warning (Retrospective study, not deployed); Fraunhofer / ZF (Reported operating inspection).",
         "qualification": "Establish actual alert volume, investigation times, competing work, misses and the consequences of capacity displacement. Edition 1.0 [29] and additional primary-study detail. Both budget scenarios used past scores without future labels in sequential evaluation, but the budget form and reporting grid were selected after holdout results were examined. Actual plant capacity was unavailable. The 1.8% defect rate and the simpler variant comparison also reflect hindsight. No prospective superiority or deployment economics established."
+      },
+      {
+        "key": "screening-budget",
+        "question": "How many alternatives can we investigate credibly?",
+        "context": "Screening may widen inquiry without widening the capacity for credible reference analysis. Standing: Constructed workload illustration. Selectable circumstances: Candidate geometries (50, 150, 300 designs); Escalated after screening (10, 25, 50 % of candidates); Reference evaluations available (20, 60, 120 evaluations).",
+        "provenance": "JLR aerodynamic workflow; Volkswagen surrogate comparison; Battery protocol search; Nissan bolt-joint tests.",
+        "qualification": "One reference evaluation per escalated design; direct-reference comparator needs one per candidate. Screening and escalation quality are not modelled. No physical qualification, compute cost or programme saving inferred."
+      },
+      {
+        "key": "decision-window",
+        "question": "Does evidence arrive while choices are still open?",
+        "context": "The same information can be useful for a different decision depending on timing and credibility. Standing: Qualitative examination. Selectable circumstances: Design authority (Interfaces open, Interfaces frozen, Tooling committed); Evidence available (Screening only, Decision-specific reference, Physical acceptance evidence).",
+        "provenance": "Toyota set-based engineering; GM pedestrian safety; MAHLE · physical component outcome; Volkswagen surrogate comparison.",
+        "qualification": "Timing and evidence categories are constructed. Decision-specific reference evidence does not confer physical acceptance; existing authority and acceptance obligations remain."
+      },
+      {
+        "key": "reproduction-cost",
+        "question": "When does an earlier model save future work?",
+        "context": "Compare forward expenditure, not sunk work, while explicitly preserving the earlier obligations. Standing: Constructed cost illustration. Selectable circumstances: Target adaptation and validation (20, 45, 70 £k); Extra earlier-coverage preservation (0, 20, 50 £k); Target and earlier coverage (Equivalent acceptance established, Acceptance not established).",
+        "provenance": "Raut · transfer across vehicle families; Keum & Warey · family adaptations; Nerrise · conditional transfer; Engineering recontextualisation.",
+        "qualification": "Fresh separate implementation costs £60k in the constructed comparison; incremental earlier support common to both is excluded, extra retention cost belongs to the adaptation. Equal target and earlier acceptance is required for a cost ranking. No observed cost estimate."
+      },
+      {
+        "key": "replay-work",
+        "question": "What work buys retention of earlier coverage?",
+        "context": "Compare the fixed replay experiment against continuing programme obligations, not against other vehicle-family studies. Standing: Further examination of published Exhibit 1. Selectable circumstances: Earlier training cases (0, 166, 332 cases); Earlier programme need (Live engineering work, Reconstruction only).",
+        "provenance": "Raut · separate replay experiment; Raut · transfer across vehicle families; Nerrise · conditional transfer.",
+        "qualification": "31 novel cases, 500 epochs. Scheduled presentations only; not GPU-hours or money. Earlier 45 held-out designs; different validation compositions. Not SUV-to-pickup retention and no proof original accuracy restored."
+      },
+      {
+        "key": "shared-capacity",
+        "question": "When does shared capacity absorb changing mix?",
+        "context": "Compare a dedicated allocation with a shared pool when demand moves between two product variants. Standing: Constructed capacity illustration. Selectable circumstances: Demand A (400, 600, 800 accepted units / period); Demand B (200, 400, 600 accepted units / period); Shared capacity lost to changeovers (0, 100, 250 units / period).",
+        "provenance": "Moreno & Terwiesch; Audi modular assembly; Mahindra digital manufacturing; MacDuffie · organisational complements.",
+        "qualification": "Dedicated capacities A 600 and B 400. Shared gross 1,000 less changeover loss. Assume equivalent qualified accepted output and compatible work; demand can be allocated across shared capacity. No price, margin, scheduling or actual plant qualification."
+      },
+      {
+        "key": "task-redesign",
+        "question": "Could the work be simplified before automating it?",
+        "context": "Compare manipulation, fixtures and design-for-assembly without assuming the product can be changed. Standing: Qualitative examination of an existing relationship. Selectable circumstances: Change authority (Joint product/process design, Product fixed; process approval needed, Product fixed; fixture/sequence change allowed); Dominant difficulty (Component presentation, Product interface geometry, Safety or acceptance).",
+        "provenance": "Fraunhofer AuCA; Audi Next2OEM; Bugatti Tourbillon; Mahindra digital manufacturing; DeepMind / Apptronik / Mercedes.",
+        "qualification": "Illustrative task classification, not a robot performance or qualification prediction. Alternative methods still require matched quality, throughput, safety, integration and lifecycle cost."
+      },
+      {
+        "key": "volume-risk",
+        "question": "Does uncertain volume change the commitment?",
+        "context": "Two possible lifetime accepted-volume outcomes expose downside even where the expected net saving is positive. Standing: Constructed extension of Exhibit 4. Selectable circumstances: Probability of high volume (0, 25, 50, 75, 100 % assumed); Extra recurring alternative cost (0, 1, 2 £ / accepted unit).",
+        "provenance": "Published hypothetical Exhibit 4; Automotive welding lifecycle study; Moreno & Terwiesch.",
+        "qualification": "Independent two-outcome illustration: 20,000 low and 60,000 high accepted units over the whole commitment; other costs from Exhibit 4, £120k/£78k and £3/unit before extra cost. Equal quality and throughput, no finance, discount, risk premium or residual value. Probabilities are inputs, not forecasts."
+      },
+      {
+        "key": "commitment-horizon",
+        "question": "How long must productive use continue to recover investment?",
+        "context": "The same recurring economics can support a different commitment when useful life or annual accepted volume changes. Standing: Constructed extension of Exhibit 4. Selectable circumstances: Annual accepted volume (10000, 20000, 40000 units/year); Commitment horizon (1, 2, 3, 5 years); Extra alternative recurring cost (0, 1, 2 £/unit).",
+        "provenance": "Published hypothetical Exhibit 4; Automotive welding lifecycle study; Magna.",
+        "qualification": "Constant accepted volume per year, equal quality and throughput, upfront £120k/£78k, £3/unit before extra cost; undiscounted annual net savings and no financing, risk, residual or future renewal. No production forecast."
+      },
+      {
+        "key": "continuing-access",
+        "question": "Can a method still be exercised when access changes?",
+        "context": "A tool or one-off service does not necessarily establish the ability to exercise the capability later. Standing: Qualitative examination. Selectable circumstances: Evidence, versions and rights (Continuing access confirmed, Limited access / export uncertain, Required access unavailable); Continuing obligation (Live adaptation required, Reconstruction required, Future needs uncertain).",
+        "provenance": "Mazda & Secondmind; SC Automotive Engineering & Secondmind; DrivAerML; Engineering recontextualisation; Complementary assets.",
+        "qualification": "Rights and service obligations are hypothetical. Published commercial relationships do not establish actual fees, rights, cross-customer reuse or value capture."
+      },
+      {
+        "key": "joint-participation",
+        "question": "Do both partners have reason to contribute?",
+        "context": "A positive combined value does not ensure that each participant has an economic basis for continuing to contribute. Standing: Constructed bilateral economic illustration. Selectable circumstances: Manufacturer incremental benefit (60, 100, 140 £k over arrangement); Specialist incremental benefit (20, 50, 80 £k over arrangement); Manufacturer share of joint cost (25, 50, 75 % of £100k).",
+        "provenance": "Mazda & Secondmind; Complementary assets; GM & Hyundai; Figure · supplier development.",
+        "qualification": "Total joint cost £100k; each benefit independent and incremental relative to no arrangement. Cost allocation only; no transfers beyond the split, no risk, timing, IP or qualification model. Constructed numbers, not actual terms."
+      },
+      {
+        "key": "inspection-workload",
+        "question": "Can inspection capacity absorb the warning workload?",
+        "context": "A model's alert volume becomes a real workload only through inspection time and available personnel. Standing: Constructed workload illustration. Selectable circumstances: Warnings among 1,000 workpieces (100, 300, 800 warnings); Investigation per warning (2, 5, 10 minutes); Available inspection time (4, 12, 24 person-hours).",
+        "provenance": "Early defect warning; Fraunhofer / ZF; Magna.",
+        "qualification": "All warnings require identical inspection time; no queue dynamics, other staffing, recall, false-positive mix or intervention effectiveness inferred. Constructed 1,000-workpiece period, not a transfer of the retrospective holdout study."
+      },
+      {
+        "key": "intervention-value",
+        "question": "When is additional intervention economically useful?",
+        "context": "Sufficient inspection capacity does not establish that further intervention improves the industrial outcome. Standing: Constructed marginal comparison. Selectable circumstances: Extra verified actionable warnings (10, 30, 60 actions / period); Incremental cost per action (20, 50, 100 £/action); Actually prevented adverse events (0, 1, 3, 10 events / period); Avoided loss per prevented event (500, 1000, 5000 £/event).",
+        "provenance": "Magna; Early defect warning; REACT-5; Apollo Tyres / AWS.",
+        "qualification": "Assumed realised events prevented, not a model precision estimate. Extra actions all feasible; comparator is existing control with zero incremental benefit/cost. Equal quality obligations; no displacement, safety trade-off or other cost assumed. Prevented events cannot exceed extra actions."
       }
     ],
     "datePublished": "2026-12-30",
     "dateModified": "2026-12-31",
-    "image": "insights/research/ai-automotive-engineering-manufacturing/explorer-sharing.jpg"
+    "image": "insights/research/ai-automotive-engineering-manufacturing/explorer-sharing.jpg",
+    "generation1Sha256": "f086cb12369790afe6eca825570271124ef96d81e909bb5989f0123b799bd990"
   }
 }

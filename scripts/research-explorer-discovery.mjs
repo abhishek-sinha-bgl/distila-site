@@ -104,6 +104,17 @@ const guideJS=`<script data-explorer-guide>
 })();
 </script>`;
 export function projectExplorerHTML(slug,s,v,publication){
+ // Generation 1 contains its accepted, self-contained metadata, guide and navigation.
+ // Do not regenerate these compositions: exact bytes and every registered anchor are required.
+ if(v.generation1Sha256){
+  assert(/^[0-9a-f]{64}$/.test(v.generation1Sha256),"Invalid Generation 1 identity "+slug);
+  assert(crypto.createHash("sha256").update(s).digest("hex")===v.generation1Sha256,"Generation 1 identity mismatch "+slug);
+  const ids=[...s.matchAll(/id=["']explorer-question-([a-z0-9-]+)["']/g)].map(m=>m[1]);
+  assert(ids.length===v.cases.length&&new Set(ids).size===ids.length&&v.cases.every(c=>ids.includes(c.key)),"Generation 1 anchor mismatch "+slug);
+  assert(s.includes('href="'+url(slug)+'explorer.html"'),"Generation 1 canonical missing "+slug);
+  return s;
+ }
+
  const {graph}=graphOf(publication),report=graph["@graph"].find(n=>n["@type"]==="Report"&&n["@id"]===url(slug)+"#report");
  assert(report,"Missing report metadata");
  const work=companion(slug,v,report),canonical=work.url,title=v.title+" — "+report.name+" | Research Explorer";

@@ -75,14 +75,32 @@
     "insights/research/portfolio-motif.svg"
   ],
   "research_explorers": [
-    {"path":"insights/research/deere-changing-economics-agricultural-production/explorer.html","sha256":"edeac7b6de26ddd0338d18f9344099bd4c74985b5113f33fa12dd0ef1e0c0005"},
-    {"path":"insights/research/ai-economics-dependable-reliance/explorer.html","sha256":"5fd4af1cee059cb821d841f8beef5df5dc2703b09c716c12acd4dc1dd1c36a2e"},
-    {"path":"insights/research/ai-automotive-engineering-manufacturing/explorer.html","sha256":"31704a355846a5e86ca0b72daf8aba5c990670cd33cf7d9fcd6e75cdd0546b42"}
+    {
+      "path": "insights/research/deere-changing-economics-agricultural-production/explorer.html",
+      "sha256": "0a2e0eb43f33a76a5d4faecc5debe1e9318a5375d954ba4b0cac2d9c03525619"
+    },
+    {
+      "path": "insights/research/ai-economics-dependable-reliance/explorer.html",
+      "sha256": "edbed2d44e1e38fa74e77d60ace66be69e0ba68cbf1d70304640efa74e2199c7"
+    },
+    {
+      "path": "insights/research/ai-automotive-engineering-manufacturing/explorer.html",
+      "sha256": "f086cb12369790afe6eca825570271124ef96d81e909bb5989f0123b799bd990"
+    }
   ],
   "research_explorer_images": [
-    {"path":"insights/research/ai-economics-dependable-reliance/explorer-sharing.jpg","sha256":"25f98da02d4e1303c42bce0047ef33f0aad01541d4363382f9ccca6df36b0892"},
-    {"path":"insights/research/deere-changing-economics-agricultural-production/explorer-sharing.jpg","sha256":"78618217a5d17c14113d1675b63c4421a70fcf376a3c1aab542a2d5a46cfd8b0"},
-    {"path":"insights/research/ai-automotive-engineering-manufacturing/explorer-sharing.jpg","sha256":"c044be9a481c00e2f74286102705983f814b7b73e40e42d27aed059243b2dc2b"}
+    {
+      "path": "insights/research/ai-economics-dependable-reliance/explorer-sharing.jpg",
+      "sha256": "25f98da02d4e1303c42bce0047ef33f0aad01541d4363382f9ccca6df36b0892"
+    },
+    {
+      "path": "insights/research/deere-changing-economics-agricultural-production/explorer-sharing.jpg",
+      "sha256": "78618217a5d17c14113d1675b63c4421a70fcf376a3c1aab542a2d5a46cfd8b0"
+    },
+    {
+      "path": "insights/research/ai-automotive-engineering-manufacturing/explorer-sharing.jpg",
+      "sha256": "c044be9a481c00e2f74286102705983f814b7b73e40e42d27aed059243b2dc2b"
+    }
   ],
   "runtime_functions": [
     "api/research.js",
